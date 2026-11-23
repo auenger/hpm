@@ -10,12 +10,15 @@ const root=await realpath(local?repo:resolve(repo,'dist'));
 const port=Number(process.env.PORT||(local?4177:4178));
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.jpg':'image/jpeg','.png':'image/png','.gif':'image/gif','.webp':'image/webp','.glb':'model/gltf-binary','.mp4':'video/mp4','.ttf':'font/ttf'};
 const trialFireworks = new Map();
+function trialGroups() {
+  const sums = new Map();
+  for (const house of trialFireworks.values()) sums.set(house, (sums.get(house) || 0) + 1);
+  return Array.from(sums, ([house,total]) => ({house,total,country:'',province:''}));
+}
 http.createServer(async(req,res)=>{
  try{
    if (req.url === '/api/fireworks?groups=1') {
-     const sums = new Map();
-     for (const house of trialFireworks.values()) sums.set(house,(sums.get(house)||0)+1);
-     res.writeHead(200,{'Content-Type':'application/json'}).end(JSON.stringify({groups:Array.from(sums,([house,total])=>({house,total,country:'',province:''}))})); return;
+     res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'}).end(JSON.stringify({groups:trialGroups()})); return;
    }
    if (req.url === '/api/fireworks') {
      if (req.method === 'POST') {
@@ -26,7 +29,7 @@ http.createServer(async(req,res)=>{
        if (!trialFireworks.has(eventId)) trialFireworks.set(eventId,house||'');
      } else if (req.method !== 'GET') { res.writeHead(405).end(); return; }
      res.writeHead(200, {'Content-Type':'application/json','Cache-Control':'no-store'});
-     res.end(JSON.stringify({ total:trialFireworks.size, scope:'local' })); return;
+     res.end(JSON.stringify({ total:trialFireworks.size, groups:trialGroups(), scope:'local' })); return;
    }
    if(!['GET','HEAD'].includes(req.method)){res.writeHead(405).end();return}
    let path=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
