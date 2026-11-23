@@ -20,7 +20,7 @@ function restoreRoomView(){
 }
 function saveMirrorState(){
  if(!sessionResumed||!model||!avatarSex||id('mirror').hidden)return;
- store.set('mirror',{sex:avatarSex,category,search:id('wardSearch').value,chosen:chosen?.id,reference:referencePieces.length>0,scroll:id('wardList').scrollTop,camera:cameraSnapshot()})
+ store.set('mirror',{sex:avatarSex,category,group:wardrobeGroup,family:faceFamilyFilter,search:id('wardSearch').value,chosen:chosen?.id,reference:referencePieces.length>0,scroll:id('wardList').scrollTop,camera:cameraSnapshot()})
 }
 function resumeSession(){
  if(sessionResumed||!activeRoom||!model||!avatarSex)return;

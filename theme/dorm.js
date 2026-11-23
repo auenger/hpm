@@ -1,6 +1,6 @@
 const panel=id('panel');
 let archiveLoad;
-async function openPanel(type){if(type==='wardrobe'&&window.openMirror){openMirror();return}const profile=type==='profile';id('profile').hidden=!profile;id('bag').hidden=profile;
+async function openPanel(type){if(type==='wardrobe'&&window.openMirror){openMirror();return}const motionPanel=type==='motions';id('motionsPanel').hidden=!motionPanel;if(motionPanel){id('profile').hidden=true;id('bag').hidden=true;showNativeMotions();if(!panel.open)panel.showModal();return}const profile=type==='profile';id('profile').hidden=!profile;id('bag').hidden=profile;
  if(!profile&&!window.editableFiles){
    archiveLoad??=new Promise((ok,no)=>{const s=document.createElement('script');s.src='workshop-data.js';s.onload=ok;s.onerror=no;document.head.append(s)});
    try{await archiveLoad}catch{archiveLoad=null;id('status').textContent='素材目录读取失败';return}

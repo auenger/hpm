@@ -1,4 +1,4 @@
-const slots={0:'全部',3:'时装',1:'发型',11:'帽饰',16:'眼镜',4:'围巾',23:'耳饰',24:'胸针',27:'背饰',2:'面容',101:'魔杖',103:'猫头鹰',104:'神奇动物',15:'脸部妆饰',28:'眼妆',26:'眉色',22:'瞳纹',21:'肤色',20:'唇色',18:'瞳色',19:'发色',999:'收藏'};
+const slots={0:'全部',3:'时装',1:'发型',11:'帽饰',16:'眼镜',4:'围巾',23:'耳饰',24:'胸针',27:'背饰',2:'面容',101:'魔杖',103:'猫头鹰',104:'神奇动物',15:'眼妆',28:'脸部妆饰',26:'眉色',22:'瞳纹',21:'肤色',20:'唇色',18:'瞳色',19:'发色',999:'收藏'};
 const tagNames={yifu_waiguan:'时装',yifu_texiao:'特效',yifu_zc:'臻藏',yifu_jx:'精选',chongwu_waiguan:'宠物'};
 const itemMap=new Map(wearItems.map(r=>[r.id,r])),waitAssets=new Map(),installed=new Map(),versions=new Map();
 let chosen,category=0,previewVersion=0,selectionReady=false,baseParts=[],rig=new Map(),initializedModel,shown=0,candidates=[];
@@ -9,7 +9,7 @@ function resource(key){
  if(!key)return Promise.resolve('');
  if(waitAssets.has(key))return waitAssets.get(key).promise;
  let resolve,reject;const promise=new Promise((a,b)=>{resolve=a;reject=b});waitAssets.set(key,{promise,resolve});
- const s=document.createElement('script');s.src='editable/wear/'+key+'.js';s.onload=()=>{s.remove();waitAssets.delete(key)};s.onerror=()=>{s.remove();waitAssets.delete(key);reject(Error('素材读取失败'))};document.head.append(s);return promise
+ const s=document.createElement('script');s.src=window.faceRuntime?.resources[key]||window.motionResources?.[key]||window.fxResources?.[key]||'editable/wear/'+key+'.js';s.onload=()=>{s.remove();waitAssets.delete(key)};s.onerror=()=>{s.remove();waitAssets.delete(key);reject(Error('素材读取失败'))};document.head.append(s);return promise
 }
 window.wearResource=(k,v)=>waitAssets.get(k)?.resolve(v);
 async function loadPetAction(scene,key){
@@ -110,32 +110,20 @@ function attach(item,donor){
 const decals=new Map();
 function paintFace(){
  const head=installed.get(2)||installed.get(3)?.userData.defaultHead;
- const targets=head?[]:baseParts.filter(([k])=>k===2).map(([,o])=>o);
- head?.traverse(o=>{if(o.userData.faceRole==='skin')targets.push(o)});
- for(const o of targets){
-   const m=o.material;if(!m?.map)continue;
-   const original=m.userData.skinBase||m.map;if(!original.image)continue;
-   if(m.map!==original)m.map.dispose();m.userData.skinBase=original;
-   if(!decals.size){m.map=original;m.needsUpdate=true;continue}
-   const canvas=document.createElement('canvas'),im=original.image;
-   canvas.width=im.width;canvas.height=im.height;const ctx=canvas.getContext('2d');ctx.drawImage(im,0,0);
-   for(const [,{item,image}] of [...decals].sort(([a],[b])=>a-b)){
-     const [x,y,w,ratio]=item.uv;ctx.drawImage(image,(x-w/2)*canvas.width,(y-w*ratio/2)*canvas.height,w*canvas.width,w*ratio*canvas.height)
-   }
-   const map=new THREE.CanvasTexture(canvas);map.flipY=original.flipY;map.encoding=original.encoding;m.map=map;m.needsUpdate=true
- }
+ if(head)return updateFaceDecals(head);
+ return Promise.resolve()
 }
 async function setSlot(slot,item){
  const owner=model;const version=(versions.get(slot)||0)+1;versions.set(slot,version);
- if([18,19,22,26].includes(slot)&&(item?.color||detailAssets.makeup[item?.id]||!item)){await applyChoice(slot,item);return owner===model&&versions.get(slot)===version}
- if(item?.empty){removeItem(slot);if(slot===101)playMovement('idle');for(const [k,o] of baseParts)if(k===slot)o.visible=false;return true}
+ if([18,19,21,22,26].includes(slot)&&(item?.color||detailAssets.makeup[item?.id]||faceRuntime.makeup[item?.id]||!item)){await applyChoice(slot,item);return owner===model&&versions.get(slot)===version}
+ if(item?.empty){decals.delete(slot);await paintFace();removeItem(slot);if(slot===101)playMovement('idle');for(const [k,o] of baseParts)if(k===slot)o.visible=false;return true}
  if(!item){removeItem(slot);if(slot===101)playMovement('idle');if(decals.delete(slot)||slot===2)paintFace();return true}
  if(item.decal){
-   const url=await resource(item.decal),image=await new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=url});
+   if(!installed.has(2)){const f=defaultFace();if(f)await setSlot(2,f)}
    if(owner!==model||versions.get(slot)!==version)return false;
-   decals.set(slot,{item,image});paintFace();return true
+   decals.set(slot,{item});await paintFace();return true
  }
- if(!item.m)throw Error(item.config?'已归档 · 专用妆造材质待还原':'已归档 · 此件尚无可用网页模型');
+ if(!item.m)throw Error(item.unavailable||(item.config?'该'+slots[item.s]+'的专用材质尚未适配，预览保留当前装扮':'此件尚无可用网页模型'));
  const donor=await readWear(item);const outfitHead=slot===3?await assembleOutfit(item,donor):null;if(slot===2)await assembleFace(item,donor);if(slot===101){await wandEffects(item,donor)}if(owner!==model||versions.get(slot)!==version){freeRoom(donor);return false}
  let group;try{group=attach(item,donor)}catch(e){freeRoom(donor);throw e}
  removeItem(slot);installed.set(slot,group);if(outfitHead)group.userData.defaultHead=outfitHead;for(const [k,o] of baseParts)if(k===slot){o.visible=false;if(o.userData.limbs)o.userData.limbs.visible=true}if(slot===2||slot===3)syncOutfitSkin();if(slot===2||outfitHead)paintFace();if(slot===2)await faceAppearance(group);if(slot===1)await hairAppearance();if(slot===101)playMovement('idle');return true
@@ -143,7 +131,7 @@ async function setSlot(slot,item){
 async function restoreWardrobe(){if(!model||!avatarSex)return;initRig();const owner=model;for(const [slot,k] of Object.entries(outfit())){if(model!==owner)return;if(itemMap.has(k)&&!versions.has(Number(slot)))await setSlot(itemMap.get(k).s,itemMap.get(k)).catch(console.warn)}}
 function undoPreview(){if(!chosen)return;const saved=outfit()[chosen.s];if(saved!==chosen.id)setSlot(chosen.s,itemMap.get(saved)).catch(console.warn)}
 async function selectItem(item){
- cancelReference();
+ cancelReference();showHairVariants(item);
  if(chosen&&chosen.s!==item.s)undoPreview();chosen=item;const token=++previewVersion;
  selectionReady=false;id('equip').disabled=true;id('wandDemo').hidden=item.s!==101||(!item.salute&&!item.attack);id('itemName').textContent=item.n;id('itemDesc').textContent=item.d?.replace(/<[^>]*>|#[a-f0-9]{6}/gi,'')||'';
  id('points').textContent=item.p?'收集度　+'+item.p:'';id('itemTags').replaceChildren();
@@ -162,7 +150,8 @@ function appendCards(){
  }shown+=60;markCards()
 }
 function listItems(){id('dyePicker').hidden=![18,19,26].includes(category);const q=id('wardSearch').value.trim().toLowerCase(),sex=avatarSex==='female'?2:1;
- candidates=wearItems.filter(r=>(r.sex===sex||r.sex===3||!r.sex)&&(!category||(category===999?favorites.has(r.id):r.s===category))&&(!q||(r.n+r.g).toLowerCase().includes(q)));
+ candidates=wearItems.filter(r=>(r.sex===sex||r.sex===3||!r.sex)&&(!category||(category===999?favorites.has(r.id):r.s===category))&&(!r.hidden||category===999)&&(!q||(r.n+r.g).toLowerCase().includes(q)));
+ candidates.sort((a,b)=>(a.sort||0)-(b.sort||0));candidates=wardrobeGrouping(candidates);
  const defaultItem=candidates.findIndex(r=>r.n==='火龙服');if(defaultItem>=0)candidates.unshift(...candidates.splice(defaultItem,1));
  if(!category&&!q){
    const committed=Object.values(outfit()),top=[];
@@ -176,11 +165,11 @@ function listItems(){id('dyePicker').hidden=![18,19,26].includes(category);const
  shown=0;id('wardList').replaceChildren();id('wardList').scrollTop=0;appendCards();
  for(const b of id('wearSlots').children)b.setAttribute('aria-pressed',String(+b.dataset.slot===category))
 }
-const clearSlots=[4,11,16,23,24,27,101,103,104];
+const clearSlots=[4,11,16,23,24,27,15,28,101,103,104];
 for(const s of clearSlots)itemMap.set('none-'+s,{id:'none-'+s,s,n:'取消选择',empty:true,sex:3,b:[],t:[],tags:[],g:'',d:'卸下当前部位的装扮',r:1});
-for(const key of [0,3,1,11,16,4,23,24,27,2,15,28,26,22,21,20,18,19,101,103,104,999]){const b=document.createElement('button');b.title=slots[key];b.setAttribute('aria-label',slots[key]);const img=new Image();img.alt='';img.src=slotIcons[key]||slotIcons[103];b.append(img);b.dataset.slot=key;b.onclick=()=>{category=key;listItems();if(key!==0&&key!==999){const current=itemMap.get(outfit()[key]);const first=current||candidates.find(r=>!r.empty&&(r.m||r.decal||r.color||detailAssets.makeup[r.id]));if(first)selectItem(first)}};id('wearSlots').append(b)}
+for(const key of [0,3,1,11,16,4,23,24,27,2,15,28,26,22,21,20,18,19,101,103,104,999]){const b=document.createElement('button');b.title=slots[key];b.setAttribute('aria-label',slots[key]);const img=new Image();img.alt='';img.src=slotIcons[key]||slotIcons[103];b.append(img);b.dataset.slot=key;b.onclick=()=>{category=key;wardrobeGroup='';faceFamilyFilter='';listItems();if(key!==0&&key!==999){const current=itemMap.get(outfit()[key]);const first=current||candidates.find(r=>!r.empty&&(r.m||r.decal||r.color||detailAssets.makeup[r.id]));if(first)selectItem(first)}};id('wearSlots').append(b)}
 function openMirror(resume=null){if(!id('mirror').hidden)return;if(!model||!avatarSex){window.mirrorPending=true;if(model)starter(store.get('playerSex','male'));return}window.saveRoomPose?.();initRig();pressed.clear();walkingGoal=null;playMovement('idle');model.rotation.y=Math.atan2(-12,-29);
- document.body.classList.add('dressing');id('mirror').hidden=false;frameAvatar();category=slots[resume?.category]?resume.category:0;id('wardSearch').value=resume?.search||'';listItems();const item=itemMap.get(resume?.chosen)||itemMap.get(outfit()[3])||candidates[0];if(resume?.reference)previewReference();else if(item)selectItem(item);if(resume?.scroll){while(shown<candidates.length&&id('wardList').scrollHeight<resume.scroll+id('wardList').clientHeight)appendCards();id('wardList').scrollTop=resume.scroll}if(resume?.camera)applyCameraSnapshot(resume.camera);window.saveMirrorState?.()
+ document.body.classList.add('dressing');id('mirror').hidden=false;frameAvatar();category=slots[resume?.category]?resume.category:0;id('wardSearch').value=resume?.search||'';wardrobeGroup=resume?.group||'';faceFamilyFilter=resume?.family||'';listItems();const item=itemMap.get(resume?.chosen)||itemMap.get(outfit()[3])||candidates[0];if(resume?.reference)previewReference();else if(item)selectItem(item);if(resume?.scroll){while(shown<candidates.length&&id('wardList').scrollHeight<resume.scroll+id('wardList').clientHeight)appendCards();id('wardList').scrollTop=resume.scroll}if(resume?.camera)applyCameraSnapshot(resume.camera);window.saveMirrorState?.()
 }
 function leaveMirror(){previewVersion++;cancelReference();undoPreview();chosen=null;id('mirror').hidden=true;document.body.classList.remove('dressing');store.set('mirror',null);restoreRoomView()}
 id('equip').onclick=()=>{if(selectionReady&&chosen){const s=outfit();if(referencePieces.length){for(const part of referencePieces)s[part.s]=part.id;referencePieces=[];id('equip').textContent='使用'}if(chosen.empty&&chosen.s!==4)delete s[chosen.s];else s[chosen.s]=chosen.id;store.set('outfit.'+avatarSex,s);id('wearState').textContent='正在使用 · 已保存在本机';markCards()}};
@@ -199,7 +188,7 @@ function stepCompanion(dt){
      (async()=>{let action=state.actions.get(key);if(!action){const clip=await loadPetAction(pet,key);if(!clip)return;action=state.mix.clipAction(clip);state.actions.set(key,action)}state.action.fadeOut(.22);action.reset().fadeIn(.22).play();state.action=action})().catch(console.warn).finally(()=>state.pending=false)
    }
  }
- const wand=installed.get(101);if(wand){effectTime+=dt;wand.traverse(o=>{if(o.userData.colorTrack){const {frames,life}=o.userData.colorTrack;const time=(effectTime/life)%1;const next=frames.findIndex(([at])=>at>=time);const a=frames[Math.max(0,next-1)],b=frames[next<0?frames.length-1:next];const f=THREE.MathUtils.clamp((time-a[0])/(b[0]-a[0]||1),0,1);if(o.material.emissive)o.material.emissive.setRGB(...[1,2,3].map(i=>(a[1][i]+(b[1][i]-a[1][i])*f)/255))}if(o.userData.pulse)o.material.opacity=.62+.32*Math.sin(effectTime*4/o.userData.pulse)})}
+ const wand=installed.get(101);if(wand){effectTime+=dt;wand.traverse(o=>{if(o.userData.nativeEffect)stepNativeEffect(o,dt);if(o.userData.colorTrack){const {frames,life}=o.userData.colorTrack;const time=(effectTime/life)%1;const next=frames.findIndex(([at])=>at>=time);const a=frames[Math.max(0,next-1)],b=frames[next<0?frames.length-1:next];const f=THREE.MathUtils.clamp((time-a[0])/(b[0]-a[0]||1),0,1);if(o.material.emissive)o.material.emissive.setRGB(...[1,2,3].map(i=>(a[1][i]+(b[1][i]-a[1][i])*f)/255))}if(o.userData.pulse)o.material.opacity=.62+.32*Math.sin(effectTime*4/o.userData.pulse)})}
 }
 let referencePieces=[];
 function cancelReference(){

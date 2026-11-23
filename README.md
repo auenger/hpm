@@ -2,7 +2,7 @@
 
 有些人记得第一次学会的魔咒，有些人还记得寝室里自己的那张床。这是玩家为《哈利波特：魔法觉醒》做的一本纪念册。我们把熟悉的校袍、魔杖、卡面和寝室收在一起，希望停服以后，大家还能回来看看，找到属于自己的那段霍格沃茨时光。
 
-[纪念册首页 · hpm.pub](https://hpm.pub/) · [魔咒卡册与影片](https://hpm.pub/cards.html) · [下载影音和素材包](https://github.com/auenger/hpm/releases/tag/memorial-assets)
+[纪念册首页 · hpm.pub](https://hpm.pub/) · [魔咒卡册与影片](https://hpm.pub/cards.html) · [回忆素材馆](https://hpm.pub/materials.html) · [下载影音和素材包](https://github.com/auenger/hpm/releases/tag/memorial-assets)
 
 ## 可以看什么
 
@@ -18,7 +18,7 @@
 npm run dev
 ```
 
-打开 <http://127.0.0.1:4178/>。首次构建会从本项目的 GitHub Release 下载约 841 MiB 的三维预览资源，逐包校验 SHA-256 后解压。构建环境需要有 `unzip`。素材缓存在 `.asset-cache/`，后续构建可以复用。
+打开 <http://127.0.0.1:4178/>。首次构建会从本项目的 GitHub Release 下载约 1.7 GiB 的三维、图片、GIF 与音乐预览资源，逐包校验 SHA-256 后解压。构建环境需要有 `unzip`。素材缓存在 `.asset-cache/`，后续构建可以复用。
 
 ```sh
 npm run build
@@ -66,3 +66,11 @@ Git 连接成功后，推送到 `main` 会触发生产部署。在 Pages 项目�
 [回忆素材馆](https://hpm.pub/materials.html)支持直接预览、搜索和保存 1,443 个 GIF、3,213 张图片、152 部影片，以及 40 支舞会原声（约 65 分钟）。列表使用静态缩略图，点开后播放原始 GIF；舞曲使用浏览器原生音频播放器。头像、表情、剧情插画和舞会回忆分开归类，完整原件的 ZIP 下载保留在页尾。
 
 舞曲依据游戏 `dance_games` 配置中的播放事件，从 `music.bnk` 的 Wwise 轨道关系还原并转为 MP3。舞会场景、角色舞蹈和镜头轨迹也已在本地档案中找到；目前未匹配到可直接播放的舞会成片。素材处理工具仅保留在本地。构建时按 `scripts/media-assets.json` 下载并校验已发布的预览资源包，部署和播放无需 Python。
+
+### 原始妆造与角色动作
+
+换装镜按游戏的脸型系列、隐藏标记与排序配置组织面容；发型区分基础发型、时装发型和染色款，并提供同款配色。新增脸型资源关联和 139 组原始脸部变形数据，头部、独立眼球与眉毛共同变形。眼妆使用各脸型的原始 UV 区域；瞳色和眉色保留原始 RGBA 染色遮罩，避免透明图片解码造成通道丢失。分类、搭配及自定义颜色继续保存在浏览器。
+
+魔杖模型特效读取原 SFX 的缩放、旋转、纹理、透明度曲线和持续时间。寝室「动作」可以播放原始行走、奔跑、挥手、舞会待机及当前魔杖的持杖待机和致意动作；重新走动即可退出展示。复杂噪声、折射、部分动态瞳纹和专用唇妆仍未完全复现游戏引擎的着色效果，网页效果不等同于游戏原生画面。
+
+回归检查：`node --test scripts/appearance.test.mjs scripts/fireworks.test.mjs`（Node.js 22）。

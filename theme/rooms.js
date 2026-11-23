@@ -3,7 +3,7 @@ const store={get(k,f){try{return JSON.parse(localStorage.getItem('hpm.'+k))??f}c
 let activeRoom,roomGeneration=0,avatarSex='male',actions={},motion='',walkingGoal=null;
 let route=[];
 const pressed=new Set(), upAxis=new THREE.Vector3(0,1,0);
-function freeRoom(room){const geometries=new Set(),materials=new Set(),textures=new Set();room.traverse(o=>{if(o.geometry)geometries.add(o.geometry);for(const m of [].concat(o.material||[])){materials.add(m);if(m.map)textures.add(m.map)}});for(const v of [...textures,...materials,...geometries])v.dispose()}
+function freeRoom(room){const geometries=new Set(),materials=new Set(),textures=new Set();room.traverse(o=>{if(o.geometry)geometries.add(o.geometry);for(const t of o.userData.decalMaps||[])textures.add(t);for(const m of [].concat(o.material||[])){materials.add(m);if(m.map)textures.add(m.map);for(const key of ['appearanceBase','baseHair'])if(m.userData[key])textures.add(m.userData[key])}});for(const v of [...textures,...materials,...geometries])v.dispose()}
 function selectRoom(house){
  window.saveRoomPose?.();const token=++roomGeneration;
  id('house').value=house;id('roomState').textContent='正在打开寝室…';
@@ -28,7 +28,7 @@ function frameAvatar(){
  controls.minDistance=12;controls.maxDistance=49;controls.maxPolarAngle=Math.PI*.52;controls.enablePan=false;controls.update()
 }
 function avatarReady(g,sex){
- actions={};motion='';avatarSex=sex||'';walkingGoal=null;pressed.clear();
+ window.cancelManualMotion?.();actions={};motion='';avatarSex=sex||'';walkingGoal=null;pressed.clear();
  if(sex){store.set('playerSex',sex);model.position.set(40,0,-30);model.rotation.y=Math.atan2(-14,-36);model.traverse(o=>{if(o.isMesh)o.castShadow=true});mixer.stopAllAction();for(const clip of g.animations)actions[clip.name]=mixer.clipAction(clip);playMovement('idle');restoreRoomView();window.restoreWardrobe?.();window.resumeSession?.();if(window.mirrorPending){window.mirrorPending=false;window.openMirror?.()}}
 }
 function playMovement(next){if(next===motion||!actions[next])return;actions[motion]?.fadeOut(.16);actions[next].reset().fadeIn(.16).play();motion=next}
@@ -40,7 +40,8 @@ function moveAvatar(dt){
  const delta=direction.clone().cross(upAxis).multiplyScalar(x).addScaledVector(direction,z);
  if(x||z){walkingGoal=null;route=[]}
  if(walkingGoal){delta.subVectors(walkingGoal,model.position);delta.y=0;if(delta.length()<.25){walkingGoal=route.shift()||null;delta.setScalar(0)}}
- if(delta.lengthSq()<.001){playMovement('idle');return}
+ if(delta.lengthSq()<.001){if(!window.manualMotionActive?.())playMovement('idle');return}
+ if(window.cancelManualMotion)window.cancelManualMotion();
  const running=pressed.has('shift');playMovement(running?'run':'walk');delta.normalize();model.rotation.y=Math.atan2(delta.x,delta.z);
  const old=model.position.clone();model.position.addScaledVector(delta,Math.min(dt*(running?18:9),walkingGoal?old.distanceTo(walkingGoal):Infinity));
  if(floorIndex(model.position.x,model.position.z)<0){if(floorIndex(old.x,model.position.z)>=0)model.position.x=old.x;else if(floorIndex(model.position.x,old.z)>=0)model.position.z=old.z;else model.position.copy(old)}
