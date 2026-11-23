@@ -106,7 +106,7 @@ async function wandEffects(item,donor){
 }
 async function prepareWandAction(name){
  if(!name||actions[name])return;
- const key=window.wandActions?.[avatarSex]?.[name]||window.nativeMotions?.[avatarSex]?.[name];if(!key)return;
+ const key=window.playerMotionCatalog?.keys[avatarSex]?.[name]||window.wandActions?.[avatarSex]?.[name]||window.nativeMotions?.[avatarSex]?.[name];if(!key)return;
  const owner=model,clip=await loadPetAction(owner,key);
  if(owner===model&&clip)actions[name]=mixer.clipAction(clip)
 }

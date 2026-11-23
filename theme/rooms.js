@@ -7,6 +7,7 @@ function freeRoom(room){const geometries=new Set(),materials=new Set(),textures=
 function selectRoom(house){
  window.saveRoomPose?.();const token=++roomGeneration;
  id('house').value=house;id('roomState').textContent='正在打开寝室…';
+ window.syncHousePicker?.();
  const script=document.createElement('script');
  const show=g=>{
    if(token!==roomGeneration){freeRoom(g.scene);return}
@@ -29,6 +30,7 @@ function frameAvatar(){
 }
 function avatarReady(g,sex){
  window.cancelManualMotion?.();actions={};motion='';avatarSex=sex||'';walkingGoal=null;pressed.clear();
+ if(!id('motionsPanel').hidden)window.showNativeMotions?.();
  if(sex){store.set('playerSex',sex);model.position.set(40,0,-30);model.rotation.y=Math.atan2(-14,-36);model.traverse(o=>{if(o.isMesh)o.castShadow=true});mixer.stopAllAction();for(const clip of g.animations)actions[clip.name]=mixer.clipAction(clip);playMovement('idle');restoreRoomView();window.restoreWardrobe?.();window.resumeSession?.();if(window.mirrorPending){window.mirrorPending=false;window.openMirror?.()}}
 }
 function playMovement(next){if(next===motion||!actions[next])return;actions[motion]?.fadeOut(.16);actions[next].reset().fadeIn(.16).play();motion=next}

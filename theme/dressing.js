@@ -7,16 +7,17 @@ const keyBone=name=>name.toLowerCase().replace(/\s+/g,'_');
 function outfit(){return store.get('outfit.'+avatarSex,{})}
 function resource(key){
  if(!key)return Promise.resolve('');
+ if(window.playerMotionCatalog?.bundles[key])return loadMotionResource(key);
  if(waitAssets.has(key))return waitAssets.get(key).promise;
  let resolve,reject;const promise=new Promise((a,b)=>{resolve=a;reject=b});waitAssets.set(key,{promise,resolve});
- const s=document.createElement('script');s.src=window.faceRuntime?.resources[key]||window.motionResources?.[key]||window.fxResources?.[key]||'editable/wear/'+key+'.js';s.onload=()=>{s.remove();waitAssets.delete(key)};s.onerror=()=>{s.remove();waitAssets.delete(key);reject(Error('素材读取失败'))};document.head.append(s);return promise
+ const s=document.createElement('script');s.src=window.materialResources?.[key]||window.faceRuntime?.resources[key]||window.motionResources?.[key]||window.fxResources?.[key]||'editable/wear/'+key+'.js';s.onload=()=>{s.remove();waitAssets.delete(key)};s.onerror=()=>{s.remove();waitAssets.delete(key);reject(Error('素材读取失败'))};document.head.append(s);return promise
 }
 window.wearResource=(k,v)=>waitAssets.get(k)?.resolve(v);
 async function loadPetAction(scene,key){
    const [frames,fps,channels]=await resource(key);const tracks=[];
-   for(const [name,prop,raw] of channels){
+   for(const [name,prop,raw,packing] of channels){
      if(!scene.getObjectByName(name))continue;
-     const values=new Float32Array(Uint8Array.from(atob(raw),c=>c.charCodeAt(0)).buffer);
+     const values=decodeMotionValues(prop,raw,packing);
      const count=values.length/(prop==='quaternion'?4:3);
      const times=Float32Array.from({length:count},(_,i)=>i/fps);
      const Track=prop==='quaternion'?THREE.QuaternionKeyframeTrack:THREE.VectorKeyframeTrack;
@@ -34,7 +35,7 @@ async function readWear(item){
  gltf=await new Promise((yes,no)=>new THREE.GLTFLoader(mgr).parse(Uint8Array.from(atob(raw),v=>v.charCodeAt(0)).buffer,'',yes,no));
  }
  const materials=new Map();gltf.scene.traverse(o=>{if(o.material)materials.set(o.material,gltf.parser.associations.get(o.material)?.materials??0)});
- await Promise.all([...materials].map(async ([mat,i])=>{if(!item.t[i])return;const data=(location.protocol!=='file:'&&window.wearURLs?.[item.t[i]])||await resource(item.t[i]);const t=await new Promise((yes,no)=>new THREE.TextureLoader().load(data,yes,undefined,no));t.flipY=false;t.encoding=THREE.sRGBEncoding;mat.map?.dispose();mat.map=t;mat.needsUpdate=true}));
+ await Promise.all([...materials].map(async ([mat,i])=>{if(!item.t[i])return;const data=(location.protocol!=='file:'&&window.wearURLs?.[item.t[i]])||await resource(item.t[i]);const t=await new Promise((yes,no)=>new THREE.TextureLoader().load(data,yes,undefined,no));t.flipY=false;t.encoding=THREE.sRGBEncoding;mat.map?.dispose();mat.map=t;if(item.alphaTest!==undefined)mat.alphaTest=item.alphaTest;mat.needsUpdate=true}));
  if([103,104].includes(item.s)&&window.petClips?.[item.m]){
    const pet=gltf.scene,mix=new THREE.AnimationMixer(pet);const keys=petVariants[item.m]||[petClips[item.m]];
    const first=await loadPetAction(pet,keys[0]);if(first){const action=mix.clipAction(first).play();pet.userData.motion={mix,keys,idx:0,elapsed:0,action,actions:new Map([[keys[0],action]]),pending:false};mix.update(0)}
