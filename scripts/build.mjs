@@ -36,6 +36,7 @@ async function unpack([name,expected]){
 }
 await mkdir(out,{recursive:true});await mkdir('.asset-cache',{recursive:true});
 await cp('site',out,{recursive:true});
+await cp('LICENSE',out+'/LICENSE.txt');
 await cp('theme/card-gallery.js',out+'/card-gallery.js');
 await cp('vendor/three',out+'/vendor/three',{recursive:true});
 await cp('theme',out+'/theme',{recursive:true,filter:p=>!p.endsWith('/previews')});
@@ -43,9 +44,9 @@ for(const file of ['workshop.js','wear-catalog.js','makeup-catalog.js','编辑�
 await writeFile(out+'/theme/wear-http.js','window.wearURLs={};\n');
 const archive='https://github.com/auenger/hpm/releases/tag/memorial-assets';
 let dorm=await readFile('index.html','utf8');
-dorm=dorm.replace('collection.html?group=剧情与任务',archive).replace('collection.html?group=魔咒卡牌','index.html').replace('collection.html?group=卡牌与回响','index.html').replaceAll('href="collection.html"','href="index.html"');
-await writeFile(out+'/dorm.html',dorm);
-await writeFile(out+'/collection.html','<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=index.html"><a href="index.html">打开素材馆</a>');
+dorm=dorm.replace('collection.html?group=剧情与任务',archive).replace('collection.html?group=魔咒卡牌','cards.html').replace('collection.html?group=卡牌与回响','cards.html').replaceAll('href="collection.html"','href="index.html"');
+await writeFile(out+'/dorm.html',dorm.replace('</title>','</title><link rel="icon" href="favicon.ico" sizes="32x32"><link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png"><link rel="manifest" href="site.webmanifest"><link rel="canonical" href="https://hpm.pub/dorm.html">'));
+await writeFile(out+'/collection.html','<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=cards.html"><a href="cards.html">打开素材馆</a>');
 await writeFile(out+'/theme/dorm.js',(await readFile('theme/dorm.js','utf8')).replace("const profile=type==='profile';","if(type==='motions'||type==='archive'){location.href='"+archive+"';return}const profile=type==='profile';"));
 const packs=Object.entries(JSON.parse(await readFile('tools/runtime-assets.json','utf8')));
 let next=0;await Promise.all(Array.from({length:3},async()=>{while(next<packs.length)await unpack(packs[next++])}));

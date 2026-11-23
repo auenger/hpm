@@ -1,8 +1,9 @@
 const byId=id=>document.getElementById(id),viewer=byId('viewer');
 function el(tag,text){const node=document.createElement(tag);if(text)node.textContent=text;return node}
 function link(text,url){const a=el('a',text);a.href=url;a.download='';return a}
-let mode='cards',type='全部',limit=36;
+let mode=location.hash==='#films'?'films':'cards',type='全部',limit=36;
 function render(){
+ byId('search').placeholder=mode==='cards'?'搜索卡名、咒语或编号':'搜索影片';
  const q=byId('search').value.trim().toLowerCase(),cards=mode==='cards';byId('types').hidden=!cards;
  const list=cards?spellCards.filter(c=>(type==='全部'||c.type===type)&&[c.name,c.word,c.type,c.id].join(' ').toLowerCase().includes(q)):publicVideos.filter(v=>v.name.toLowerCase().includes(q));
  byId('count').textContent=list.length+(cards?' 张卡牌':' 部影片');byId('grid').replaceChildren(...list.slice(0,limit).map(cards?cardTile:videoTile));byId('more').hidden=list.length<=limit;
@@ -13,5 +14,5 @@ function videoTile(v){
  b.append(art,el('b',v.name));b.onclick=()=>{const video=el('video');video.controls=true;video.playsInline=true;video.src=v.url;byId('title').textContent=v.name;byId('media').replaceChildren(video);byId('path').textContent='';byId('downloads').replaceChildren(link('保存影片',v.url));viewer.showModal()};return b
 }
 for(const label of ['全部','咒语卡','召唤卡','伙伴卡']){const b=el('button',label);b.setAttribute('aria-pressed',String(label===type));b.onclick=()=>{type=label;for(const n of byId('types').children)n.setAttribute('aria-pressed',String(n===b));limit=36;render()};byId('types').append(b)}
-for(const k of ['cards','films'])byId(k).onclick=()=>{mode=k;byId('search').value='';byId('search').placeholder=k==='cards'?'搜索卡名、咒语或编号':'搜索影片';limit=36;render()};
+for(const k of ['cards','films'])byId(k).onclick=()=>{mode=k;history.replaceState(null,'',k==='films'?'#films':location.pathname);byId('search').value='';byId('search').placeholder=k==='cards'?'搜索卡名、咒语或编号':'搜索影片';limit=36;render()};
 byId('close').onclick=()=>viewer.close();viewer.onclose=()=>byId('media').replaceChildren();byId('more').onclick=()=>{limit+=36;render()};byId('search').oninput=()=>{limit=36;render()};render()

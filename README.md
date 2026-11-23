@@ -2,7 +2,7 @@
 
 有些人记得第一次学会的魔咒，有些人还记得寝室里自己的那张床。这是玩家为《哈利波特：魔法觉醒》做的一本纪念册。我们把熟悉的校袍、魔杖、卡面和寝室收在一起，希望停服以后，大家还能回来看看，找到属于自己的那段霍格沃茨时光。
 
-[在线翻阅卡牌与影片](https://auenger.github.io/hpm/) · [下载影音和素材包](https://github.com/auenger/hpm/releases/tag/memorial-assets)
+[纪念册首页 · hpm.pub](https://hpm.pub/) · [魔咒卡册与影片](https://hpm.pub/cards.html) · [下载影音和素材包](https://github.com/auenger/hpm/releases/tag/memorial-assets)
 
 ## 可以看什么
 
@@ -25,7 +25,7 @@ npm run build
 npm run preview
 ```
 
-构建输出为 `dist/`，其中 `index.html` 是卡册，`dorm.html` 是三维寝室。网页由静态文件服务器直接托管。视频单独存放在 GitHub Releases，浏览到视频时才会加载。
+构建输出为 `dist/`，其中 `index.html` 是纪念首页，`cards.html` 是卡册，`dorm.html` 是三维寝室。网页由静态文件服务器直接托管。视频单独存放在 GitHub Releases，浏览到视频时才会加载。
 
 ## 部署至 Cloudflare Pages
 
@@ -46,3 +46,9 @@ Git 连接成功后，推送到 `main` 会触发生产部署。在 Pages 项目�
 已经备有完整提取目录的玩家可以运行 `npm run dev:archive`，在 <http://127.0.0.1:4177/> 使用原尺寸贴图、素材索引与可编辑模型。macOS 也可以双击「打开纪念册.command」。Release 中的分卷均为独立 ZIP，解压到同一项目根目录可保留原相对路径。Python 脚本用于从游戏文件提取、转换素材，日常前端启动、构建和部署均使用 Node.js。
 
 这是玩家制作的非官方纪念项目。游戏名称、角色、美术、音乐和影像归各自权利人所有。
+
+## 使用许可与权利联系
+
+本站仅供玩家纪念和非商业交流。项目原创代码、工具及文字适用[非商业使用许可](LICENSE)，游戏素材权利归各自权利人，第三方软件保留原许可。权利问题可通过 [GitHub Issues](https://github.com/auenger/hpm/issues) 联系维护者。
+
+网站图标来源为[游戏中文官网](https://www.harrypottermagicawakened.com/cn/)：favicon 使用官网原文件，触屏图标由官网下载区使用的应用图标缩放，分享预览使用官网分享图。

@@ -49,6 +49,7 @@ function initRig(){
    baseParts.push([classifyBase(o),o]);
  });for(const [s,o] of baseParts)if(s===2)retainLimbs(o)
 }
+const outfitHeads=new WeakMap();
 function syncOutfitSkin(){
  const outfit=installed.get(3);
  const customFace=installed.has(2);
@@ -58,15 +59,32 @@ function syncOutfitSkin(){
    mesh.visible=!customFace&&!outfitHead;
    if(mesh.userData.limbs)mesh.userData.limbs.visible=customFace&&!outfitHead
  }
- if(outfitHead)outfitHead.visible=!customFace
+ const cached=outfitHeads.get(model)?.head;
+ if(cached)cached.visible=!!outfitHead&&!customFace
+}
+function loadOutfitHead(owner){
+ const cached=outfitHeads.get(owner);
+ if(cached)return cached.ready;
+ const face=defaultFace(),entry={head:null};
+ entry.ready=(async()=>{
+   const donor=await readWear(face);
+   try{
+     await assembleFace(face,donor);
+     if(owner!==model){freeRoom(donor);return null}
+     const head=attach(face,donor);
+     head.visible=false;entry.head=head;return head
+   }catch(error){freeRoom(donor);throw error}
+ })().catch(error=>{outfitHeads.delete(owner);throw error});
+ outfitHeads.set(owner,entry);
+ return entry.ready
 }
 async function assembleOutfit(item,donor){
  const part=outfitBodies[item.g];
  if(!part)return;
- const face=defaultFace();
- const [body,head]=await Promise.all([readWear(part),readWear(face)]);
- await assembleFace(face,head);
- body.name='服装配套身体';donor.add(body,head);
+ const owner=model;
+ const [head]=await Promise.all([loadOutfitHead(owner),readWear(part).then(body=>{
+   body.name='服装配套身体';donor.add(body)
+ })]);
  return head
 }
 function removeItem(slot){const old=installed.get(slot);if(old){old.parent?.remove(old);freeRoom(old);installed.delete(slot)}for(const [k,o] of baseParts)if(k===slot){o.visible=true;if(o.userData.limbs)o.userData.limbs.visible=false}if(slot===2||slot===3)syncOutfitSkin()}

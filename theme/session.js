@@ -26,6 +26,7 @@ function resumeSession(){
  if(sessionResumed||!activeRoom||!model||!avatarSex)return;
  sessionResumed=true;const saved=store.get('mirror',null);
  if(saved?.sex===avatarSex)openMirror(saved);
+ else if(new URLSearchParams(location.search).get('look')==='wardrobe')openMirror();
  else if(new URLSearchParams(location.search).get('look')==='reference'){openMirror();previewReference()}
  if(new URLSearchParams(location.search).has('look')){const url=new URL(location.href);url.searchParams.delete('look');history.replaceState(null,'',url)}
 }
