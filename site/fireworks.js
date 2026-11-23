@@ -21,6 +21,31 @@ let previousPattern;
 let selectedHouse = readStored('house', '');
 let selectedPattern = fireworkCatalog.find(pattern => pattern.id === readStored('firework', 'random')) || randomPattern;
 let refreshPending = false;
+let liveCursor = null;
+const ownEvents = new Map();
+const remoteQueue = [];
+let remoteTimer;
+function playRemote() {
+  remoteTimer = null;
+  if (document.hidden) { remoteQueue.length = 0; return; }
+  const event = remoteQueue.shift();
+  if (!event) return;
+  const pattern = fireworkCatalog.find(item => item.id === event.pattern) || fireworkCatalog[Math.floor(Math.random() * fireworkCatalog.length)];
+  launch(pattern).catch(() => {});
+  if (remoteQueue.length) remoteTimer = setTimeout(playRemote, 1000);
+}
+function receiveFireworks(data) {
+  if (!Number.isSafeInteger(data.cursor) || data.cursor < 0) return;
+  if (liveCursor !== null && !document.hidden) {
+    for (const event of data.events || []) {
+      if (event.seq > liveCursor && event.seq <= data.cursor && !ownEvents.has(event.eventId)) remoteQueue.push(event);
+    }
+    if (remoteQueue.length > 8) remoteQueue.splice(0, remoteQueue.length - 8);
+    if (!remoteTimer && remoteQueue.length) playRemote();
+  }
+  liveCursor = Math.max(liveCursor ?? 0, data.cursor);
+  for (const [key, time] of ownEvents) if (Date.now() - time > 120000) ownEvents.delete(key);
+}
 
 function readStored(key, fallback) {
   try { return JSON.parse(localStorage.getItem('hpm.' + key)) ?? fallback; }
@@ -188,10 +213,12 @@ element('closeFireworks').onclick = () => picker.close();
 
 async function sync(event) {
   const options = event ? {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(event)} : {};
-  const response = await fetch('/api/fireworks', {...options, cache:'no-store', signal:AbortSignal.timeout(10000)});
+  const query = !event && liveCursor !== null ? '?since=' + liveCursor : '';
+  const response = await fetch('/api/fireworks' + query, {...options, cache:'no-store', signal:AbortSignal.timeout(9000)});
   if (!response.ok) throw Error('Counter unavailable');
   const data = await response.json();
   if (!Number.isSafeInteger(data.total) || data.total < 0 || !Array.isArray(data.groups)) throw Error('Invalid counter');
+  if (!event) receiveFireworks(data);
   // A slower response must never overwrite a more recent click's snapshot.
   if (data.total < greatest) return;
   if (status.textContent === '暂时无法读取全站计数') status.textContent = '';
@@ -210,7 +237,8 @@ element('ignite').onclick = async () => {
   previousPattern = pattern;
   status.textContent = '';
   launch(pattern).catch(() => { status.textContent = '烟花图案暂未载入，请稍后重试。'; });
-  const event = {eventId:crypto.randomUUID(), house:selectedHouse, shareRegion:true};
+  const event = {eventId:crypto.randomUUID(), house:selectedHouse, shareRegion:true, pattern:pattern.id};
+  ownEvents.set(event.eventId, Date.now());
   try { await sync(event); }
   catch {
     try { await sync(event); }
@@ -229,6 +257,9 @@ async function refresh() {
 refresh();
 window.addEventListener('focus', refresh);
 window.addEventListener('storage', refresh);
-document.addEventListener('visibilitychange', refresh);
-setInterval(refresh, 30000);
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { clearTimeout(remoteTimer); remoteTimer = null; remoteQueue.length = 0; }
+  else refresh();
+});
+setInterval(refresh, 10000);
 details.addEventListener('toggle', () => { if (details.open) refresh(); });

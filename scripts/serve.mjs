@@ -12,7 +12,7 @@ const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=u
 const trialFireworks = new Map();
 function trialGroups() {
   const sums = new Map();
-  for (const house of trialFireworks.values()) sums.set(house, (sums.get(house) || 0) + 1);
+  for (const {house} of trialFireworks.values()) sums.set(house, (sums.get(house) || 0) + 1);
   return Array.from(sums, ([house,total]) => ({house,total,country:'',province:''}));
 }
 http.createServer(async(req,res)=>{
@@ -20,16 +20,19 @@ http.createServer(async(req,res)=>{
    if (req.url === '/api/fireworks?groups=1') {
      res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'}).end(JSON.stringify({groups:trialGroups()})); return;
    }
-   if (req.url === '/api/fireworks') {
+   const requestURL = new URL(req.url,'http://localhost');
+   if (requestURL.pathname === '/api/fireworks') {
      if (req.method === 'POST') {
        let body = '';
-       for await (const chunk of req) { body += chunk; if (body.length > 200) { res.writeHead(413).end(); return; } }
-       const { eventId,house } = JSON.parse(body);
+       for await (const chunk of req) { body += chunk; if (body.length > 500) { res.writeHead(413).end(); return; } }
+       const { eventId,house,pattern } = JSON.parse(body);
        if (typeof eventId !== 'string') { res.writeHead(400).end(); return; }
-       if (!trialFireworks.has(eventId)) trialFireworks.set(eventId,house||'');
+       if (!trialFireworks.has(eventId)) trialFireworks.set(eventId,{eventId,house:house||'',pattern:pattern||'',seq:trialFireworks.size+1,time:Date.now()});
      } else if (req.method !== 'GET') { res.writeHead(405).end(); return; }
      res.writeHead(200, {'Content-Type':'application/json','Cache-Control':'no-store'});
-     res.end(JSON.stringify({ total:trialFireworks.size, groups:trialGroups(), scope:'local' })); return;
+     const since = requestURL.searchParams.get('since');
+     const events = since === null ? [] : [...trialFireworks.values()].filter(e=>e.seq>Number(since)&&Date.now()-e.time<=30000).slice(-8).map(({seq,eventId,pattern})=>({seq,eventId,pattern}));
+     res.end(JSON.stringify({ total:trialFireworks.size, groups:trialGroups(), scope:'local', cursor:trialFireworks.size, events })); return;
    }
    if(!['GET','HEAD'].includes(req.method)){res.writeHead(405).end();return}
    let path=decodeURIComponent(new URL(req.url,'http://localhost').pathname);

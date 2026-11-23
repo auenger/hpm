@@ -16,3 +16,7 @@ BEGIN
   INSERT INTO firework_groups VALUES(NEW.house,NEW.country,NEW.province,1)
   ON CONFLICT(house,country,province) DO UPDATE SET total=total+1;
 END;
+CREATE TABLE IF NOT EXISTS firework_live (
+  seq INTEGER PRIMARY KEY AUTOINCREMENT, event_id TEXT NOT NULL UNIQUE,
+  pattern TEXT NOT NULL, created_at INTEGER NOT NULL DEFAULT (unixepoch())
+);
