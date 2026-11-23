@@ -11,5 +11,5 @@ async function openPanel(type){if(type==='wardrobe'&&window.openMirror){openMirr
 document.querySelectorAll('[data-panel]').forEach(b=>b.onclick=()=>openPanel(b.dataset.panel));
 id('closePanel').onclick=()=>panel.close();panel.onclick=e=>{if(e.target===panel)panel.close()};
 id('map').onclick=()=>location.href='collection.html';for(const [button,sex] of [['boy','male'],['girl','female']])id(button).onclick=()=>{panel.close();starter(sex)};
-document.addEventListener('keydown',e=>{if(!panel.open&&e.key.toLowerCase()==='f')openPanel('wardrobe')});
+document.addEventListener('keydown',e=>{if(!panel.open&&!id('studentBook')?.open&&e.key.toLowerCase()==='f')openPanel('wardrobe')});
 if(new URLSearchParams(location.search).has('asset'))openPanel('archive');

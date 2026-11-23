@@ -27,7 +27,7 @@ function starter(sex){
 id('girl').onclick=()=>starter('female');id('boy').onclick=()=>starter('male');
 id('play').onclick=()=>{playing=!playing;id('play').textContent=playing?'暂停动作':'播放动作'};
 id('bones').onclick=()=>{showBones=!showBones;if(helper)helper.visible=showBones;id('bones').querySelector('span').textContent=showBones?'隐藏骨骼':'骨骼';id('bones').setAttribute('aria-pressed',showBones)};
-function animate(){requestAnimationFrame(animate);const dt=clock.getDelta();window.moveAvatar?.(Math.min(dt,.1));if(playing)mixer?.update(Math.min(dt,.1));if(renderer){window.followSun?.();controls.update();window.updateRoomView?.();window.stepCompanion?.(playing?Math.min(dt,.1):0);renderer.render(scene,camera)}}animate();
+function animate(){requestAnimationFrame(animate);const dt=clock.getDelta();window.moveAvatar?.(Math.min(dt,.1));if(playing)mixer?.update(Math.min(dt,.1));if(renderer){window.followSun?.();controls.update();window.updateRoomView?.();window.stepCompanion?.(playing?Math.min(dt,.1):0);renderer.render(scene,camera);window.renderStudentPortrait?.()}}animate();
 const sections={boy:/\/(boy|male)\//,girl:/\/(girl|female)\//,wand:/mozhang|wand/,pet:/maotouying|shenqidongwu|xiuxiu|yuechishou|chongwu/,partner:/model\/(partner|canon|original)\//};
 const words={'clothes':'服装 长袍 衣服','hair':'头发 发型','hat':'帽子','face':'妆容 脸型','body':'身体','scarf':'围巾','earring':'耳饰','brooch':'胸针','bag':'背包','glasses':'眼镜','mozhang':'魔杖','maotouying':'猫头鹰','shenqidongwu':'神奇动物 宠物'};
 let results=[],offset=0;

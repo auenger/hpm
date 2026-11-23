@@ -22,3 +22,8 @@ __pycache__/
 /*-unavailable*.json
 /config-unresolved.json
 /preview-errors.json
+
+/tools/
+*.py
+*.pyw
+.venv/

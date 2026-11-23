@@ -33,7 +33,7 @@ function avatarReady(g,sex){
 }
 function playMovement(next){if(next===motion||!actions[next])return;actions[motion]?.fadeOut(.16);actions[next].reset().fadeIn(.16).play();motion=next}
 function moveAvatar(dt){
- if(!model||!avatarSex||!activeRoom||!playing||id('panel').open||document.body.classList.contains('dressing'))return;
+ if(!model||!avatarSex||!activeRoom||!playing||id('panel').open||id('studentBook')?.open||document.body.classList.contains('dressing'))return;
  const x=Number(pressed.has('d')||pressed.has('arrowright'))-Number(pressed.has('a')||pressed.has('arrowleft'));
  const z=Number(pressed.has('w')||pressed.has('arrowup'))-Number(pressed.has('s')||pressed.has('arrowdown'));
  const direction=new THREE.Vector3();camera.getWorldDirection(direction);direction.y=0;direction.normalize();
@@ -48,7 +48,7 @@ function moveAvatar(dt){
 }
 for(const type of ['keydown','keyup'])window.addEventListener(type,e=>{
  const key=e.key.toLowerCase();if(type==='keyup'){pressed.delete(key);return}
- if(e.target.matches('input,select,textarea')||id('panel').open||document.body.classList.contains('dressing'))return;
+ if(e.target.matches('input,select,textarea')||id('panel').open||id('studentBook')?.open||document.body.classList.contains('dressing'))return;
  if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright','shift'].includes(key)){e.preventDefault();pressed.add(key)}
 });
 window.addEventListener('blur',()=>{pressed.clear();walkingGoal=null});

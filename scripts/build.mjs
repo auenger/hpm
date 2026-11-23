@@ -48,6 +48,6 @@ dorm=dorm.replace('collection.html?group=剧情与任务',archive).replace('coll
 await writeFile(out+'/dorm.html',dorm.replace('</title>','</title><link rel="icon" href="favicon.ico" sizes="32x32"><link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png"><link rel="manifest" href="site.webmanifest"><link rel="canonical" href="https://hpm.pub/dorm.html">'));
 await writeFile(out+'/collection.html','<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=cards.html"><a href="cards.html">打开素材馆</a>');
 await writeFile(out+'/theme/dorm.js',(await readFile('theme/dorm.js','utf8')).replace("const profile=type==='profile';","if(type==='motions'||type==='archive'){location.href='"+archive+"';return}const profile=type==='profile';"));
-const packs=Object.entries(JSON.parse(await readFile('tools/runtime-assets.json','utf8')));
+const packs=Object.entries(JSON.parse(await readFile('scripts/runtime-assets.json','utf8')));
 let next=0;await Promise.all(Array.from({length:3},async()=>{while(next<packs.length)await unpack(packs[next++])}));
 console.log('静态站点已生成到 dist/');
