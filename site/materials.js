@@ -5,7 +5,7 @@ for(const [key,title] of Object.entries(categories))select.add(new Option(title,
 function render(){
  list.replaceChildren();
  const rows=volumes.filter(r=>r[0].replace(/-\d+\.zip$/,'')===select.value);
- document.querySelector('#count').textContent=rows.length+' 个分卷';
+ document.querySelector('#packCount').textContent=rows.length+' 个分卷';
  for(const [file,count,bytes,first,last] of rows){
    const line=document.createElement('details'),label=document.createElement('summary'),path=document.createElement('p'),download=document.createElement('a');
    label.textContent=file+' · '+(bytes/1048576).toFixed(1)+' MiB · '+count.toLocaleString()+' 个文件';
