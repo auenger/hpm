@@ -1,0 +1,8 @@
+{
+  "name": "magic-awakened-memorial",
+  "private": true,
+  "scripts": {
+    "dev": "python3 tools/serve.py",
+    "start": "python3 tools/serve.py"
+  }
+}
