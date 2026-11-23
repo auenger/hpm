@@ -17,3 +17,8 @@ __pycache__/
 /archive-sha256.tsv
 /*inventory.tsv
 /manifest-only.txt
+/dist/
+/.asset-cache/
+/*-unavailable*.json
+/config-unresolved.json
+/preview-errors.json

@@ -2,7 +2,14 @@
   "name": "magic-awakened-memorial",
   "private": true,
   "scripts": {
-    "dev": "python3 tools/serve.py",
-    "start": "python3 tools/serve.py"
+    "build": "node scripts/build.mjs",
+    "dev": "npm run build && node scripts/serve.mjs",
+    "preview": "node scripts/serve.mjs",
+    "start": "npm run dev",
+    "dev:archive": "node scripts/serve.mjs --archive"
+  },
+  "description": "霍格沃茨纪念册 · 魔法觉醒玩家素材馆",
+  "engines": {
+    "node": ">=20"
   }
 }
