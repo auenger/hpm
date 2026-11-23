@@ -18,7 +18,7 @@
 npm run dev
 ```
 
-打开 <http://127.0.0.1:4178/>。首次构建会从本项目的 GitHub Release 下载约 939 MiB 的三维预览资源，逐包校验 SHA-256 后解压。构建环境需要有 `unzip`。素材缓存在 `.asset-cache/`，后续构建可以复用。
+打开 <http://127.0.0.1:4178/>。首次构建会从本项目的 GitHub Release 下载约 841 MiB 的三维预览资源，逐包校验 SHA-256 后解压。构建环境需要有 `unzip`。素材缓存在 `.asset-cache/`，后续构建可以复用。
 
 ```sh
 npm run build

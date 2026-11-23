@@ -43,7 +43,7 @@ for(const file of ['workshop.js','wear-catalog.js','makeup-catalog.js','编辑�
 await writeFile(out+'/theme/wear-http.js','window.wearURLs={};\n');
 const archive='https://github.com/auenger/hpm/releases/tag/memorial-assets';
 let dorm=await readFile('index.html','utf8');
-dorm=dorm.replace('collection.html?group=剧情与任务',archive).replace('collection.html?group=魔咒卡牌','index.html').replace('collection.html?group=卡牌与回响','index.html').replaceAll('href="collection.html"','href="index.html"').replace('src="theme/main.js"','src="theme/main.js"');
+dorm=dorm.replace('collection.html?group=剧情与任务',archive).replace('collection.html?group=魔咒卡牌','index.html').replace('collection.html?group=卡牌与回响','index.html').replaceAll('href="collection.html"','href="index.html"');
 await writeFile(out+'/dorm.html',dorm);
 await writeFile(out+'/collection.html','<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=index.html"><a href="index.html">打开素材馆</a>');
 await writeFile(out+'/theme/dorm.js',(await readFile('theme/dorm.js','utf8')).replace("const profile=type==='profile';","if(type==='motions'||type==='archive'){location.href='"+archive+"';return}const profile=type==='profile';"));
