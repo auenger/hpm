@@ -137,7 +137,7 @@ async function selectItem(item){
  selectionReady=false;id('equip').disabled=true;id('wandDemo').hidden=item.s!==101||(!item.salute&&!item.attack);id('itemName').textContent=item.n;id('itemDesc').textContent=item.d?.replace(/<[^>]*>|#[a-f0-9]{6}/gi,'')||'';
  id('points').textContent=item.p?'收集度　+'+item.p:'';id('itemTags').replaceChildren();
  for(const text of [...new Set([slots[item.s],...item.tags.map(k=>tagNames[k]||(!/^[a-z0-9_]+$/i.test(k)?k:''))].filter(Boolean))]){const span=document.createElement('span');span.textContent=text;id('itemTags').append(span)}
- id('faceConfig').hidden=!item.config;if(item.config)id('faceConfig').href='configs/'+item.config+'.json';id('star').textContent=favorites.has(item.id)?'★':'☆';id('wearState').textContent='正在试穿…';markCards();
+ id('star').textContent=favorites.has(item.id)?'★':'☆';id('wearState').textContent='正在试穿…';markCards();
  try{if(await setSlot(item.s,item)&&token===previewVersion){selectionReady=true;if(!referencePieces.length){id('equip').disabled=false;id('wearState').textContent=outfit()[item.s]===item.id?'正在使用':'试穿中'}}}
  catch(e){if(token===previewVersion){id('wearState').textContent=e.message;setSlot(item.s,itemMap.get(outfit()[item.s])).catch(console.warn)}}
 }

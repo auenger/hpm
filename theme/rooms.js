@@ -14,7 +14,7 @@ function selectRoom(house){
    if(activeRoom){scene.remove(activeRoom);freeRoom(activeRoom)}
    activeRoom=g.scene;activeRoom.traverse(o=>{if(o.isMesh)o.receiveShadow=true});activeRoom.name=house;scene.add(activeRoom);document.body.classList.add('inRoom');
    scene.background=new THREE.Color(0x574a3d);store.set('house',house);
-   id('roomState').textContent='';id('roomGLB').href='editable/dorms/'+house+'.glb';window.restoreRoomView?.();window.resumeSession?.()
+   id('roomState').textContent='';window.restoreRoomView?.();window.resumeSession?.()
  };
  const failed=()=>{if(token===roomGeneration)id('roomState').textContent='场景读取失败'};
  if(location.protocol!=='file:'){loader.load('editable/dorms/'+house+'.glb',show,undefined,failed);return}

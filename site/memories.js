@@ -37,13 +37,13 @@ function open(index) {
   const stage = id('memoryMedia'); stage.replaceChildren(); id('memoryTitle').textContent = item.title;
   const playable = item.kind === '音乐' || item.kind === '视频';
   const media = node(item.kind === '音乐' ? 'audio' : item.kind === '视频' ? 'video' : 'img');
-  if (playable) { media.controls=true;media.preload='metadata'; if (item.kind === '视频') { media.playsInline=true;if(item.poster)media.poster=item.poster; } }
+  if (playable) { media.controls=true;media.setAttribute('controlslist','nodownload');media.preload='metadata'; if (item.kind === '视频') { media.playsInline=true;if(item.poster)media.poster=item.poster; } }
   else media.alt=item.title;
   if (item.kind === '音乐' && item.poster) { const image = new Image(); image.src=item.poster;image.alt='';image.className='audio-cover';stage.append(image); }
-  media.onerror = () => { if (selected === index) {const error=node('p','素材暂时未能载入，请重试，或通过“保存素材”打开。');error.className='media-error';stage.append(error);} };
-  media.src=item.url;stage.append(media);
+  media.onerror = () => { if (selected === index) {const error=node('p','这段回忆暂时无法播放，请稍后再试。');error.className='media-error';stage.append(error);} };
+  if (item.url.startsWith('https://github.com/auenger/hpm/releases/')) stage.append(node('p','这段影片已暂停提供。'));
+  else { media.src=item.url;stage.append(media); }
   id('memoryMeta').textContent=[item.kind,item.duration ? duration(item.duration) : '',...(item.tags || [])].filter(Boolean).join(' · ');
-  id('memorySave').href=item.url;id('memorySave').download=item.title + '.' + item.url.split('.').at(-1);
   id('memoryPrev').disabled=index===0;id('memoryNext').disabled=index>=matching.length-1;
   if (!id('memoryViewer').open) id('memoryViewer').showModal();
 }

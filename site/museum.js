@@ -1,6 +1,5 @@
 const byId=id=>document.getElementById(id),viewer=byId('viewer');
 function el(tag,text){const node=document.createElement(tag);if(text)node.textContent=text;return node}
-function link(text,url){const a=el('a',text);a.href=url;a.download='';return a}
 let mode=location.hash==='#films'?'films':'cards',type='全部',limit=36;
 function render(){
  byId('search').placeholder=mode==='cards'?'搜索卡名、咒语或编号':'搜索影片';
@@ -11,7 +10,7 @@ function render(){
 }
 function videoTile(v){
  const b=el('button'),art=el('span');b.className='card';art.className='art';if(v.poster){const img=el('img');img.src=v.poster;img.alt='';img.loading='lazy';art.append(img)}else art.append(el('b','▶'));
- b.append(art,el('b',v.name));b.onclick=()=>{const video=el('video');video.controls=true;video.playsInline=true;video.src=v.url;byId('title').textContent=v.name;byId('media').replaceChildren(video);byId('path').textContent='';byId('downloads').replaceChildren(link('保存影片',v.url));viewer.showModal()};return b
+ b.append(art,el('b',v.name));b.onclick=()=>{const video=el('video');video.controls=true;video.setAttribute('controlslist','nodownload');video.playsInline=true;byId('title').textContent=v.name;if(v.url.startsWith('https://github.com/auenger/hpm/releases/'))byId('media').replaceChildren(el('p','这段影片已暂停提供。'));else{video.src=v.url;byId('media').replaceChildren(video);}byId('path').textContent='';viewer.showModal()};return b
 }
 for(const label of ['全部','咒语卡','召唤卡','伙伴卡']){const b=el('button',label);b.setAttribute('aria-pressed',String(label===type));b.onclick=()=>{type=label;for(const n of byId('types').children)n.setAttribute('aria-pressed',String(n===b));limit=36;render()};byId('types').append(b)}
 for(const k of ['cards','films'])byId(k).onclick=()=>{mode=k;history.replaceState(null,'',k==='films'?'#films':location.pathname);byId('search').value='';byId('search').placeholder=k==='cards'?'搜索卡名、咒语或编号':'搜索影片';limit=36;render()};

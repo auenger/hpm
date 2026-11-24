@@ -1,8 +1,11 @@
 # 霍格沃茨纪念册
 
+> 当前为仅展示版本：素材包下载、原件保存、模型及工程导出已关闭。GitHub 素材 Release 已转为草稿，仓库暂为私有。部署使用本地构建，不再自动从公开 Release 获取素材。
+
+
 有些人记得第一次学会的魔咒，有些人还记得寝室里自己的那张床。这是玩家为《哈利波特：魔法觉醒》做的一本纪念册。我们把熟悉的校袍、魔杖、卡面和寝室收在一起，希望停服以后，大家还能回来看看，找到属于自己的那段霍格沃茨时光。
 
-[纪念册首页 · hpm.pub](https://hpm.pub/) · [魔咒卡册与影片](https://hpm.pub/cards.html) · [回忆素材馆](https://hpm.pub/materials.html) · [双人舞会](https://hpm.pub/ballroom.html) · [下载影音和素材包](https://github.com/auenger/hpm/releases/tag/memorial-assets)
+[纪念册首页 · hpm.pub](https://hpm.pub/) · [魔咒卡册与影片](https://hpm.pub/cards.html) · [回忆素材馆](https://hpm.pub/materials.html) · [双人舞会](https://hpm.pub/ballroom.html)
 
 ## 可以看什么
 
@@ -19,14 +22,14 @@
 npm run dev
 ```
 
-打开 <http://127.0.0.1:4178/>。首次构建会从本项目的 GitHub Release 下载约 3.2 GiB 的三维、图片、GIF 与音乐预览资源，逐包校验 SHA-256 后解压。构建环境需要有 `unzip`。素材缓存在 `.asset-cache/`，后续构建可以复用。
+打开 <http://127.0.0.1:4178/>。构建只读取维护者本机已准备的资源包，并校验 SHA-256。构建环境需要有 `unzip`；缺少本地资源时会停止，不再从网络下载。
 
 ```sh
 npm run build
 npm run preview
 ```
 
-构建输出为 `dist/`，其中 `index.html` 是纪念首页，`cards.html` 是卡册，`dorm.html` 是三维寝室。网页由静态文件服务器直接托管。视频单独存放在 GitHub Releases，浏览到视频时才会加载。
+构建输出为 `dist/`，其中 `index.html` 是纪念首页，`cards.html` 是卡册，`dorm.html` 是三维寝室。网页由静态文件服务器直接托管。原先由 GitHub Release 提供的影片已暂停提供。
 
 ## 部署至 Cloudflare Pages
 
@@ -64,9 +67,9 @@ Git 连接成功后，推送到 `main` 会触发生产部署。在 Pages 项目�
 
 ### 回忆素材馆与舞会原声
 
-[回忆素材馆](https://hpm.pub/materials.html)支持直接预览、搜索和保存 1,443 个 GIF、3,213 张图片、152 部影片，以及 40 支舞会原声（约 65 分钟）。列表使用静态缩略图，点开后播放原始 GIF；舞曲使用浏览器原生音频播放器。头像、表情、剧情插画和舞会回忆分开归类，完整原件的 ZIP 下载保留在页尾。
+[回忆素材馆](https://hpm.pub/materials.html)支持预览和搜索 1,443 个 GIF、3,213 张图片、152 部影片，以及 40 支舞会原声（约 65 分钟）。列表使用静态缩略图，点开后播放原始 GIF；舞曲使用浏览器原生音频播放器。头像、表情、剧情插画和舞会回忆分开归类，素材包、原件保存和模型导出入口已移除。
 
-舞曲依据游戏 `dance_games` 配置中的播放事件，从 `music.bnk` 的 Wwise 轨道关系还原并转为 MP3。舞会场景、角色舞蹈和镜头轨迹也已在本地档案中找到；目前未匹配到可直接播放的舞会成片。素材处理工具仅保留在本地。构建时按 `scripts/media-assets.json` 下载并校验已发布的预览资源包，部署和播放无需 Python。
+舞曲依据游戏 `dance_games` 配置中的播放事件，从 `music.bnk` 的 Wwise 轨道关系还原并转为 MP3。舞会场景、角色舞蹈和镜头轨迹也已在本地档案中找到；目前未匹配到可直接播放的舞会成片。素材处理工具仅保留在本地。构建时按 `scripts/media-assets.json` 校验本地已准备的预览资源包，部署和播放无需 Python。
 
 ### 舞会之约
 
