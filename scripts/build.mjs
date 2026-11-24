@@ -37,6 +37,16 @@ const cards=data.window.spellCards.map(card=>({...card,media:card.media.filter(i
 await writeFile(out+'/catalog.js','window.spellCards='+JSON.stringify(cards)+';\n');
 const memories=JSON.parse(await readFile('site/memory-catalog.json','utf8')).filter(item=>['图片','GIF'].includes(item.kind));
 await writeFile(out+'/memory-catalog.json',JSON.stringify(memories));
+// Returning visitors may still have the previous gallery scripts cached.
+// Version the data and page dependencies so each build loads a matching set.
+const memoryVersion=(await digest(out+'/memory-catalog.json')).slice(0,12);
+await writeFile(out+'/memories.js',(await readFile(out+'/memories.js','utf8')).replace("'memory-catalog.json'",`'memory-catalog.json?v=${memoryVersion}'`));
+const dependencies=[...publicFiles.filter(name=>/\.(js|css)$/.test(name)),'catalog.js','card-gallery.js'];
+const versions=new Map(await Promise.all(dependencies.map(async name=>[name,(await digest(out+'/'+name)).slice(0,12)])));
+for(const name of publicFiles.filter(name=>name.endsWith('.html'))){
+ const html=await readFile(out+'/'+name,'utf8');
+ await writeFile(out+'/'+name,html.replace(/\b(src|href)="([^"?#]+\.(?:js|css))"/g,(match,attr,file)=>versions.has(file)?`${attr}="${file}?v=${versions.get(file)}"`:match));
+}
 const packs=Object.entries(JSON.parse(await readFile('scripts/media-assets.json','utf8')));
 let next=0;await Promise.all(Array.from({length:3},async()=>{while(next<packs.length)await unpack(packs[next++])}));
 await rm(out+'/memory/audio',{recursive:true,force:true});
