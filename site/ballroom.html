@@ -14,6 +14,10 @@
     <div class="heading"><small>HOGWARTS MEMORIES</small><h1>舞会之约</h1></div>
     <nav id="sceneChoices" aria-label="选择舞厅"></nav>
   </header>
+  <div class="experience-toolbar" aria-label="舞会模式与镜头">
+    <div class="mode-switch" role="group" aria-label="舞会模式"><button id="modeWatch" aria-pressed="true" disabled>欣赏模式</button><button id="modeRhythm" aria-pressed="false" disabled>节奏模式 <small>试玩</small></button></div>
+    <div class="camera-switch" role="group" aria-label="镜头控制"><button id="cameraAuto" aria-pressed="false" disabled>自动运镜</button><button id="cameraManual" aria-pressed="true" disabled>自由视角</button></div>
+  </div>
   <button id="toggleSongs" class="song-toggle" aria-expanded="true" aria-controls="songPanel">♫ <span>舞曲目录</span> <b aria-hidden="true">−</b></button>
   <aside id="songPanel" aria-labelledby="songPanelTitle">
     <div class="song-heading"><h2 id="songPanelTitle">今夜，为你留一支舞</h2><span id="songCount"></span></div>
@@ -21,6 +25,25 @@
     <div id="songList"></div>
     <a class="music-archive" href="materials.html?group=舞会回忆">收藏舞会原声 ↗</a>
   </aside>
+  <section id="rhythmLayer" aria-label="飞翔天际节奏练习" hidden>
+    <div class="rhythm-hud"><div><small>个人得分</small><strong id="rhythmScore">0</strong></div><div class="combo-stat"><strong id="rhythmCombo">0</strong><small>COMBO</small></div><div><small>飞翔天际 · ★</small><span id="rhythmProgress">0 / 61</span></div><span id="rhythmPractice" hidden>分段练习</span></div>
+    <div id="rhythmField" aria-label="点击光环中的音符"></div>
+    <div id="rhythmIntro" class="rhythm-card">
+      <span class="rhythm-ornament" aria-hidden="true">✧</span><p class="eyebrow">华尔兹 · 一星练习</p><h2>让每一步，落在旋律里</h2>
+      <p>跟随光环，合拢时点击音符。<br>也可以按 <kbd>F</kbd> 或 <kbd>J</kbd> 击拍。</p>
+      <button id="startRhythm" class="gold-button" disabled>开始这一曲 <span aria-hidden="true">→</span></button>
+      <small>61 拍 · 个人最佳 <b id="rhythmBest">—</b></small>
+      <p class="trial-note">原版谱面 · 浏览器判定试玩</p>
+    </div>
+    <div id="rhythmPause" class="rhythm-pause" hidden><span>旋律暂歇</span><button id="resumeRhythm">继续共舞 ▶</button></div>
+    <details class="rhythm-settings"><summary>节奏校准 <span id="latencyValue">0 ms</span></summary><label for="rhythmCalibration">总是偏晚，调大；总是偏早，调小</label><input id="rhythmCalibration" type="range" min="-250" max="250" step="10" value="0" aria-label="点击延迟校准，毫秒"><p>播放中请先暂停。中途调整会标记为分段练习。</p></details>
+    <section id="rhythmResult" class="rhythm-card rhythm-result" aria-labelledby="resultTitle" hidden>
+      <button id="closeRhythmResult" class="result-close" aria-label="收起成绩">×</button><p class="eyebrow">飞翔天际 · 个人成绩</p><h2 id="resultTitle">谢谢你的共舞</h2><strong id="resultScore" class="result-score">0</strong><p id="resultRecord" role="status"></p>
+      <div class="result-stats"><span>准确率 <b id="resultAccuracy">0%</b></span><span>最高连击 <b id="resultCombo">0</b></span></div>
+      <dl class="judgement-counts"><div><dt>Perfect</dt><dd id="resultPerfect">0</dd></div><div><dt>Great</dt><dd id="resultGreat">0</dd></div><div><dt>Good</dt><dd id="resultGood">0</dd></div><div><dt>Miss</dt><dd id="resultMiss">0</dd></div></dl>
+      <button id="rhythmRetry" class="gold-button">再跳一曲 ↺</button><button id="rhythmWatch" class="quiet-button">回到欣赏模式</button>
+    </section>
+  </section>
   <button id="togglePartners" class="partner-toggle" aria-expanded="false" aria-controls="partnerPanel">舞伴与视角 ⌄</button>
   <aside id="partnerPanel" class="partners" aria-label="舞伴与视角">
     <p class="eyebrow">携手，再跳一曲</p>
@@ -36,11 +59,11 @@
     <div class="timeline"><time id="elapsed">0:00</time><input id="danceProgress" type="range" min="0" max="100" step="0.01" value="0" aria-label="舞曲进度" disabled><time id="duration">0:00</time></div>
     <label class="volume" title="音量"><span aria-hidden="true">♪</span><input id="danceVolume" type="range" min="0" max="1" step="0.05" value="0.7" aria-label="音乐音量"></label>
   </section>
-  <p class="view-hint">拖动环绕 · 滚轮缩放 · 空格播放 / 暂停</p>
+  <p id="viewHint" class="view-hint">拖动环绕 · 滚轮缩放 · 空格播放 / 暂停</p>
   <footer><a href="index.html">hpm.pub</a><span>玩家非商业纪念</span><a href="rights.html">权利说明</a></footer>
   <div id="danceLoading" class="dance-loading" role="status"><span class="loading-star" aria-hidden="true">✧</span><p id="loadingMessage">正在点亮舞厅…</p><button id="retryDance" hidden>重新进入舞厅</button></div>
   <audio id="danceAudio" preload="metadata"></audio>
   <script src="vendor/three/three.min.js"></script><script src="vendor/three/GLTFLoader.js"></script><script src="vendor/three/OrbitControls.js"></script>
   <script src="wear-catalog.js"></script><script src="makeup-catalog.js"></script><script src="theme/outfit-materials.js"></script><script src="theme/outfit-bodies.js"></script><script src="theme/wardrobe-details.js"></script><script src="theme/appearance-colors.js"></script><script src="theme/appearance-data.js"></script><script src="theme/face-materials.js"></script>
-  <script src="theme/action-catalog.js"></script><script src="theme/motion-resources.js"></script><script src="theme/ballroom-avatar.js"></script><script src="ballroom-timing.js"></script><script src="ballroom.js"></script>
+  <script src="theme/action-catalog.js"></script><script src="theme/motion-resources.js"></script><script src="theme/ballroom-avatar.js"></script><script src="ballroom-timing.js"></script><script src="ballroom-camera.js"></script><script src="ballroom-rhythm.js"></script><script src="ballroom-rhythm-ui.js"></script><script src="ballroom.js"></script>
 </body></html>
