@@ -33,41 +33,8 @@ async function assembleFace(item,donor){
  if(item.faceShape){const shape=await resource(item.faceShape);donor.traverse(o=>reshapeFace(o,shape))}
  else{const preset=item.g.split('/').pop().replace('.gim','');donor.traverse(o=>{const i=o.morphTargetDictionary?.[preset];if(i!==undefined)o.morphTargetInfluences[i]=1})}
 }
-function defaultFace(){const stem=avatarSex==='female'?'female_body_02_01.gim':'male_body_01_03.gim';return wearItems.find(i=>i.s===2&&i.m&&i.g.endsWith(stem))}
-async function faceAppearance(group){
- if(!group)return;const generation=(group.userData.colorVersion||0)+1;group.userData.colorVersion=generation;
- const pupil=window.faceRuntime?.makeup[appearanceChoices.get(22)?.id]?.mask;
- const jobs=[];
- group.traverse(o=>{
-   const role=o.userData.faceRole;if(!role)return;
-   const mat=o.material,native=o.userData.faceShader||{};mat.userData.appearanceBase??=mat.map;
-   jobs.push((async()=>{
-     const settings=role==='brow'?choiceTint(26):(choiceTint(18)||(pupil?faceRuntime.makeup[avatarSex==='female'?'10542001':'10541001']?.tint:null));
-     let base=mat.userData.appearanceBase?.image,result=base;if(!base)return;
-     if(role==='skin'){
-       const skin=window.faceRuntime?.makeup[appearanceChoices.get(21)?.id]?.skin;
-       const key=native.BaseFaceColorTintMap;
-       if(skin&&key){
-         const mask=await nativeImage(key),{canvas,ctx,pixels}=imagePixels(base),data=pixels.data;
-         const sample=imagePixels(mask,canvas.width,canvas.height).pixels.data;
-         for(let i=0;i<data.length;i+=4)if(sample[i+3])for(let c=0;c<3;c++){
-           const value=(sample[i+c]/255)**(skin.BaseFaceMapPower??1)*(skin.BaseFaceMapBright??1)*(skin.BaseFaceMapTintColor?.[c]??1);
-           data[i+c]=255*THREE.MathUtils.clamp((value-.5)*(skin.BaseFaceMapContrast??1)+.5,0,1)
-         }
-         ctx.putImageData(pixels,0,0);result=canvas
-       }
-     }else{
-       const textureKey=role==='brow'?native.Tex0:pupil?.Tex0||native.Tex0;
-       if(textureKey)base=await nativeImage(textureKey);result=base;
-       const maskKey=role==='brow'?native.RGBAMaskTex:pupil?.RGBAMaskTex||native.RGBAMaskTex||detailAssets.eyes.eye_01_rs_01;
-       const maskData=role==='brow'?native.RGBAMaskData:pupil?.RGBAMaskData||native.RGBAMaskData;
-       if(settings&&(maskData||maskKey))result=tintNativeImage(base,maskData?await nativeMask(maskData):await nativeImage(maskKey),{...native,...pupil,...settings});
-     }
-     if(generation!==group.userData.colorVersion)return;
-     if(mat.map!==mat.userData.appearanceBase)mat.map?.dispose();mat.map=result===mat.userData.appearanceBase.image?mat.userData.appearanceBase:canvasMap(result);mat.color.set(0xffffff);mat.needsUpdate=true
-   })())
- });await Promise.all(jobs);if(generation===group.userData.colorVersion)await updateFaceDecals(group)
-}
+function defaultFace(){const stem=avatarSex==='female'?'female_body_02_01.gim':'male_body_01_03.gim';return wearItems.find(i=>i.s===2&&i.sex===(avatarSex==='male'?1:2)&&i.m&&i.g.endsWith('/'+stem))}
+function faceAppearance(group){return applyNativeFaceAppearance(group,appearanceChoices,avatarSex,decals)}
 async function hairAppearance(){
  const item=appearanceChoices.get(19),group=installed.get(1);
  const meshes=group?[]:baseParts.filter(([s])=>s===1).map(([,o])=>o);

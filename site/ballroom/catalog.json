@@ -1,0 +1,846 @@
+{
+  "songs": [
+    {
+      "id": "101",
+      "event": "Play_waltz_1",
+      "title": "华尔兹：飞翔天际",
+      "style": "舞会",
+      "audio": "memory/audio/Play_waltz_1.mp3",
+      "poster": "memory/images/459f1286dc269203.webp",
+      "lead": "huaerzi_lead",
+      "follow": "huaerzi_follow",
+      "duration": 89.86,
+      "offset": 0,
+      "source": {
+        "config": "dance_games",
+        "id": "101",
+        "actionDelay": 2000,
+        "musicDelay": 2000,
+        "camera": [
+          "camera/trk/dance/dance_huaerzi.trk"
+        ]
+      }
+    },
+    {
+      "id": "201",
+      "event": "Play_flamenco_1",
+      "title": "弗朗明哥：吾将远行",
+      "style": "music_style_3",
+      "audio": "memory/audio/Play_flamenco_1.mp3",
+      "poster": "memory/images/4151e61b7c99f8d9.webp",
+      "lead": "fulangmingge_lead",
+      "follow": "fulangmingge_follow",
+      "duration": 94,
+      "offset": 0,
+      "source": {
+        "config": "dance_games",
+        "id": "201",
+        "actionDelay": 2000,
+        "musicDelay": 2000,
+        "camera": [
+          "camera/trk/dance/dance_fulangmingge.trk"
+        ]
+      }
+    },
+    {
+      "id": "301",
+      "event": "Play_tango_1",
+      "title": "探戈：帕笛芙的凝望",
+      "style": "music_style_1",
+      "audio": "memory/audio/Play_tango_1.mp3",
+      "poster": "memory/images/e868b4dc96a99c77.webp",
+      "lead": "tange_lead",
+      "follow": "tange_follow",
+      "duration": 94.21,
+      "offset": 0,
+      "source": {
+        "config": "dance_games",
+        "id": "301",
+        "actionDelay": 2000,
+        "musicDelay": 2000,
+        "camera": [
+          "camera/trk/dance/dance_tange.trk"
+        ]
+      }
+    },
+    {
+      "id": "401",
+      "event": "Play_waltz_2",
+      "title": "华尔兹：初遇",
+      "style": "舞会",
+      "audio": "memory/audio/Play_waltz_2.mp3",
+      "poster": "memory/images/6c8a66e6df4e5b83.webp",
+      "lead": "huaerzi_02_lead",
+      "follow": "huaerzi_02_follow",
+      "duration": 94.05,
+      "offset": 0,
+      "source": {
+        "config": "dance_games",
+        "id": "401",
+        "actionDelay": 2000,
+        "musicDelay": 2000,
+        "camera": [
+          "camera/trk/dance/dance_huaerzi02.trk"
+        ]
+      }
+    },
+    {
+      "id": "501",
+      "event": "Play_flamenco_2",
+      "title": "弗朗明哥：追逐与游走",
+      "style": "music_style_3",
+      "audio": "memory/audio/Play_flamenco_2.mp3",
+      "poster": "memory/images/3bafc0f6e75b67cd.webp",
+      "lead": "fulangmingge_02_lead",
+      "follow": "fulangmingge_02_follow",
+      "duration": 91.83,
+      "offset": 0,
+      "source": {
+        "config": "dance_games",
+        "id": "501",
+        "actionDelay": 0,
+        "musicDelay": 0,
+        "camera": [
+          "camera/trk/dance/dance_flmg02.trk"
+        ]
+      }
+    },
+    {
+      "id": "601",
+      "event": "Play_tango_2",
+      "title": "探戈：夜幕深沉",
+      "style": "music_style_1",
+      "audio": "memory/audio/Play_tango_2.mp3",
+      "poster": "memory/images/c6d54f186e644ebe.webp",
+      "lead": "tange_02_lead",
+      "follow": "tange_02_follow",
+      "duration": 88.39,
+      "offset": -2,
+      "source": {
+        "config": "dance_games",
+        "id": "601",
+        "actionDelay": 4000,
+        "musicDelay": 2000,
+        "camera": [
+          "camera/trk/dance/dance_tange02.trk"
+        ]
+      }
+    },
+    {
+      "id": "1001",
+      "event": "Play_gigue_1",
+      "title": "吉格：波光中的回忆",
+      "style": "music_style_5",
+      "audio": "memory/audio/Play_gigue_1.mp3",
+      "poster": "memory/images/7d42de7d58e21677.webp",
+      "lead": "dance_gigue_lead",
+      "follow": "dance_gigue_follow",
+      "duration": 87.16,
+      "offset": 0,
+      "source": {
+        "config": "dance_games",
+        "id": "1001",
+        "actionDelay": 4000,
+        "musicDelay": 4000,
+        "camera": [
+          "camera/trk/dance/dance_gigue.trk"
+        ]
+      }
+    },
+    {
+      "id": "1301",
+      "event": "Play_chacha_1",
+      "title": "恰恰：繁星奇妙夜",
+      "style": "music_style_1",
+      "audio": "memory/audio/Play_chacha_1.mp3",
+      "poster": "memory/images/ea7ce8676df72ab4.webp",
+      "lead": "dance_chacha_lead",
+      "follow": "dance_chacha_follow",
+      "duration": 93.95,
+      "offset": -1.8,
+      "source": {
+        "config": "dance_games",
+        "id": "1301",
+        "actionDelay": 5800,
+        "musicDelay": 4000,
+        "camera": [
+          "camera/trk/dance/dance_chacha.trk"
+        ]
+      }
+    },
+    {
+      "id": "1401",
+      "event": "Play_minuet_1",
+      "title": "小步舞曲：鸢尾之梦",
+      "style": "music_style_5",
+      "audio": "memory/audio/Play_minuet_1.mp3",
+      "poster": "memory/images/3f0880327c3b4fdc.webp",
+      "lead": "dance_minuet_02_lead",
+      "follow": "dance_minuet_02_follow",
+      "duration": 95.42,
+      "offset": -2,
+      "source": {
+        "config": "dance_games",
+        "id": "1401",
+        "actionDelay": 6000,
+        "musicDelay": 4000,
+        "camera": [
+          "camera/trk/dance/dance_minuet.trk"
+        ]
+      }
+    },
+    {
+      "id": "1501",
+      "event": "Play_tango_3",
+      "title": "探戈：灯火未眠",
+      "style": "music_style_1",
+      "audio": "memory/audio/Play_tango_3.mp3",
+      "poster": "memory/images/38c783b365a9e409.webp",
+      "lead": "dance_tango_dhwm_lead",
+      "follow": "dance_tango_dhwm_follow",
+      "duration": 96,
+      "offset": 1.1,
+      "source": {
+        "config": "dance_games",
+        "id": "1501",
+        "actionDelay": 900,
+        "musicDelay": 2000,
+        "camera": [
+          "camera/trk/dance/dance_tango_dhwm.trk"
+        ]
+      }
+    },
+    {
+      "id": "1601",
+      "event": "Play_Chrismas_1",
+      "title": "鹿铃轻跃",
+      "style": "music_style_8",
+      "audio": "memory/audio/Play_Chrismas_1.mp3",
+      "poster": "memory/images/5a4f7f6148876d6b.webp",
+      "lead": "jinglebell_lead",
+      "follow": "jinglebell_follow",
+      "duration": 96,
+      "offset": -2.2,
+      "source": {
+        "config": "dance_games",
+        "id": "1601",
+        "actionDelay": 4200,
+        "musicDelay": 2000,
+        "camera": [
+          "camera/trk/dance/dance_jinglebell.trk"
+        ]
+      }
+    },
+    {
+      "id": "1801",
+      "event": "Play_flamenco_5",
+      "title": "弗朗明哥：永不停息的回旋",
+      "style": "music_style_3",
+      "audio": "memory/audio/Play_flamenco_5.mp3",
+      "poster": "memory/images/9d46bb69b71a78d3.webp",
+      "lead": "dance_flamenco5_lead",
+      "follow": "dance_flamenco5_follow",
+      "duration": 101.4,
+      "offset": -2,
+      "source": {
+        "config": "dance_games",
+        "id": "1801",
+        "actionDelay": 4000,
+        "musicDelay": 2000,
+        "camera": [
+          "camera/trk/dance/dance_flamenco_5.trk"
+        ]
+      }
+    },
+    {
+      "id": "1901",
+      "event": "Play_bourree_1",
+      "title": "布雷：春日来信",
+      "style": "music_style_5",
+      "audio": "memory/audio/Play_bourree_1.mp3",
+      "poster": "memory/images/e9c263bfc38c8f8f.webp",
+      "lead": "dance_bourree_lead",
+      "follow": "dance_bourree_follow",
+      "duration": 85.96,
+      "offset": -2.3,
+      "source": {
+        "config": "dance_games",
+        "id": "1901",
+        "actionDelay": 4300,
+        "musicDelay": 2000,
+        "camera": [
+          "camera/trk/dance/dance_bourree.trk"
+        ]
+      }
+    },
+    {
+      "id": "2001",
+      "event": "Play_polka_1",
+      "title": "波尔卡：心如飞鸟",
+      "style": "music_style_11",
+      "audio": "memory/audio/Play_polka_1.mp3",
+      "poster": "memory/images/54f762898e6cc736.webp",
+      "lead": "dance_polka_follow",
+      "follow": "dance_polka_lead",
+      "duration": 119.87,
+      "offset": -2.3,
+      "source": {
+        "config": "dance_games",
+        "id": "2001",
+        "actionDelay": 4300,
+        "musicDelay": 2000,
+        "camera": [
+          "camera/trk/dance/dance_polka.trk"
+        ]
+      }
+    },
+    {
+      "id": "2101",
+      "event": "Play_JazzPop_1",
+      "title": "爵士：焦糖色心情",
+      "style": "music_style_8",
+      "audio": "memory/audio/Play_JazzPop_1.mp3",
+      "poster": "memory/images/958bf48af342f206.webp",
+      "lead": "dance_jazzpop_lead",
+      "follow": "dance_jazzpop_follow",
+      "duration": 106.67,
+      "offset": -2,
+      "source": {
+        "config": "dance_games",
+        "id": "2101",
+        "actionDelay": 4000,
+        "musicDelay": 2000,
+        "camera": [
+          "camera/trk/dance/dance_jazzpop.trk"
+        ]
+      }
+    },
+    {
+      "id": "2201",
+      "event": "Play_minuet_2",
+      "title": "小步舞曲：未尽的倾诉",
+      "style": "music_style_5",
+      "audio": "memory/audio/Play_minuet_2.mp3",
+      "poster": "memory/images/404d687c2beec675.webp",
+      "lead": "dance_minuet_03_lead",
+      "follow": "dance_minuet_03_follow",
+      "duration": 96.96,
+      "offset": -1.2,
+      "source": {
+        "config": "dance_games",
+        "id": "2201",
+        "actionDelay": 3000,
+        "musicDelay": 1800,
+        "camera": [
+          "camera/trk/dance/dance_minuet2.trk"
+        ]
+      }
+    },
+    {
+      "id": "2301",
+      "event": "Play_chacha_2",
+      "title": "恰恰：云端白日梦",
+      "style": "music_style_1",
+      "audio": "memory/audio/Play_chacha_2.mp3",
+      "poster": "memory/images/dc788630719c2fc1.webp",
+      "lead": "dance_chacha2_lead",
+      "follow": "dance_chacha2_follow",
+      "duration": 96.36,
+      "offset": 0,
+      "source": {
+        "config": "dance_games",
+        "id": "2301",
+        "actionDelay": 0,
+        "musicDelay": 0,
+        "camera": [
+          "camera/trk/dance/dance_chacha2.trk"
+        ]
+      }
+    },
+    {
+      "id": "2401",
+      "event": "Play_QiXi_1",
+      "title": "风与花",
+      "style": "music_style_10",
+      "audio": "memory/audio/Play_QiXi_1.mp3",
+      "poster": "memory/images/8e5ec0115c9392be.webp",
+      "lead": "dance_flora_lead",
+      "follow": "dance_flora_follow",
+      "duration": 103.09,
+      "offset": -1.8,
+      "source": {
+        "config": "dance_games",
+        "id": "2401",
+        "actionDelay": 1800,
+        "musicDelay": 0,
+        "camera": [
+          "camera/trk/dance/dance_flora.trk"
+        ]
+      }
+    },
+    {
+      "id": "2501",
+      "event": "Play_FunkySoul_1",
+      "title": "爵士：假日好时光",
+      "style": "music_style_12",
+      "audio": "memory/audio/Play_FunkySoul_1.mp3",
+      "poster": "memory/images/2fe8d362cd43a596.webp",
+      "lead": "dance_funky_soul_lead",
+      "follow": "dance_funky_soul_follow",
+      "duration": 106.01,
+      "offset": -2,
+      "source": {
+        "config": "dance_games",
+        "id": "2501",
+        "actionDelay": 2000,
+        "musicDelay": 0,
+        "camera": [
+          "camera/trk/dance/dance_funky_soul.trk"
+        ]
+      }
+    },
+    {
+      "id": "2701",
+      "event": "Play_WandsUp",
+      "title": "曙光序章",
+      "style": "music_style_1",
+      "audio": "memory/audio/Play_WandsUp.mp3",
+      "poster": "memory/images/c413c5fae1bd76b8.webp",
+      "lead": "dance_wandsup_lead",
+      "follow": "dance_wandsup_follow",
+      "duration": 91.84,
+      "offset": -2,
+      "source": {
+        "config": "dance_games",
+        "id": "2701",
+        "actionDelay": 2000,
+        "musicDelay": 0,
+        "camera": [
+          "camera/trk/dance/dance_wandsup.trk"
+        ]
+      }
+    },
+    {
+      "id": "2901",
+      "event": "Play_waltz_3",
+      "title": "华尔兹：古堡之夜",
+      "style": "music_style_2",
+      "audio": "memory/audio/Play_waltz_3.mp3",
+      "poster": "memory/images/8234cde76ef28138.webp",
+      "lead": "dance_waltz3_lead",
+      "follow": "dance_waltz3_follow",
+      "duration": 105.33,
+      "offset": 0.4,
+      "source": {
+        "config": "dance_games",
+        "id": "2901",
+        "actionDelay": 2000,
+        "musicDelay": 2400,
+        "camera": [
+          "camera/trk/dance/dance_waltz3.trk"
+        ]
+      }
+    },
+    {
+      "id": "3001",
+      "event": "Play_gavotte",
+      "title": "加伏特：重逢",
+      "style": "music_style_13",
+      "audio": "memory/audio/Play_gavotte.mp3",
+      "poster": "memory/images/fb053eec8b06ea0d.webp",
+      "lead": "dance_gavotte_lead",
+      "follow": "dance_gavotte_follow",
+      "duration": 93.64,
+      "offset": -2,
+      "source": {
+        "config": "dance_games",
+        "id": "3001",
+        "actionDelay": 2000,
+        "musicDelay": 0,
+        "camera": [
+          "camera/trk/dance/dance_gavotte.trk"
+        ]
+      }
+    },
+    {
+      "id": "3101",
+      "event": "Play_G92_Piano_Concertino",
+      "title": "古典：暮春的巡游",
+      "style": "music_style_7",
+      "audio": "memory/audio/Play_G92_Piano_Concertino.mp3",
+      "poster": "memory/images/6d4755a4dcc98e62.webp",
+      "lead": "dance_mozart_lead",
+      "follow": "dance_mozart_follow",
+      "duration": 95.45,
+      "offset": 0.4,
+      "source": {
+        "config": "dance_games",
+        "id": "3101",
+        "actionDelay": 2300,
+        "musicDelay": 2700,
+        "camera": [
+          "camera/trk/dance/dance_mozart_piano_concerto_0_2914.trk"
+        ]
+      }
+    },
+    {
+      "id": "3201",
+      "event": "Play_Ball_SambaJazz",
+      "title": "桑巴：椰树，海风与白沙",
+      "style": "music_style_14",
+      "audio": "memory/audio/Play_Ball_SambaJazz.mp3",
+      "poster": "memory/images/bdffa717c90a5b3a.webp",
+      "lead": "dance_samba_lead",
+      "follow": "dance_samba_follow",
+      "duration": 103.87,
+      "offset": 1,
+      "source": {
+        "config": "dance_games",
+        "id": "3201",
+        "actionDelay": 1000,
+        "musicDelay": 2000,
+        "camera": [
+          "camera/trk/dance/dance_samba_jass_0_3000.trk"
+        ]
+      }
+    },
+    {
+      "id": "3301",
+      "event": "Play_Ball_Baroque",
+      "title": "古典：霍格沃茨协奏曲",
+      "style": "music_style_7",
+      "audio": "memory/audio/Play_Ball_Baroque.mp3",
+      "poster": "memory/images/6d4fd87f88413f3a.webp",
+      "lead": "dance_baroque_lead",
+      "follow": "dance_baroque_follow",
+      "duration": 89.02,
+      "offset": 0.4,
+      "source": {
+        "config": "dance_games",
+        "id": "3301",
+        "actionDelay": 1600,
+        "musicDelay": 2000,
+        "camera": [
+          "camera/trk/dance/dance_baroque_0_2700.trk"
+        ]
+      }
+    },
+    {
+      "id": "3401",
+      "event": "Play_Radetzky",
+      "title": "古典：洲际进行曲",
+      "style": "music_style_7",
+      "audio": "memory/audio/Play_Radetzky.mp3",
+      "poster": "memory/images/469ba3430ad0eeff.webp",
+      "lead": "dance_radetzky_lead",
+      "follow": "dance_radetzky_follow",
+      "duration": 94.29,
+      "offset": 0,
+      "source": {
+        "config": "dance_games",
+        "id": "3401",
+        "actionDelay": 0,
+        "musicDelay": 0,
+        "camera": [
+          "camera/trk/dance/dance_radetzky.trk"
+        ]
+      }
+    },
+    {
+      "id": "3501",
+      "event": "Play_Ball_HungarianDance",
+      "title": "古典：赤色传说",
+      "style": "music_style_7",
+      "audio": "memory/audio/Play_Ball_HungarianDance.mp3",
+      "poster": "memory/images/f1705fe0e0e11c45.webp",
+      "lead": "dance_hungarian_lead",
+      "follow": "dance_hungarian_follow",
+      "duration": 93.17,
+      "offset": 0,
+      "source": {
+        "config": "dance_games",
+        "id": "3501",
+        "actionDelay": 1000,
+        "musicDelay": 1000,
+        "camera": [
+          "camera/trk/dance/dance_hungarian.trk"
+        ]
+      }
+    },
+    {
+      "id": "3601",
+      "event": "Play_Ball_Christmas2",
+      "title": "爵士：小小白骑士",
+      "style": "music_style_7",
+      "audio": "memory/audio/Play_Ball_Christmas2.mp3",
+      "poster": "memory/images/70de5e342822efbb.webp",
+      "lead": "dance_christmas_lead",
+      "follow": "dance_christmas_follow",
+      "duration": 107.81,
+      "offset": 0,
+      "source": {
+        "config": "dance_games",
+        "id": "3601",
+        "actionDelay": 0,
+        "musicDelay": 0,
+        "camera": [
+          "camera/trk/dance/dance_christmas_finalmix.trk"
+        ]
+      }
+    },
+    {
+      "id": "3701",
+      "event": "Play_Ball_Tango4",
+      "title": "探戈：梦醒为期",
+      "style": "music_style_15",
+      "audio": "memory/audio/Play_Ball_Tango4.mp3",
+      "poster": "memory/images/59d5ed5f5945169a.webp",
+      "lead": "dance_tango4_lead",
+      "follow": "dance_tango4_follow",
+      "duration": 94.29,
+      "offset": 0,
+      "source": {
+        "config": "dance_games",
+        "id": "3701",
+        "actionDelay": 0,
+        "musicDelay": 0,
+        "camera": [
+          "camera/trk/dance/wuhui_tango4_mix_v2.trk"
+        ]
+      }
+    },
+    {
+      "id": "3801",
+      "event": "Play_Ball_Spring",
+      "title": "古典：山谷之春",
+      "style": "music_style_7",
+      "audio": "memory/audio/Play_Ball_Spring.mp3",
+      "poster": "memory/images/fe910585b4f61219.webp",
+      "lead": "dance_spring_lead",
+      "follow": "dance_spring_follow",
+      "duration": 91.33,
+      "offset": 0,
+      "source": {
+        "config": "dance_games",
+        "id": "3801",
+        "actionDelay": 0,
+        "musicDelay": 0,
+        "camera": [
+          "camera/trk/dance/hpma_spring_free6.trk"
+        ]
+      }
+    },
+    {
+      "id": "3901",
+      "event": "Play_Ball_OnlyMeAndYou",
+      "title": "爵士：黄油气泡",
+      "style": "music_style_8",
+      "audio": "memory/audio/Play_Ball_OnlyMeAndYou.mp3",
+      "poster": "memory/images/715124631455fc6b.webp",
+      "lead": "dance_jazz_02_lead",
+      "follow": "dance_jazz_02_follow",
+      "duration": 100.34,
+      "offset": 0,
+      "source": {
+        "config": "dance_games",
+        "id": "3901",
+        "actionDelay": 0,
+        "musicDelay": 0,
+        "camera": [
+          "camera/trk/dance/jazz_tap_dance.trk"
+        ]
+      }
+    },
+    {
+      "id": "4001",
+      "event": "Play_Ball_Sabre",
+      "title": "古典：反击时刻",
+      "style": "music_style_7",
+      "audio": "memory/audio/Play_Ball_Sabre.mp3",
+      "poster": "memory/images/82c75a57562e2bcc.webp",
+      "lead": "dance_sabre_lead",
+      "follow": "dance_sabre_follow",
+      "duration": 101.95,
+      "offset": 0,
+      "source": {
+        "config": "dance_games",
+        "id": "4001",
+        "actionDelay": 0,
+        "musicDelay": 0,
+        "camera": [
+          "camera/trk/dance/hpma_sabre_dance_free8.trk"
+        ]
+      }
+    },
+    {
+      "id": "4101",
+      "event": "Play_Ball_Gigue2",
+      "title": "吉格：风中奇想",
+      "style": "music_style_5",
+      "audio": "memory/audio/Play_Ball_Gigue2.mp3",
+      "poster": "memory/images/eb4d230ae15d3f32.webp",
+      "lead": "dance_gigue2_lead",
+      "follow": "dance_gigue2_follow",
+      "duration": 97.19,
+      "offset": 0,
+      "source": {
+        "config": "dance_games",
+        "id": "4101",
+        "actionDelay": 0,
+        "musicDelay": 0,
+        "camera": [
+          "camera/trk/dance/dance_gigue2_20250715.trk"
+        ]
+      }
+    },
+    {
+      "id": "4201",
+      "event": "Play_Ball_FlowingRiverOfTime",
+      "title": "流动的时间河",
+      "style": "music_style_7",
+      "audio": "memory/audio/Play_Ball_FlowingRiverOfTime.mp3",
+      "poster": "memory/images/b0e8b1e949f7e8b9.webp",
+      "lead": "dance_gudianxiha_lead",
+      "follow": "dance_gudianxiha_follow",
+      "duration": 94.25,
+      "offset": 0,
+      "source": {
+        "config": "dance_games",
+        "id": "4201",
+        "actionDelay": 0,
+        "musicDelay": 0,
+        "camera": [
+          "camera/trk/dance/onlyme_mixfinal.trk"
+        ]
+      }
+    },
+    {
+      "id": "4301",
+      "event": "Play_Ball_ChopinWaltz",
+      "title": "古典：深红圆舞曲",
+      "style": "music_style_7",
+      "audio": "memory/audio/Play_Ball_ChopinWaltz.mp3",
+      "poster": "memory/images/4a768e7358fa1a0a.webp",
+      "lead": "dance_chopinwaltz_lead",
+      "follow": "dance_chopinwaltz_follow",
+      "duration": 94.06,
+      "offset": 0,
+      "source": {
+        "config": "dance_games",
+        "id": "4301",
+        "actionDelay": 0,
+        "musicDelay": 0,
+        "camera": [
+          "camera/trk/dance/dance_chopinwaltz.trk"
+        ]
+      }
+    },
+    {
+      "id": "4401",
+      "event": "Play_Ball_AfricanDanceMuisc",
+      "title": "神奇动物冲锋！冲锋！",
+      "style": "music_style_7",
+      "audio": "memory/audio/Play_Ball_AfricanDanceMuisc.mp3",
+      "poster": "memory/images/dce2d124f758e834.webp",
+      "lead": "dance_wakawaka_lead",
+      "follow": "dance_wakawaka_follow",
+      "duration": 100.96,
+      "offset": 0,
+      "source": {
+        "config": "dance_games",
+        "id": "4401",
+        "actionDelay": 0,
+        "musicDelay": 0,
+        "camera": [
+          "camera/trk/dance/african_wakawaka.trk"
+        ]
+      }
+    },
+    {
+      "id": "4501",
+      "event": "Play_Ball_AllaTurca",
+      "title": "古典：翱翔吧，飞毯！",
+      "style": "music_style_7",
+      "audio": "memory/audio/Play_Ball_AllaTurca.mp3",
+      "poster": "memory/images/4416438e9e135192.webp",
+      "lead": "dance_turca_lead",
+      "follow": "dance_turca_follow",
+      "duration": 93.49,
+      "offset": 0,
+      "source": {
+        "config": "dance_games",
+        "id": "4501",
+        "actionDelay": 0,
+        "musicDelay": 0,
+        "camera": [
+          "camera/trk/dance/dance_tuerqi.trk"
+        ]
+      }
+    },
+    {
+      "id": "4601",
+      "event": "Play_Ball_FlamencoA",
+      "title": "弗朗明哥：荆棘与烈焰",
+      "style": "music_style_7",
+      "audio": "memory/audio/Play_Ball_FlamencoA.mp3",
+      "poster": "memory/images/2b054fe5ec00407e.webp",
+      "lead": "dance_flamenco4_lead",
+      "follow": "dance_flamenco4_follow",
+      "duration": 97.72,
+      "offset": 0,
+      "source": {
+        "config": "dance_games",
+        "id": "4601",
+        "actionDelay": 0,
+        "musicDelay": 0,
+        "camera": [
+          "camera/trk/dance/dance_flamenco4_0518.trk"
+        ]
+      }
+    },
+    {
+      "id": "4701",
+      "event": "Play_Ball_Nachtmusik",
+      "title": "古典：小夜曲",
+      "style": "music_style_7",
+      "audio": "memory/audio/Play_Ball_Nachtmusik.mp3",
+      "poster": "memory/images/47f387d724f78de4.webp",
+      "lead": "dance_nachtmusik_lead",
+      "follow": "dance_nachtmusik_follow",
+      "duration": 101.43,
+      "offset": 0,
+      "source": {
+        "config": "dance_games",
+        "id": "4701",
+        "actionDelay": 0,
+        "musicDelay": 0,
+        "camera": [
+          "camera/trk/dance/dance_nachtmusik.trk"
+        ]
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "wuhui_01",
+      "title": "经典舞厅",
+      "url": "ballroom/scenes/wuhui_01.glb",
+      "origin": [
+        15,
+        12.5,
+        -20
+      ]
+    },
+    {
+      "id": "wuhui_xingkong",
+      "title": "星空舞厅",
+      "url": "ballroom/scenes/wuhui_xingkong.glb",
+      "origin": [
+        15,
+        12.12,
+        -20
+      ]
+    }
+  ],
+  "source": "App 原始舞会配置、场景、音乐与动作；保留双人共享坐标系"
+}

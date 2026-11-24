@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>舞会之约 · 霍格沃茨纪念册</title>
+  <meta name="description" content="回到魔法觉醒的舞池。选一支熟悉的舞曲，让记忆里的巫师再次携手起舞。">
+  <link rel="icon" href="favicon.ico"><link rel="canonical" href="https://hpm.pub/ballroom.html"><link rel="stylesheet" href="ballroom.css">
+</head>
+<body>
+  <main id="ballroomStage" aria-label="双人舞会，拖动环绕观看，滚轮缩放"></main>
+  <div class="ballroom-vignette" aria-hidden="true"></div>
+  <header class="ballroom-header">
+    <a class="back" href="dorm.html" aria-label="回到寝室">⟵ <span>回到寝室</span></a>
+    <div class="heading"><small>HOGWARTS MEMORIES</small><h1>舞会之约</h1></div>
+    <nav id="sceneChoices" aria-label="选择舞厅"></nav>
+  </header>
+  <button id="toggleSongs" class="song-toggle" aria-expanded="true" aria-controls="songPanel">♫ <span>舞曲目录</span> <b aria-hidden="true">−</b></button>
+  <aside id="songPanel" aria-labelledby="songPanelTitle">
+    <div class="song-heading"><h2 id="songPanelTitle">今夜，为你留一支舞</h2><span id="songCount"></span></div>
+    <input id="songSearch" type="search" placeholder="搜索舞名或旋律" aria-label="搜索舞曲">
+    <div id="songList"></div>
+    <a class="music-archive" href="materials.html?group=舞会回忆">收藏舞会原声 ↗</a>
+  </aside>
+  <button id="togglePartners" class="partner-toggle" aria-expanded="false" aria-controls="partnerPanel">舞伴与视角 ⌄</button>
+  <aside id="partnerPanel" class="partners" aria-label="舞伴与视角">
+    <p class="eyebrow">携手，再跳一曲</p>
+    <div class="partner-row"><span>领舞</span><strong id="leadName">男巫师</strong><i aria-hidden="true">✧</i><strong id="followName">女巫师</strong><span>跟随</span></div>
+    <button id="swapRoles" disabled>⇄ 交换领舞与跟随</button>
+    <label class="saved-look"><input id="savedLooks" type="checkbox" checked>穿上寝室保存的装扮</label>
+    <a href="dorm.html?look=wardrobe">前往换装 ↗</a>
+    <div class="view-options"><button id="viewDuet" aria-pressed="true">双人近景</button><button id="viewHall" aria-pressed="false">欣赏舞厅</button></div>
+  </aside>
+  <section class="now-playing" aria-label="舞曲播放控制">
+    <img id="playingArt" alt=""><div class="track-title"><small>今夜的旋律</small><h2 id="playingTitle">华尔兹：飞翔天际</h2><p id="danceState" role="status">正在点亮舞厅…</p></div>
+    <div class="transport"><button id="restartDance" aria-label="从头开始" disabled>↺</button><button id="playDance" aria-label="开始共舞" disabled><span id="playGlyph">▶</span></button><button id="nextDance" aria-label="下一支舞曲" disabled>⇥</button></div>
+    <div class="timeline"><time id="elapsed">0:00</time><input id="danceProgress" type="range" min="0" max="100" step="0.01" value="0" aria-label="舞曲进度" disabled><time id="duration">0:00</time></div>
+    <label class="volume" title="音量"><span aria-hidden="true">♪</span><input id="danceVolume" type="range" min="0" max="1" step="0.05" value="0.7" aria-label="音乐音量"></label>
+  </section>
+  <p class="view-hint">拖动环绕 · 滚轮缩放 · 空格播放 / 暂停</p>
+  <footer><a href="index.html">hpm.pub</a><span>玩家非商业纪念</span><a href="rights.html">权利说明</a></footer>
+  <div id="danceLoading" class="dance-loading" role="status"><span class="loading-star" aria-hidden="true">✧</span><p id="loadingMessage">正在点亮舞厅…</p><button id="retryDance" hidden>重新进入舞厅</button></div>
+  <audio id="danceAudio" preload="metadata"></audio>
+  <script src="vendor/three/three.min.js"></script><script src="vendor/three/GLTFLoader.js"></script><script src="vendor/three/OrbitControls.js"></script>
+  <script src="wear-catalog.js"></script><script src="makeup-catalog.js"></script><script src="theme/outfit-materials.js"></script><script src="theme/outfit-bodies.js"></script><script src="theme/wardrobe-details.js"></script><script src="theme/appearance-colors.js"></script><script src="theme/appearance-data.js"></script><script src="theme/face-materials.js"></script>
+  <script src="theme/action-catalog.js"></script><script src="theme/motion-resources.js"></script><script src="theme/ballroom-avatar.js"></script><script src="ballroom-timing.js"></script><script src="ballroom.js"></script>
+</body></html>

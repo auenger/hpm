@@ -71,29 +71,29 @@ function tintNativeImage(base,mask,settings){
  ctx.putImageData(pixels,0,0);return canvas
 }
 function canvasMap(image){const t=new THREE.CanvasTexture(image);t.flipY=false;t.encoding=THREE.sRGBEncoding;return t}
-function choiceTint(slot){
- const choice=appearanceChoices.get(slot);if(!choice)return null;
+function choiceTint(slot,choices=appearanceChoices){
+ const choice=choices.get(slot);if(!choice)return null;
  const native=window.faceRuntime?.makeup[choice.id]?.tint;if(native)return native;
  if(!choice.color)return null;
  const color=new THREE.Color(choice.color).convertSRGBToLinear().toArray();
  return slot===26?{TintColorA:color,TintABlendType:0}:{TintColorR:color,TintColorG:color.map(v=>Math.min(1,v*1.5)),TintColorB:color.map(v=>v*.35)}
 }
 function faceSpec(item){return window.faceRuntime?.faces[item?.faceFamily||item?.g?.split('/').slice(0,-1).join('/')]}
-function nativeDecal(item,face){
+function nativeDecal(item,face,sexName=avatarSex){
  const spec=window.faceRuntime?.makeup[item.id],family=faceSpec(face);
  if(spec?.type==='eye_shadow')return {key:item.decal,uv:family?.eyeShadowUV||item.uv,brightness:spec.brightness||1,blend:true};
  const tables=window.faceRuntime?.decalTables;
  const number=Number((face?.faceFamily||face?.g?.split('/').slice(-2,-1)[0]||'').split('_').pop());
- const sex=avatarSex==='male'?1:2;
+ const sex=sexName==='male'?1:2;
  const row=spec?.type==='face_decal_to_blush'?(tables?.face_decal_to_blush[String(spec.mp*100000+sex*100+(number===2?2:1))]||tables?.face_decal_to_blush[String(spec.mp)]):tables?.old_face_decal_to_blush[String(spec?.mp)];
  if(row?.key)return row;
  return {key:item.decal,uv:item.uv,brightness:spec?.brightness||1,blend:true}
 }
 // Decals stay separate from the skin texture, so mirrored UVs can still select one cheek.
-async function updateFaceDecals(head){
+async function updateFaceDecals(head,selectedDecals=decals,sexName=avatarSex){
  const version=(head.userData.decalVersion||0)+1;head.userData.decalVersion=version;
- const layers=await Promise.all([...decals].sort(([a],[b])=>b-a).map(async([,{item}])=>{
-  const spec=nativeDecal(item,head.userData.item);if(!spec?.key||!spec.uv)return null;
+ const layers=await Promise.all([...selectedDecals].sort(([a],[b])=>b-a).map(async([,{item}])=>{
+  const spec=nativeDecal(item,head.userData.item,sexName);if(!spec?.key||!spec.uv)return null;
   return {...spec,map:canvasMap(await nativeImage(spec.key))}
  }));
  const valid=layers.filter(Boolean);
@@ -117,4 +117,45 @@ async function updateFaceDecals(head){
   };
   m.customProgramCacheKey=()=>JSON.stringify(valid.map(({uv,brightness,left,right,blend})=>({uv,brightness,left,right,blend})));m.needsUpdate=true
  })
+}
+
+// Shared by the dressing mirror and independently dressed ballroom partners.
+async function applyNativeFaceAppearance(group,choices,sex,selectedDecals){
+ if(!group)return;const generation=(group.userData.colorVersion||0)+1;group.userData.colorVersion=generation;
+ const pupil=window.faceRuntime?.makeup[choices.get(22)?.id]?.mask;
+ const jobs=[];
+ group.traverse(o=>{
+   const role=o.userData.faceRole;if(!role)return;
+   const mat=o.material,native=o.userData.faceShader||{};mat.userData.appearanceBase??=mat.map;
+   jobs.push((async()=>{
+     // Some native heads have no Tex0: their diffuse skin is BaseFaceColorTintMap.
+     if(!mat.userData.appearanceBase){
+       const key=role==='skin'?native.BaseFaceColorTintMap:native.Tex0;
+       if(key){const texture=await componentTexture(key);if(generation!==group.userData.colorVersion){texture.dispose();return}mat.map=texture;mat.userData.appearanceBase=texture}
+     }
+     const settings=role==='brow'?choiceTint(26,choices):(choiceTint(18,choices)||(pupil?faceRuntime.makeup[sex==='female'?'10542001':'10541001']?.tint:null));
+     let base=mat.userData.appearanceBase?.image,result=base;if(!base)return;
+     if(role==='skin'){
+       const skin=window.faceRuntime?.makeup[choices.get(21)?.id]?.skin;
+       const key=native.BaseFaceColorTintMap;
+       if(skin&&key){
+         const mask=await nativeImage(key),{canvas,ctx,pixels}=imagePixels(base),data=pixels.data;
+         const sample=imagePixels(mask,canvas.width,canvas.height).pixels.data;
+         for(let i=0;i<data.length;i+=4)if(sample[i+3])for(let c=0;c<3;c++){
+           const value=(sample[i+c]/255)**(skin.BaseFaceMapPower??1)*(skin.BaseFaceMapBright??1)*(skin.BaseFaceMapTintColor?.[c]??1);
+           data[i+c]=255*THREE.MathUtils.clamp((value-.5)*(skin.BaseFaceMapContrast??1)+.5,0,1)
+         }
+         ctx.putImageData(pixels,0,0);result=canvas
+       }
+     }else{
+       const textureKey=role==='brow'?native.Tex0:pupil?.Tex0||native.Tex0;
+       if(textureKey)base=await nativeImage(textureKey);result=base;
+       const maskKey=role==='brow'?native.RGBAMaskTex:pupil?.RGBAMaskTex||native.RGBAMaskTex||detailAssets.eyes.eye_01_rs_01;
+       const maskData=role==='brow'?native.RGBAMaskData:pupil?.RGBAMaskData||native.RGBAMaskData;
+       if(settings&&(maskData||maskKey))result=tintNativeImage(base,maskData?await nativeMask(maskData):await nativeImage(maskKey),{...native,...pupil,...settings});
+     }
+     if(generation!==group.userData.colorVersion)return;
+     if(mat.map!==mat.userData.appearanceBase)mat.map?.dispose();mat.map=result===mat.userData.appearanceBase.image?mat.userData.appearanceBase:canvasMap(result);mat.color.set(0xffffff);mat.needsUpdate=true
+   })())
+ });await Promise.all(jobs);if(generation===group.userData.colorVersion)await updateFaceDecals(group,selectedDecals,sex)
 }
