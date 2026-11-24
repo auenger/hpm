@@ -3,7 +3,7 @@ function cardTile(card) {
  const button=el('button'),art=el('span'),cover=card.media.find(m=>m[0]==='图片');
  button.className='card spell-card';art.className='art';
  if(cover){const img=el('img');img.loading='lazy';img.alt='';img.src=cover[2];art.append(img)}
- button.append(art,el('b',card.name),el('small',card.type+' · '+card.media.length+' 份素材'));
+ button.append(art,el('b',card.name),el('small',card.type+' · '+card.media.length+' 幅画面'));
  button.onclick=()=>openSpellCard(card);
  return button
 }
@@ -21,7 +21,7 @@ function openSpellCard(card) {
    byId('path').textContent=[card.type,card.word,'#'+card.id,title].filter(Boolean).join(' · ');
    buttons.forEach(([i,b])=>b.setAttribute('aria-pressed',String(i===index)))
  }
- for(const kind of ['图片','GIF','视频']){
+ for(const kind of ['图片','GIF']){
    const list=el('div');
    card.media.forEach(([type,title],i)=>{
      if(type!==kind)return;

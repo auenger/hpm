@@ -4,6 +4,7 @@ import { access, cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/pro
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
+import { runInNewContext } from 'node:vm';
 const root=fileURLToPath(new URL('../',import.meta.url));
 process.chdir(root);
 const unzip=promisify(execFile);
@@ -21,22 +22,25 @@ async function unpack([name,expected]){
  console.log('已准备 '+name)
 }
 await rm(out,{recursive:true,force:true});await mkdir(out,{recursive:true});
-await cp('site',out,{recursive:true});
+// Only publish the homepage and image/GIF galleries. Experimental game modules
+// and their models, animations, audio and editor exports stay outside dist/.
+const publicFiles=['index.html','home.css','fireworks.css','fireworks.js','firework-show.js','firework-catalog.js','cards.html','museum.css','museum.js','materials.html','memories.css','memories.js','rights.html','favicon.ico','site.webmanifest','_routes.json','hero.webp'];
+for(const name of publicFiles)await cp('site/'+name,out+'/'+name);
+for(const name of ['icons','scenes','crests','fireworks','art'])await cp('site/'+name,out+'/'+name,{recursive:true});
 await cp('LICENSE',out+'/LICENSE.txt');
 await cp('theme/card-gallery.js',out+'/card-gallery.js');
-await cp('vendor/three',out+'/vendor/three',{recursive:true});
-await cp('theme',out+'/theme',{recursive:true,filter:p=>!p.endsWith('/previews')});
-for(const file of ['workshop.js','wear-catalog.js','makeup-catalog.js'])await cp(file,out+'/'+file);
-await writeFile(out+'/theme/wear-http.js','window.wearURLs={};\n');
-let dorm=await readFile('index.html','utf8');
-dorm=dorm.replace('collection.html?group=剧情与任务','materials.html?group=剧情与任务').replace('collection.html?group=魔咒卡牌','cards.html').replace('collection.html?group=卡牌与回响','cards.html').replaceAll('href="collection.html"','href="materials.html"');
-await writeFile(out+'/dorm.html',dorm.replace('</title>','</title><link rel="icon" href="favicon.ico" sizes="32x32"><link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png"><link rel="manifest" href="site.webmanifest"><link rel="canonical" href="https://hpm.pub/dorm.html">'));
 await writeFile(out+'/collection.html','<!doctype html><meta charset="utf-8"><title>回忆素材馆</title><script>location.replace("materials.html"+location.search+location.hash)</script><a href="materials.html">打开素材馆</a>');
-await writeFile(out+'/theme/dorm.js',(await readFile('theme/dorm.js','utf8')).replace("const profile=type==='profile';","if(type==='archive'){location.href='materials.html';return}const profile=type==='profile';"));
-const packs=Object.entries({...JSON.parse(await readFile('scripts/runtime-assets.json','utf8')),...JSON.parse(await readFile('scripts/media-assets.json','utf8'))});
+await writeFile(out+'/404.html','<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>页面暂未开放</title><style>body{margin:12vh auto;padding:24px;max-width:40em;font:16px/1.8 system-ui;background:#f4efe3;color:#332c29}a{color:inherit;margin-right:24px}</style><h1>这个页面暂未开放</h1><p>可以回到首页，或继续翻看熟悉的画面。</p><a href="/">回到首页</a><a href="/materials.html">翻阅回忆</a></html>');
+const data={window:{}};
+runInNewContext(await readFile('site/catalog.js','utf8'),data);
+const cards=data.window.spellCards.map(card=>({...card,media:card.media.filter(item=>['图片','GIF'].includes(item[0])).map(item=>item.slice(0,3))}));
+await writeFile(out+'/catalog.js','window.spellCards='+JSON.stringify(cards)+';\n');
+const memories=JSON.parse(await readFile('site/memory-catalog.json','utf8')).filter(item=>['图片','GIF'].includes(item.kind));
+await writeFile(out+'/memory-catalog.json',JSON.stringify(memories));
+const packs=Object.entries(JSON.parse(await readFile('scripts/media-assets.json','utf8')));
 let next=0;await Promise.all(Array.from({length:3},async()=>{while(next<packs.length)await unpack(packs[next++])}));
-// Omit archives, editor projects and raw exports from the display-only site.
-for(const path of ['originals','editable/skeletons','workshop-data.js','volumes.js','materials.js','编辑说明.md'])await rm(out+'/'+path,{recursive:true,force:true});
-async function removeExports(dir){for(const entry of await readdir(dir,{withFileTypes:true})){const path=dir+'/'+entry.name;if(entry.isDirectory())await removeExports(path);else if(/\.(zip|blend|npk|skeleton|rawanimation)$/i.test(entry.name))await rm(path);}}
-await removeExports(out);
-console.log('仅展示站点已生成到 dist/；素材包与导出文件不对外提供。');
+await rm(out+'/memory/audio',{recursive:true,force:true});
+for(const entry of await readdir(out,{recursive:true})){
+ if(/\.(glb|gltf|blend|zip|npk|mesh|skeleton|rawanimation|mp3|mp4|wav|ogg|ttf|otf)$/i.test(entry))throw Error('Public gallery contains an unexpected resource: '+entry);
+}
+console.log('首页、卡册与图片/GIF 展示已生成；三维互动及下载资源未发布。');
