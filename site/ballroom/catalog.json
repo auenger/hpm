@@ -18,7 +18,9 @@
         "musicDelay": 2000,
         "camera": [
           "camera/trk/dance/dance_huaerzi.trk"
-        ]
+        ],
+        "cameraRotation": 180.0,
+        "cameraFov": 35
       }
     },
     {
@@ -39,7 +41,9 @@
         "musicDelay": 2000,
         "camera": [
           "camera/trk/dance/dance_fulangmingge.trk"
-        ]
+        ],
+        "cameraRotation": 180.0,
+        "cameraFov": 35
       }
     },
     {
@@ -60,7 +64,9 @@
         "musicDelay": 2000,
         "camera": [
           "camera/trk/dance/dance_tange.trk"
-        ]
+        ],
+        "cameraRotation": 180.0,
+        "cameraFov": 35
       }
     },
     {
@@ -81,7 +87,9 @@
         "musicDelay": 2000,
         "camera": [
           "camera/trk/dance/dance_huaerzi02.trk"
-        ]
+        ],
+        "cameraRotation": 0.0,
+        "cameraFov": 35
       }
     },
     {
@@ -102,7 +110,9 @@
         "musicDelay": 0,
         "camera": [
           "camera/trk/dance/dance_flmg02.trk"
-        ]
+        ],
+        "cameraRotation": 0.0,
+        "cameraFov": 35
       }
     },
     {
@@ -123,7 +133,9 @@
         "musicDelay": 2000,
         "camera": [
           "camera/trk/dance/dance_tange02.trk"
-        ]
+        ],
+        "cameraRotation": 0.0,
+        "cameraFov": 35
       }
     },
     {
@@ -144,7 +156,9 @@
         "musicDelay": 4000,
         "camera": [
           "camera/trk/dance/dance_gigue.trk"
-        ]
+        ],
+        "cameraRotation": 0.0,
+        "cameraFov": 35
       }
     },
     {
@@ -165,7 +179,9 @@
         "musicDelay": 4000,
         "camera": [
           "camera/trk/dance/dance_chacha.trk"
-        ]
+        ],
+        "cameraRotation": 0.0,
+        "cameraFov": 35
       }
     },
     {
@@ -186,7 +202,9 @@
         "musicDelay": 4000,
         "camera": [
           "camera/trk/dance/dance_minuet.trk"
-        ]
+        ],
+        "cameraRotation": 0.0,
+        "cameraFov": 25
       }
     },
     {
@@ -207,7 +225,9 @@
         "musicDelay": 2000,
         "camera": [
           "camera/trk/dance/dance_tango_dhwm.trk"
-        ]
+        ],
+        "cameraRotation": 0.0,
+        "cameraFov": 45
       }
     },
     {
@@ -228,7 +248,9 @@
         "musicDelay": 2000,
         "camera": [
           "camera/trk/dance/dance_jinglebell.trk"
-        ]
+        ],
+        "cameraRotation": 0.0,
+        "cameraFov": 25
       }
     },
     {
@@ -249,7 +271,9 @@
         "musicDelay": 2000,
         "camera": [
           "camera/trk/dance/dance_flamenco_5.trk"
-        ]
+        ],
+        "cameraRotation": 0.0,
+        "cameraFov": 25
       }
     },
     {
@@ -270,7 +294,9 @@
         "musicDelay": 2000,
         "camera": [
           "camera/trk/dance/dance_bourree.trk"
-        ]
+        ],
+        "cameraRotation": 0.0,
+        "cameraFov": 25
       }
     },
     {
@@ -291,7 +317,9 @@
         "musicDelay": 2000,
         "camera": [
           "camera/trk/dance/dance_polka.trk"
-        ]
+        ],
+        "cameraRotation": 0.0,
+        "cameraFov": 25
       }
     },
     {
@@ -312,7 +340,9 @@
         "musicDelay": 2000,
         "camera": [
           "camera/trk/dance/dance_jazzpop.trk"
-        ]
+        ],
+        "cameraRotation": 0.0,
+        "cameraFov": 25
       }
     },
     {
@@ -333,7 +363,9 @@
         "musicDelay": 1800,
         "camera": [
           "camera/trk/dance/dance_minuet2.trk"
-        ]
+        ],
+        "cameraRotation": 0.0,
+        "cameraFov": 45
       }
     },
     {
@@ -354,7 +386,9 @@
         "musicDelay": 0,
         "camera": [
           "camera/trk/dance/dance_chacha2.trk"
-        ]
+        ],
+        "cameraRotation": 0.0,
+        "cameraFov": 25
       }
     },
     {
@@ -375,7 +409,9 @@
         "musicDelay": 0,
         "camera": [
           "camera/trk/dance/dance_flora.trk"
-        ]
+        ],
+        "cameraRotation": 0.0,
+        "cameraFov": 25
       }
     },
     {
@@ -396,7 +432,9 @@
         "musicDelay": 0,
         "camera": [
           "camera/trk/dance/dance_funky_soul.trk"
-        ]
+        ],
+        "cameraRotation": 0.0,
+        "cameraFov": 25
       }
     },
     {
@@ -417,7 +455,9 @@
         "musicDelay": 0,
         "camera": [
           "camera/trk/dance/dance_wandsup.trk"
-        ]
+        ],
+        "cameraRotation": 0.0,
+        "cameraFov": 25
       }
     },
     {
@@ -438,7 +478,9 @@
         "musicDelay": 2400,
         "camera": [
           "camera/trk/dance/dance_waltz3.trk"
-        ]
+        ],
+        "cameraRotation": 0.0,
+        "cameraFov": 25
       }
     },
     {
@@ -459,7 +501,9 @@
         "musicDelay": 0,
         "camera": [
           "camera/trk/dance/dance_gavotte.trk"
-        ]
+        ],
+        "cameraRotation": 0.0,
+        "cameraFov": 25
       }
     },
     {
@@ -480,7 +524,9 @@
         "musicDelay": 2700,
         "camera": [
           "camera/trk/dance/dance_mozart_piano_concerto_0_2914.trk"
-        ]
+        ],
+        "cameraRotation": 0.0,
+        "cameraFov": 25
       }
     },
     {
@@ -501,7 +547,9 @@
         "musicDelay": 2000,
         "camera": [
           "camera/trk/dance/dance_samba_jass_0_3000.trk"
-        ]
+        ],
+        "cameraRotation": 0.0,
+        "cameraFov": 25
       }
     },
     {
@@ -522,7 +570,9 @@
         "musicDelay": 2000,
         "camera": [
           "camera/trk/dance/dance_baroque_0_2700.trk"
-        ]
+        ],
+        "cameraRotation": 0.0,
+        "cameraFov": 25
       }
     },
     {
@@ -543,7 +593,9 @@
         "musicDelay": 0,
         "camera": [
           "camera/trk/dance/dance_radetzky.trk"
-        ]
+        ],
+        "cameraRotation": 0.0,
+        "cameraFov": 25
       }
     },
     {
@@ -564,7 +616,9 @@
         "musicDelay": 1000,
         "camera": [
           "camera/trk/dance/dance_hungarian.trk"
-        ]
+        ],
+        "cameraRotation": 0.0,
+        "cameraFov": 25
       }
     },
     {
@@ -585,7 +639,9 @@
         "musicDelay": 0,
         "camera": [
           "camera/trk/dance/dance_christmas_finalmix.trk"
-        ]
+        ],
+        "cameraRotation": 0.0,
+        "cameraFov": 25
       }
     },
     {
@@ -606,7 +662,9 @@
         "musicDelay": 0,
         "camera": [
           "camera/trk/dance/wuhui_tango4_mix_v2.trk"
-        ]
+        ],
+        "cameraRotation": 0.0,
+        "cameraFov": 25
       }
     },
     {
@@ -627,7 +685,9 @@
         "musicDelay": 0,
         "camera": [
           "camera/trk/dance/hpma_spring_free6.trk"
-        ]
+        ],
+        "cameraRotation": 0.0,
+        "cameraFov": 25
       }
     },
     {
@@ -648,7 +708,9 @@
         "musicDelay": 0,
         "camera": [
           "camera/trk/dance/jazz_tap_dance.trk"
-        ]
+        ],
+        "cameraRotation": 0.0,
+        "cameraFov": 25
       }
     },
     {
@@ -669,7 +731,9 @@
         "musicDelay": 0,
         "camera": [
           "camera/trk/dance/hpma_sabre_dance_free8.trk"
-        ]
+        ],
+        "cameraRotation": 0.0,
+        "cameraFov": 25
       }
     },
     {
@@ -690,7 +754,9 @@
         "musicDelay": 0,
         "camera": [
           "camera/trk/dance/dance_gigue2_20250715.trk"
-        ]
+        ],
+        "cameraRotation": 0.0,
+        "cameraFov": 25
       }
     },
     {
@@ -711,7 +777,9 @@
         "musicDelay": 0,
         "camera": [
           "camera/trk/dance/onlyme_mixfinal.trk"
-        ]
+        ],
+        "cameraRotation": 0.0,
+        "cameraFov": 25
       }
     },
     {
@@ -732,7 +800,9 @@
         "musicDelay": 0,
         "camera": [
           "camera/trk/dance/dance_chopinwaltz.trk"
-        ]
+        ],
+        "cameraRotation": 0.0,
+        "cameraFov": 25
       }
     },
     {
@@ -753,7 +823,9 @@
         "musicDelay": 0,
         "camera": [
           "camera/trk/dance/african_wakawaka.trk"
-        ]
+        ],
+        "cameraRotation": 0.0,
+        "cameraFov": 25
       }
     },
     {
@@ -774,7 +846,9 @@
         "musicDelay": 0,
         "camera": [
           "camera/trk/dance/dance_tuerqi.trk"
-        ]
+        ],
+        "cameraRotation": 0.0,
+        "cameraFov": 25
       }
     },
     {
@@ -795,7 +869,9 @@
         "musicDelay": 0,
         "camera": [
           "camera/trk/dance/dance_flamenco4_0518.trk"
-        ]
+        ],
+        "cameraRotation": 0.0,
+        "cameraFov": 25
       }
     },
     {
@@ -816,7 +892,9 @@
         "musicDelay": 0,
         "camera": [
           "camera/trk/dance/dance_nachtmusik.trk"
-        ]
+        ],
+        "cameraRotation": 0.0,
+        "cameraFov": 25
       }
     }
   ],

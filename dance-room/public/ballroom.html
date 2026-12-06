@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN" data-standalone>
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>舞会之约 · 独立舞厅</title>
+  <meta name="description" content="回到魔法觉醒的舞池。选一支熟悉的舞曲，让记忆里的巫师再次携手起舞。">
+  <link rel="icon" href="favicon.ico"><link rel="stylesheet" href="ballroom.css"><link rel="stylesheet" href="local/magic-theme.css">
+<link rel="stylesheet" href="mobile.css"></head>
+<body>
+  <main id="ballroomStage" aria-label="双人舞会，拖动环绕观看，滚轮缩放"></main>
+  <div class="ballroom-vignette" aria-hidden="true"></div>
+  <header class="ballroom-header">
+
+    <div class="heading"><small>HOGWARTS MEMORIES</small><h1>舞会之约</h1></div>
+    <button id="openScenePicker" class="scene-picker-trigger" type="button" aria-haspopup="dialog" disabled><span>舞池场景</span><strong id="currentSceneName">经典舞厅</strong><span aria-hidden="true">⌄</span></button>
+    <button id="toggleImmersive" type="button" class="immersive-toggle" aria-pressed="false" aria-label="隐藏舞会界面" title="隐藏界面（H）" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M8 21H3v-5"/><path d="m9 12 3-3 3 3-3 3Z"/></svg><span>隐藏界面</span></button>
+  </header>
+  <div class="experience-toolbar" aria-label="舞会模式与镜头">
+    <div class="mode-switch" role="group" aria-label="舞会模式"><button id="modeWatch" aria-pressed="true" disabled>欣赏模式</button><button id="modeRhythm" aria-pressed="false" disabled>节奏模式</button></div>
+    <div class="camera-switch" role="group" aria-label="镜头控制"><button id="cameraAuto" aria-pressed="false" disabled>自动运镜</button><button id="cameraManual" aria-pressed="true" disabled>自由视角</button></div>
+  </div>
+  <button id="toggleSongs" class="song-toggle" aria-expanded="true" aria-controls="songPanel">♫ <span>舞曲目录</span> <b aria-hidden="true">−</b></button>
+  <aside id="songPanel" aria-labelledby="songPanelTitle">
+    <div class="song-heading"><h2 id="songPanelTitle">今夜，为你留一支舞</h2><span id="songCount"></span></div>
+    <input id="songSearch" type="search" placeholder="搜索舞名或旋律" aria-label="搜索舞曲">
+    <div id="songList"></div>
+
+  </aside>
+  <section id="rhythmLayer" aria-label="舞会节奏练习" hidden>
+    <div class="rhythm-hud"><div><small>个人得分</small><strong id="rhythmScore">0</strong></div><div class="combo-stat"><strong id="rhythmCombo">0</strong><small>COMBO</small></div><div><small>飞翔天际 · ★</small><span id="rhythmProgress">0 / 61</span></div><span id="rhythmPractice" hidden>分段练习</span></div>
+    <div id="rhythmField" aria-label="点击光环中的音符"></div>
+    <div id="rhythmIntro" class="magic-panel magic-dark rhythm-card">
+      <span class="rhythm-ornament" aria-hidden="true">✧</span><p class="eyebrow">华尔兹 · 一星练习</p><h2>让每一步，落在旋律里</h2>
+      <label class="level-picker">谱面难度 <select id="chartDifficulty"></select></label><p>光环合拢时击拍。<span id="gestureHint"></span><br>也可以按 <kbd>F</kbd> 或 <kbd>J</kbd> 击拍。</p>
+      <button id="startRhythm" class="gold-button" disabled>开始这一曲 <span aria-hidden="true">→</span></button>
+      <small><span id="chartCount">61</span> 拍 · 个人最佳 <b id="rhythmBest">—</b></small>
+      <p class="trial-note">原版谱面 · 浏览器判定试玩</p>
+    </div>
+    <div id="rhythmPause" class="rhythm-pause" hidden><span>旋律暂歇</span><button id="resumeRhythm">继续共舞 ▶</button></div>
+    <details class="rhythm-settings"><summary>声音与校准 <span id="latencyValue">0 ms</span></summary><label class="hit-sounds-setting"><input id="hitSounds" type="checkbox" checked>命中音效</label><label for="rhythmCalibration">总是偏晚，调大；总是偏早，调小</label><input id="rhythmCalibration" type="range" min="-250" max="250" step="10" value="0" aria-label="点击延迟校准，毫秒"><p>播放中请先暂停。中途调整会标记为分段练习。</p></details>
+    <section id="rhythmResult" class="magic-panel magic-dark rhythm-card rhythm-result" aria-labelledby="resultTitle" hidden>
+      <button id="closeRhythmResult" class="result-close magic-close" type="button" aria-label="收起成绩"></button><p class="eyebrow">飞翔天际 · 个人成绩</p><h2 id="resultTitle">谢谢你的共舞</h2><strong id="resultScore" class="result-score">0</strong><p id="resultRecord" role="status"></p>
+      <div class="result-stats"><span>准确率 <b id="resultAccuracy">0%</b></span><span>最高连击 <b id="resultCombo">0</b></span></div>
+      <dl class="judgement-counts"><div><dt>Perfect</dt><dd id="resultPerfect">0</dd></div><div><dt>Great</dt><dd id="resultGreat">0</dd></div><div><dt>Good</dt><dd id="resultGood">0</dd></div><div><dt>Miss</dt><dd id="resultMiss">0</dd></div></dl>
+      <button id="rhythmRetry" class="gold-button">再跳一曲 ↺</button><button id="rhythmWatch" class="quiet-button">回到欣赏模式</button>
+    </section>
+  </section>
+  <button id="togglePartners" class="partner-toggle" aria-expanded="false" aria-controls="partnerPanel">舞伴与视角 ⌄</button>
+  <aside id="partnerPanel" class="partners" aria-label="舞伴与视角">
+    <p class="eyebrow">携手，再跳一曲</p>
+    <fieldset class="dance-partner"><legend>领舞 · <span id="leadName"></span></legend>
+      <label>角色<select id="leadSex"><option value="male">男巫师</option><option value="female">女巫师</option></select></label>
+      <label>服装<select id="leadDress"></select></label>
+      <label>换装<select id="leadAuto"><option value="gala">随机礼服</option><option value="classic">经典轮换</option><option value="off">手动</option></select></label>
+    </fieldset>
+    <fieldset class="dance-partner"><legend>跟随 · <span id="followName"></span></legend>
+      <label>角色<select id="followSex"><option value="male">男巫师</option><option value="female">女巫师</option></select></label>
+      <label>服装<select id="followDress"></select></label>
+      <label>换装<select id="followAuto"><option value="gala">随机礼服</option><option value="classic">经典轮换</option><option value="off">手动</option></select></label>
+    </fieldset>
+    <button id="swapRoles" disabled>⇄ 交换领舞与跟随</button>
+    <input id="savedLooks" type="checkbox" hidden>
+    <label class="saved-look"><input id="hideOutfitEffects" type="checkbox">关闭礼服特效</label>
+    <label class="saved-look" id="lookIntervalLabel" hidden>每 <input id="lookInterval" type="number" min="1" step="1" value="3" aria-label="换装时间间隔（秒）"> 秒换一套</label>
+
+    <div class="view-options"><button id="viewDuet" aria-pressed="true">双人近景</button><button id="viewHall" aria-pressed="false">欣赏舞厅</button></div>
+  </aside>
+  <section class="now-playing" aria-label="舞曲播放控制">
+    <img id="playingArt" alt=""><div class="track-title"><small>今夜的旋律</small><h2 id="playingTitle">华尔兹：飞翔天际</h2><p id="danceState" role="status">正在点亮舞厅…</p></div>
+    <div class="transport"><button id="restartDance" aria-label="从头开始" disabled>↺</button><button id="playDance" aria-label="开始共舞" disabled><span id="playGlyph">▶</span></button><button id="nextDance" aria-label="下一支舞曲" disabled>⇥</button></div>
+    <div class="timeline"><time id="elapsed">0:00</time><input id="danceProgress" type="range" min="0" max="100" step="0.01" value="0" aria-label="舞曲进度" disabled><time id="duration">0:00</time></div>
+    <label class="volume" title="音量"><span aria-hidden="true">♪</span><input id="danceVolume" type="range" min="0" max="1" step="0.05" value="0.7" aria-label="音乐音量"></label>
+  </section>
+  <p id="viewHint" class="view-hint">拖动环绕 · 滚轮缩放 · 空格播放 / 暂停</p>
+  <footer><a href="/practice">基础练习室</a><span>玩家非商业纪念</span><a href="https://hpm.pub/rights.html">权利说明</a></footer>
+  <div id="danceLoading" class="dance-loading" role="status"><span class="loading-star" aria-hidden="true">✧</span><p id="loadingMessage">正在点亮舞厅…</p><button id="retryDance" hidden>重新进入舞厅</button></div>
+  <dialog id="scenePicker" class="magic-panel magic-dark" aria-labelledby="scenePickerTitle"><button id="closeScenePicker" class="magic-close" type="button" aria-label="关闭舞池选择"></button><h2 id="scenePickerTitle">挑选今夜的舞池</h2><p>在现有舞厅与重新布置的庆典舞台之间自由切换。</p><div class="scene-picker-search"><input id="scenePickerSearch" type="search" placeholder="搜索舞池或类型…" aria-label="搜索舞池场景"><span id="scenePickerCount" role="status"></span></div><nav id="sceneChoices" aria-label="选择舞池场景"></nav></dialog>
+  <audio id="danceAudio" preload="metadata"></audio>
+  <script src="vendor/three/three.min.js"></script><script src="theme/scene-lighting.js"></script><script src="vendor/three/GLTFLoader.js"></script><script src="vendor/three/OrbitControls.js"></script>
+  <script src="wear-catalog.js"></script><script src="makeup-catalog.js"></script><script src="theme/outfit-materials.js"></script><script src="theme/outfit-bodies.js"></script><script src="theme/wardrobe-details.js"></script><script src="theme/appearance-colors.js"></script><script src="theme/appearance-data.js"></script><script src="theme/face-materials.js"></script>
+  <script src="theme/action-catalog.js"></script><script src="theme/motion-resources.js"></script><script src="local/outfit-fx-catalog.js"></script><script src="local/outfit-fx.js"></script><script src="theme/ballroom-avatar.js"></script><script src="ballroom-timing.js"></script><script src="ballroom-camera.js"></script><script src="ballroom-rhythm.js"></script><script src="ballroom-rhythm-ui.js"></script><script src="local/architecture-stages.js"></script><script src="local/ballroom-stages.js"></script><script src="ballroom-gala.js"></script><script src="partners.js"></script><script src="hit-sounds.js"></script><script src="ballroom.js"></script>
+</body></html>

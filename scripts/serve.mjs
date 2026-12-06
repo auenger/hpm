@@ -8,7 +8,7 @@ const repo=fileURLToPath(new URL('../',import.meta.url));
 const local=process.argv.includes('--archive');
 const root=await realpath(local?repo:resolve(repo,'dist'));
 const port=Number(process.env.PORT||(local?4177:4178));
-const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.jpg':'image/jpeg','.png':'image/png','.gif':'image/gif','.webp':'image/webp','.glb':'model/gltf-binary','.mp4':'video/mp4','.mp3':'audio/mpeg','.ttf':'font/ttf'};
+const mime={'.mjs':'text/javascript; charset=utf-8','.wav':'audio/wav','.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.jpg':'image/jpeg','.png':'image/png','.gif':'image/gif','.webp':'image/webp','.glb':'model/gltf-binary','.mp4':'video/mp4','.mp3':'audio/mpeg','.ttf':'font/ttf'};
 const trialFireworks = new Map();
 function trialGroups() {
   const sums = new Map();

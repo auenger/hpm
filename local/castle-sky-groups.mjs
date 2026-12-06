@@ -1,0 +1,1 @@
+export const nightSkyGroups=data=>data.groups.filter(g=>/^(hgwzhp_|huogewozi_dixing|huogewozi_tiankonghezi$|huogewozi_shuimian$|hgwz_shuimian_pc_01$|huogewozi_tree_(04|06|07|15)$)/.test(g.name)&&!g.name.includes('zhangpeng'));

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><title>星拍舞厅 · 谱面实验室</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header><a class="brand" href="/"><span class="mark">✦</span><span>星拍舞厅<small>STARLIGHT / RHYTHM LAB</small></span></a><span class="badge"><i></i> 谱面试玩 · 离线练习</span></header>
+<main>
+<section class="intro"><div><p class="eyebrow">DANCE FLOOR / 01</p><h1>让每一步，<em>落在节拍上。</em></h1><p>选一首舞曲，与舞伴共舞。在收圈吻合的瞬间击拍，保持连击。</p></div><span class="label">原创测试谱面 <br>BUILD 0.1</span></section>
+<div class="layout">
+<aside class="panel config">
+<p class="eyebrow">01 / SELECT</p><h2>选择舞曲</h2>
+<div id="tracks" class="tracks"></div>
+<div class="separator"></div><p class="eyebrow">02 / DIFFICULTY</p><h2>舞步难度</h2>
+<div class="levels" id="levels" aria-label="舞步难度"></div><p class="description" id="levelDesc"></p>
+<div class="keylegend" id="keys"></div>
+<div class="separator"></div>
+<label class="range">音量 <input id="volume" type="range" min="0" max="1" step=".05" value=".35"></label>
+<label class="range">判定校准 <output id="offsetValue">0 ms</output><input id="offset" type="range" min="-200" max="200" step="5" value="0"></label>
+<p class="description">校准音画延迟；正值将判定时间向后移动。</p>
+<button class="primary" id="start">开始练习 <span>▶</span></button>
+<button class="secondary" id="stop" disabled>结束练习</button>
+</aside>
+<section class="gamebox">
+<div class="gameheader"><div><p class="eyebrow">LIVE / PRACTICE</p><h2 id="songTitle">月升序曲</h2></div><div class="stats"><div><small>得分</small><strong id="score">000000</strong></div><div><small>连击</small><strong id="combo">0</strong></div><div><small>准确率</small><strong id="accuracy">—</strong></div></div></div>
+<div class="progress"><div id="progressFill"></div></div>
+<div class="stage" id="stage">
+<svg class="theater" viewBox="0 0 900 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+<radialGradient id="amb"><stop stop-color="#3c4c75"/><stop offset="1" stop-color="#0d1223"/></radialGradient>
+<radialGradient id="floor"><stop stop-color="#7287ab" stop-opacity=".44"/><stop offset="1" stop-color="#272a46" stop-opacity=".4"/></radialGradient>
+<linearGradient id="fabric" x2="1" y2="1"><stop stop-color="#f6d8a3"/><stop offset="1" stop-color="#9f6279"/></linearGradient>
+<linearGradient id="coat" x2="1" y2="1"><stop stop-color="#94b8dc"/><stop offset="1" stop-color="#33496d"/></linearGradient>
+<filter id="glow"><feGaussianBlur stdDeviation="5"/></filter>
+</defs>
+<rect width="900" height="560" fill="url(#amb)"/>
+<g fill="none" stroke="#98aac8" stroke-opacity=".22" stroke-width="2">
+<path d="M36 390V150Q36 70 140 28Q244 70 244 150V390M332 390V120Q332 36 450 0Q568 36 568 120V390M656 390V150Q656 70 760 28Q864 70 864 150V390"/>
+<path d="M68 380V150Q68 94 140 59Q212 94 212 150V380M362 380V130Q362 65 450 27Q538 65 538 130V380M688 380V150Q688 94 760 59Q832 94 832 150V380"/>
+<path d="M140 60V390M450 28V390M760 60V390M68 198H212M362 198H538M688 198H832"/>
+</g>
+<g fill="#e2d5b5" opacity=".6"><circle cx="96" cy="112" r="2"/><circle cx="281" cy="80" r="3"/><circle cx="502" cy="105" r="2"/><circle cx="609" cy="142" r="2"/><circle cx="810" cy="82" r="3"/><circle cx="381" cy="51" r="2"/><circle cx="723" cy="199" r="2"/><circle cx="170" cy="270" r="2"/></g>
+<ellipse cx="450" cy="449" rx="378" ry="112" fill="url(#floor)" stroke="#8c9eb5" stroke-opacity=".3"/>
+<ellipse cx="450" cy="449" rx="280" ry="80" fill="none" stroke="#d6bf93" opacity=".26"/>
+<ellipse cx="450" cy="449" rx="155" ry="44" fill="none" stroke="#d6bf93" opacity=".25"/>
+<path d="M100 449H800M450 337V560M204 370L700 530M700 370L204 530" stroke="#a2b2cf" stroke-opacity=".13"/>
+<g id="duet" transform="translate(450 412)">
+<ellipse cx="0" cy="11" rx="100" ry="22" fill="#0b1120" opacity=".56" filter="url(#glow)"/>
+<g id="dancerA" transform="translate(-44 0)">
+<g id="aLegs" stroke="#38516c" stroke-width="11" stroke-linecap="round" fill="none"><path d="M-8 -89L-17 -46L-26 0"/><path d="M10 -89L18 -44L26 0"/></g>
+<path d="M-26 0h-14M26 0h13" stroke="#101929" stroke-width="8" stroke-linecap="round"/>
+<path d="M-27 -161Q0 -175 27 -161L20 -92L-20 -92Z" fill="url(#coat)" stroke="#bcd4e9" stroke-width="1.4"/>
+<path d="M0 -165L-8 -115L0 -102L8 -115Z" fill="#e4e3db"/>
+<g id="aArms" fill="none" stroke="#708fb4" stroke-width="12" stroke-linecap="round"><path d="M-23 -157Q-47 -140 -62 -154"/><path d="M23 -157Q49 -144 65 -157"/></g>
+<g fill="#ebcbb5"><circle cx="-63" cy="-154" r="6"/><circle cx="65" cy="-157" r="6"/><circle cy="-187" r="19"/></g>
+<path d="M-20 -187Q-22 -216 3 -213Q24 -209 20 -187L8 -199Q-6 -187 -20 -187Z" fill="#292435"/>
+</g>
+<g id="dancerB" transform="translate(44 0)">
+<g id="bLegs" stroke="#e6c2ae" stroke-width="9" stroke-linecap="round"><path d="M-7 -65L-15 -30L-22 0"/><path d="M8 -65L16 -30L24 0"/></g>
+<path d="M-22 0h-12M24 0h12" stroke="#be8b81" stroke-width="7" stroke-linecap="round"/>
+<path id="skirt" d="M-13 -120Q-23 -91 -48 -43Q0 -20 48 -43Q23 -91 13 -120Z" fill="url(#fabric)" stroke="#f1cfb4" stroke-width="1.5"/>
+<path d="M-25 -156Q0 -170 25 -156L13 -120H-13Z" fill="#e6bcb5"/>
+<g id="bArms" fill="none" stroke="#edc7af" stroke-width="10" stroke-linecap="round"><path d="M-23 -153Q-43 -138 -65 -157"/><path d="M23 -153Q46 -133 59 -157"/></g>
+<circle cy="-185" r="18" fill="#ebcbb5"/><path d="M-20 -181Q-23 -214 2 -212Q23 -210 21 -178L11 -183L8 -199Q-7 -190 -20 -181Z" fill="#593b45"/><circle cx="13" cy="-211" r="9" fill="#593b45"/>
+</g></g>
+</svg>
+<div class="stage-caption"><span>THE OBSERVATORY</span><span id="clock">00:00 / 00:35</span></div>
+<div id="targets" class="targets"></div>
+<div id="judgment" class="judgment" aria-live="off"></div>
+<div id="overlay" class="overlay"><div class="overlay-inner"><p class="eyebrow">FIRST STEP</p><h3>舞池已就绪</h3><p>收圈与圆点重合时，点击圆点或按对应字母。<br>音乐将在倒计时结束后开始。</p><button class="primary" id="overlayStart">进入舞池</button></div></div>
+</div>
+<div class="gamefooter"><div id="pad" class="pad"></div><p id="status" role="status">等待开始 · 点击或键盘击拍</p></div>
+</section>
+</div>
+<section class="report panel" id="report" hidden><p class="eyebrow">03 / RESULTS</p><h2>本轮成绩</h2><div id="results" class="results"></div></section>
+<footer>星拍舞厅 · 原创节奏与双人舞步实验 <span>键盘 / 触屏 / 鼠标</span></footer>
+</main>
+<script type="module" src="/app.mjs"></script>
+</body></html>

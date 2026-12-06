@@ -1,0 +1,19 @@
+[
+  {
+    "id": "jump",
+    "title": "Jump · Van Halen（精华版）",
+    "subtitle": "《头号玩家》 · 爵士《假日好时光》",
+    "choreography": "2501",
+    "audio": "memory/audio/van-halen-jump-highlight.mp3",
+    "poster": "memory/images/van-halen-jump.webp",
+    "recordingUrl": "https://music.163.com/song?id=26192183",
+    "duration": 89.6,
+    "arrangement": {
+      "phraseSeconds": 8,
+      "phraseStarts": [0.170, 7.587, 14.904, 22.288, 29.623, 37.002, 44.370, 51.791, 59.208, 66.697, 74.198, 81.626, 88.977, 96.368, 103.743, 111.158, 118.751, 126.033, 133.457, 141.108, 148.646, 155.669, 163.020, 170.485, 177.882, 185.593, 192.730, 200.122, 207.577, 214.984, 222.361, 229.622, 236.902, 244.320],
+      "loopStart": 20.75,
+      "loopEnd": 96.75,
+      "blendSeconds": 0.5
+    }
+  }
+]
