@@ -12,6 +12,8 @@ async function exists(path) { try { await access(path); return true; } catch { r
 export async function createLocalAssets(repo) {
   const manifests = await Promise.all(['runtime-assets.json', 'media-assets.json']
     .map(name => readFile(resolve(repo, 'scripts', name), 'utf8').then(JSON.parse)));
+  const pages = JSON.parse(await readFile(resolve(repo, 'scripts/pages-assets.json'), 'utf8'));
+  manifests.push(Object.fromEntries(Object.entries(pages).map(([name, pack]) => [name, pack.sha256])));
   const entries = new Map(), verified = new Map(), pending = new Map();
   await Promise.all(Object.entries(Object.assign({}, ...manifests)).map(async ([name, hash]) => {
     const paths = [resolve(repo, 'release-build/runtime', name), resolve(repo, '.asset-cache', name)];

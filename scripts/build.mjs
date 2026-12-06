@@ -23,7 +23,7 @@ async function unpack([name,expected]){
  await unzip('unzip',['-qo',path,'-d',out]);
  console.log('已准备 '+name)
 }
-await prepareHostedAssets();
+const galleryPacks=await prepareHostedAssets();
 await rm(out,{recursive:true,force:true});await mkdir(out,{recursive:true});
 // Build and audit the public galleries before adding the isolated dance entry.
 const publicFiles=['index.html','home.css','fireworks.css','fireworks.js','firework-show.js','firework-catalog.js','cards.html','museum.css','museum.js','materials.html','memories.css','memories.js','rights.html','favicon.ico','site.webmanifest','_routes.json','hero.webp'];
@@ -49,7 +49,7 @@ for(const name of publicFiles.filter(name=>name.endsWith('.html'))){
  const html=await readFile(out+'/'+name,'utf8');
  await writeFile(out+'/'+name,html.replace(/\b(src|href)="([^"?#]+\.(?:js|css))"/g,(match,attr,file)=>versions.has(file)?`${attr}="${file}?v=${versions.get(file)}"`:match));
 }
-const packs=Object.entries(JSON.parse(await readFile('scripts/media-assets.json','utf8')));
+const packs=Object.entries(galleryPacks);
 let next=0;await Promise.all(Array.from({length:3},async()=>{while(next<packs.length)await unpack(packs[next++])}));
 await rm(out+'/memory/audio',{recursive:true,force:true});
 for(const entry of await readdir(out,{recursive:true})){

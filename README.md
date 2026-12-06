@@ -44,6 +44,8 @@ npm run preview
 | Node.js 版本 | `NODE_VERSION=22` |
 | 加密构建变量 | `HPM_ASSETS_TOKEN`，权限为私有仓库 `auenger/hpm` 的 Contents 只读 |
 
+Pages 的云端构建从私有仓库的已发布 Release 读取官网使用的图片、GIF 和舞会资源，附件编号和 SHA-256 记录在 `scripts/pages-assets.json`。
+
 Git 连接成功后，推送到 `main` 会触发生产部署。在 Pages 项目的「Custom domains」中可以绑定自己的域名。
 
 ## 完整本地素材馆
