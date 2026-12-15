@@ -41,7 +41,10 @@ def rows(full):
 
 def clone(source, target):
     if sys.platform == 'darwin':
-        if subprocess.run(['cp', '-c', source, target], stderr=subprocess.DEVNULL).returncode == 0:
+        # clonefile shares APFS blocks but keeps future edits independent.
+        import ctypes
+        target.unlink(missing_ok=True)
+        if ctypes.CDLL(None).clonefile(os.fsencode(source), os.fsencode(target), 0) == 0:
             return
     shutil.copyfile(source, target)
 
@@ -102,9 +105,12 @@ class Packs:
         def fetch(tmp):
             for attempt in range(3):
                 with tmp.open('wb') as out:
-                    proc = subprocess.run(['gh','api',endpoint,'-H','Accept: application/octet-stream'],stdout=out)
-                if proc.returncode == 0 and tmp.stat().st_size == size:
+                    # Redirect errors can contain signed URLs. Report only the asset name.
+                    proc = subprocess.run(['gh','api',endpoint,'-H','Accept: application/octet-stream'],
+                                          stdout=out, stderr=subprocess.DEVNULL)
+                if proc.returncode == 0 and tmp.stat().st_size == size and digest(tmp) == sha:
                     return
+                print(f'下载或校验失败 {name}，第 {attempt+1}/3 次', file=sys.stderr)
                 time.sleep(2 ** attempt)
             raise IOError(f'下载失败 {name}')
         if path.exists():
