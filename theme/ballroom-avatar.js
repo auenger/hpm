@@ -59,6 +59,12 @@ async function createBallroomAvatar(sex,useSaved=true,options={}){
   const slot=path.includes('clothes')?3:path.includes('scarf')?4:/hair/i.test(o.material.map?.name||'')||/_2$/.test(o.name)?1:2;
   base.push([slot,o])
  }});
+ // The default dance pair is already fully dressed in the two player GLBs.
+ if(options.baseOnly)return {
+  sex,root,rig,mixer:new THREE.AnimationMixer(root),clothing:'学院校袍',face:'默认',effects:null,
+  setEffectsEnabled(){},
+  dispose(){this.mixer.stopAllAction();this.mixer.uncacheRoot(root);disposeBallroomObject(root)}
+ };
  const byId=new Map(wearItems.map(item=>[item.id,item]));
  for(const [slot,color] of ballroomStored('customColors',[]))if(/^#[0-9a-f]{6}$/i.test(color)){
   const id='custom-'+slot+'-'+color.slice(1);byId.set(id,{id,s:slot,color})

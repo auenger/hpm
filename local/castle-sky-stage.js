@@ -1,4 +1,4 @@
-import {nightSkyGroups} from './castle-sky-groups.mjs';
+import {nightSkyGroups,terrainLight} from './castle-sky-groups.mjs';
 // The floor is in choreography coordinates. The night castle retains its SCN
 // placements inside a single translated and scaled backdrop.
 const T=THREE;
@@ -102,10 +102,26 @@ export function glassDeck(root){
  }
 }
 
+// Use radial distance so orbiting the camera doesn't recolor the horizon.
+// Standard Three.js fog is applied after output encoding in this renderer.
+function landscapeFog(shader){
+ shader.fragmentShader=shader.fragmentShader.replace('#include <fog_fragment>',`
+  #ifdef USE_FOG
+   float rangeToEye = length(vViewPosition);
+   float farSlope = smoothstep(420.0,1050.0,rangeToEye);
+   float opticalDepth = fogDensity*rangeToEye;
+   float mist = 1.0-exp(-opticalDepth*opticalDepth);
+   vec3 haze = mix(fogColor,vec3(0.067,0.104,0.197),farSlope);
+   gl_FragColor.rgb = mix(gl_FragColor.rgb,haze,mist*mix(1.0,0.68,farSlope));
+  #endif
+ `)
+}
+
 async function nightCastle(manifestUrl){
  const response=await fetch(manifestUrl);if(!response.ok)throw Error('城堡夜景资源读取失败');
  const data=await response.json(),base=new URL('.',response.url);
  const groups=nightSkyGroups(data);
+ const textures=new T.TextureLoader();
  const loader=new T.GLTFLoader(),root=new T.Group(),castle=new T.Group();
  castle.scale.setScalar(.22);castle.rotation.y=Math.PI;
  castle.position.set(11,-268,-233);root.add(castle);
@@ -115,11 +131,52 @@ async function nightCastle(manifestUrl){
   while(next<groups.length){
    const g=groups[next++],asset=await loader.loadAsync(new URL(g.file,base).href);
    const sky=g.name==='huogewozi_tiankonghezi';
+   const light=terrainLight(g);
+   const atlas=light&&await textures.loadAsync(new URL(light.image,base).href);
+   if(atlas)atlas.flipY=false;
+   const adjusted=new Set();
    asset.scene.traverse(mesh=>{
      if(!mesh.isMesh)return;
      const m=mesh.material;
-     if(sky){
+     if(atlas&&mesh.geometry.attributes.uv2){
+      // The SCN lightmap_base material uses linear baked RGB on the second UV set.
+      // Several GLB primitives share the same attribute; transform it only once.
+      const uv=mesh.geometry.attributes.uv2;
+      if(!adjusted.has(uv)){
+       for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*light.scale[0]+light.offset[0],uv.getY(i)*light.scale[1]+light.offset[1]);
+       adjusted.add(uv)
+      }
+      m.lightMap=atlas;
+      m.lightMapIntensity=.85;
+      m.color.multiply(new T.Color(0xb7c8f5));
+      m.onBeforeCompile=shader=>{
+       // Preserve painted detail on the distant slopes without shifting hue.
+       shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`
+        #include <map_fragment>
+        float ridge = smoothstep(420.0, 1050.0, length(vViewPosition));
+        float rock = dot(diffuseColor.rgb,vec3(0.2126,0.7152,0.0722));
+        diffuseColor.rgb *= mix(1.0, clamp(0.55+rock*14.0,0.55,1.6),ridge);
+       `);
+       landscapeFog(shader);
+       shader.uniforms.terrainGain={value:new T.Vector3(...light.gain)};
+       shader.fragmentShader='uniform vec3 terrainGain;\n'+shader.fragmentShader.replace(
+        '#include <lights_fragment_maps>',T.ShaderChunk.lights_fragment_maps.replace(
+         'irradiance += lightMapIrradiance;', 'irradiance += lightMapIrradiance * terrainGain;'))
+      }
+     }else if(sky){
       mesh.material=new T.MeshBasicMaterial({map:m.map,color:0x2e47ae,side:T.DoubleSide,depthWrite:false,toneMapped:false,fog:false});
+      // Blend the cloud base into the same blue haze as the distant slopes.
+      mesh.material.onBeforeCompile=shader=>{
+       shader.vertexShader='varying float skyHeight;\n'+shader.vertexShader.replace('#include <project_vertex>',`
+        #include <project_vertex>
+        skyHeight=normalize((modelMatrix*vec4(transformed,1.0)).xyz-cameraPosition).y;
+       `);
+       shader.fragmentShader='varying float skyHeight;\n'+shader.fragmentShader.replace('#include <encodings_fragment>',`
+        #include <encodings_fragment>
+        float horizon=1.0-smoothstep(-0.18,0.06,skyHeight);
+        gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(0.115,0.16,0.25),0.72*horizon);
+       `)
+      };
       mesh.renderOrder=-100;m.dispose()
      }else if(g.name.endsWith('_boli')){
       m.emissive.setHex(0xffaf62);m.emissiveMap=m.map;m.emissiveIntensity=3.0;
@@ -127,9 +184,21 @@ async function nightCastle(manifestUrl){
      }else if(g.name.includes('shuimian')){
       m.color.setHex(0x183251);m.roughness=.4
      }else{
+      if(m.isMeshStandardMaterial&&/^huogewozi_(tree_|shu0)/.test(g.name))m.onBeforeCompile=landscapeFog;
       m.color.multiply(new T.Color(0xa8ace8));if(m.emissiveMap)m.emissiveIntensity=1.8
      }
    });
+   if(g.name.startsWith('huogewozi_shu0')&&g.matrices.length>1){
+    asset.scene.updateMatrixWorld(true);
+    asset.scene.traverse(mesh=>{
+     if(!mesh.isMesh)return;
+     const trees=new T.InstancedMesh(mesh.geometry,mesh.material,g.matrices.length);
+     const transform=new T.Matrix4();
+     g.matrices.forEach((values,i)=>trees.setMatrixAt(i,transform.fromArray(values).multiply(mesh.matrixWorld)));
+     trees.name=g.name;trees.frustumCulled=false;castle.add(trees)
+    });
+    continue
+   }
    for(const matrix of g.matrices){
     const model=g.matrices.length===1?asset.scene:asset.scene.clone();model.name=g.name;
     model.applyMatrix4(new T.Matrix4().fromArray(matrix));

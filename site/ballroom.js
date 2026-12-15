@@ -214,11 +214,29 @@
    renderFrame(musicTime(),dt)
   })
  }
+ // Dance clips animate bip001, while the actor root stays at the room origin.
+ // Follow the projected hips so floor effects stay level through turns and lifts.
+ const fxAnchor=new THREE.Vector3();
+ function updateDressEffects(actor,time,dt){
+  const fx=actor.effects;
+  if(!fx?.visible){actor.lastFx=null;return}
+  actor.root.worldToLocal(fxAnchor.copy(position));fxAnchor.y=0;
+  const elapsed=time-actor.fxTime;
+  const continuous=actor.lastFx===fx&&elapsed>=0&&elapsed<.5;
+  if(!continuous)OutfitFX.restart(fx);
+  const moving=continuous&&elapsed>0&&fx.position.distanceToSquared(fxAnchor)>(elapsed*.6)**2;
+  fx.position.copy(fxAnchor);
+  actor.lastFx=fx;actor.fxTime=time;
+  OutfitFX.step(fx,dt,moving)
+ }
  function renderFrame(time,dt){
    if(state.actors.length&&state.song){
     pose(time);applyCamera(time);rhythm?.tick();
-    for(const actor of state.actors)if(actor.effects?.visible)window.OutfitFX?.step(actor.effects,dt,false);
-    state.actors.forEach((actor,i)=>{actor.rig.get('bip001')[0].getWorldPosition(position);shadows[i].position.set(position.x,(state.room?.origin[1]||0)+.035,position.z)})
+    state.actors.forEach((actor,i)=>{
+     actor.rig.get('bip001')[0].getWorldPosition(position);
+     updateDressEffects(actor,time,dt);
+     shadows[i].position.set(position.x,(state.room?.origin[1]||0)+.035,position.z)
+    })
    }
    if(shadows.length)roomObject?.userData.updateDanceFloor?.(time,shadows[0].position,shadows[1].position);
    if(roomObject?.userData.cameraBounds){LocalArchitecture.constrainCamera(camera.position,roomObject.userData.cameraBounds);if(state.cameraMode==='manual')camera.lookAt(controls.target)}
@@ -234,7 +252,7 @@
   controls.maxDistance=room.layout==='architectural-hall'?132:room.id==='wuhui_01'?85:200;
   $('currentSceneName').textContent=room.title;
   if($('tourCurrentScene'))$('tourCurrentScene').href='scene-tour.html?scene='+encodeURIComponent(room.id);
-  for(const actor of state.actors)actor.root.position.fromArray(room.origin);
+  for(const actor of state.actors){actor.root.position.fromArray(room.origin);actor.lastFx=null}
   for(const button of $('sceneChoices').children)button.setAttribute('aria-pressed',String(button.dataset.scene===room.id));
   ballroomSave('ballroom.scene',room.id);frameView();setCameraMode(state.cameraPreference,{immediate:true,save:false});ready();
   if(wasPlaying&&state.ready)audio.play().catch(failure)
@@ -243,8 +261,11 @@
   const leads=standalone?index===0:actor.sex===state.leadSex;
   return ballroomClip(actor,leads?song.lead:song.follow)
  }
+ function dressEffectsEnabled(){
+  return standalone?$('showOutfitEffects').checked:!$('hideOutfitEffects').checked
+ }
  function installActor(actor){
-  actor.setEffectsEnabled(!$('hideOutfitEffects').checked);
+  actor.setEffectsEnabled(dressEffectsEnabled());
   SceneLighting.mark(actor.root);scene.add(actor.root);if(state.room)actor.root.position.fromArray(state.room.origin)
  }
  async function reloadPartner(index){
@@ -357,7 +378,7 @@
   const songs=state.catalog.songs.filter(song=>[song.title,song.subtitle].join(' ').toLowerCase().includes(search));$('songCount').textContent=songs.length+' 支';
   for(const song of songs){
    const button=document.createElement('button');button.className='song-card';button.dataset.song=song.id;button.setAttribute('aria-label',song.title);button.setAttribute('aria-current',String(song.id===state.song?.id));
-   const art=new Image();art.alt='';art.src=song.poster;art.loading='lazy';
+   const art=new Image();art.alt='';art.loading='lazy';if(!standalone||!$('songPanel').hidden)art.src=song.poster;
    const copy=document.createElement('span'),title=document.createElement('strong'),meta=document.createElement('small');
    title.textContent=song.title.split('：').pop();meta.textContent=song.title.includes('：')?song.title.split('：')[0]+' · '+timeLabel(song.duration):timeLabel(song.duration)+' · 双人共舞';
    if(chartsFor(song).length)meta.textContent+=' · 节奏试玩';
@@ -378,17 +399,20 @@
   rhythm=createRhythmUI({audio,onHit:standalone?createDanceHitSounds($('hitSounds')):undefined,isReady:()=>state.ready,onStart:()=>togglePlay().catch(failure)});
   audio.volume=ballroomStored('ballroom.volume',.7);$('danceVolume').value=audio.volume;
   $('savedLooks').checked=ballroomStored('ballroom.savedLooks',true);
-  const hideEffects=$('hideOutfitEffects');
-  hideEffects.checked=(showcaseLink&&params.get('outfitFx')==='off')||ballroomStored('ballroom.hideOutfitEffects',false);
-  hideEffects.onchange=()=>{
-   for(const actor of state.actors)actor.setEffectsEnabled(!hideEffects.checked);
-   ballroomSave('ballroom.hideOutfitEffects',hideEffects.checked)
+  const fxToggle=$(standalone?'showOutfitEffects':'hideOutfitEffects');
+  const fxKey=standalone?'ballroom.showDressEffects':'ballroom.hideOutfitEffects';
+  fxToggle.checked=standalone?ballroomStored(fxKey,true):
+   (showcaseLink&&params.get('outfitFx')==='off')||ballroomStored(fxKey,false);
+  fxToggle.onchange=()=>{
+   for(const actor of state.actors){actor.setEffectsEnabled(dressEffectsEnabled());actor.lastFx=null}
+   ballroomSave(fxKey,fxToggle.checked)
   };
   $('playDance').onclick=()=>togglePlay().catch(failure);
   $('restartDance').onclick=()=>restart().catch(failure);
   $('modeWatch').onclick=()=>setMode('watch').catch(failure);$('modeRhythm').onclick=()=>setMode('rhythm').catch(failure);
   $('toggleImmersive').onclick=event=>{setImmersive(!state.immersive);if(event.detail>0&&state.immersive)event.currentTarget.blur()};
-  $('openScenePicker').onclick=()=>{if(state.mode==='rhythm')audio.pause();$('scenePickerSearch').value='';filterScenes();$('scenePicker').showModal()};$('closeScenePicker').onclick=()=>$('scenePicker').close();
+  $('openScenePicker').onclick=()=>{if(state.mode==='rhythm')audio.pause();$('scenePickerSearch').value='';filterScenes();$('scenePicker').showModal();
+   for(const img of $('sceneChoices').querySelectorAll('img:not([src])'))img.src=img.dataset.preview};$('closeScenePicker').onclick=()=>$('scenePicker').close();
   $('scenePickerSearch').oninput=filterScenes;
   $('scenePicker').onclick=event=>{if(event.target===$('scenePicker'))$('scenePicker').close()};
   $('cameraAuto').onclick=()=>setCameraMode('auto');$('cameraManual').onclick=()=>setCameraMode('manual');
@@ -430,8 +454,27 @@
   audio.addEventListener('playing',updateTransport);
   if(standalone)$('chartDifficulty').onchange=event=>selectSong(state.song,{difficulty:Number(event.target.value)}).catch(failure);
   $('songSearch').oninput=showSongs;
-  $('toggleSongs').onclick=()=>{if(state.mode==='rhythm')audio.pause();$('songPanel').hidden=!$('songPanel').hidden;$('toggleSongs').setAttribute('aria-expanded',String(!$('songPanel').hidden));$('toggleSongs').querySelector('b').textContent=$('songPanel').hidden?'+':'−'};
-  $('togglePartners').onclick=()=>{if(state.mode==='rhythm')audio.pause();const expanded=$('togglePartners').getAttribute('aria-expanded')!=='true';$('togglePartners').setAttribute('aria-expanded',String(expanded));$('partnerPanel').classList.toggle('mobile-open',expanded)};
+  if(standalone){
+   function panel(name){
+    if(name&&state.mode==='rhythm')audio.pause();
+    const songs=name==='songs',settings=name==='settings';
+    $('songPanel').hidden=!songs;
+    $('toggleSongs').setAttribute('aria-expanded',String(songs));
+    $('toggleSongs').querySelector('b').textContent=songs?'−':'+';
+    $('togglePartners').setAttribute('aria-expanded',String(settings));
+    $('partnerPanel').classList.toggle('mobile-open',settings);
+    if(songs&&state.catalog)showSongs();
+    if(settings)partners.prepareWardrobe().catch(failure)
+   }
+   $('toggleSongs').onclick=()=>panel($('songPanel').hidden?'songs':null);
+   $('togglePartners').onclick=()=>panel($('partnerPanel').classList.contains('mobile-open')?null:'settings');
+   $('ballroomStage').addEventListener('pointerdown',()=>panel(null));
+   audio.addEventListener('play',()=>{if(state.mode==='rhythm')panel(null)});
+   window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('scenePicker').open)panel(null)})
+  }else{
+   $('toggleSongs').onclick=()=>{if(state.mode==='rhythm')audio.pause();$('songPanel').hidden=!$('songPanel').hidden;$('toggleSongs').setAttribute('aria-expanded',String(!$('songPanel').hidden));$('toggleSongs').querySelector('b').textContent=$('songPanel').hidden?'+':'−'};
+   $('togglePartners').onclick=()=>{if(state.mode==='rhythm')audio.pause();const expanded=$('togglePartners').getAttribute('aria-expanded')!=='true';$('togglePartners').setAttribute('aria-expanded',String(expanded));$('partnerPanel').classList.toggle('mobile-open',expanded)};
+  }
   if(innerWidth<=960){$('songPanel').hidden=true;$('toggleSongs').setAttribute('aria-expanded','false');$('toggleSongs').querySelector('b').textContent='+'}
   $('viewDuet').onclick=()=>{setCameraMode('manual');frameView('duet')};$('viewHall').onclick=()=>{setCameraMode('manual');frameView('hall')};$('retryDance').onclick=()=>location.reload();
   window.addEventListener('keydown',event=>{
@@ -446,11 +489,14 @@
  async function init(){
   initRenderer();bindUI();
   const [response,venues]=await Promise.all([fetch('ballroom/catalog.json'),fetch('local/ballroom-venues.json')]);if(!response.ok)throw Error('舞曲目录暂时无法读取');state.catalog=await response.json();if(venues.ok)state.catalog.scenes.push(...await venues.json());showSongs();
-  for(const room of state.catalog.scenes){const button=document.createElement('button'),image=new Image(),text=document.createElement('span'),title=document.createElement('strong'),description=document.createElement('small');button.type='button';button.className='venue-card';button.dataset.scene=room.id;button.dataset.search=[room.title,room.category,room.sourceFolder,room.description].join(' ').toLowerCase();button.setAttribute('aria-pressed','false');image.alt='';image.loading='lazy';image.src=room.preview||'local/venue-previews/'+room.id+'.webp';image.onerror=()=>{image.onerror=null;image.src='ballroom/preview.webp'};title.textContent=room.title;description.textContent=[room.category,room.description||'现有三维舞厅 · 原有音乐和编舞'].filter(Boolean).join(' · ');text.append(title,description);button.append(image,text);button.onclick=()=>{$('scenePicker').close();if(room.id!==state.room?.id)setRoom(room).catch(failure)};$('sceneChoices').append(button)}
+  for(const room of state.catalog.scenes){const button=document.createElement('button'),image=new Image(),text=document.createElement('span'),title=document.createElement('strong'),description=document.createElement('small');button.type='button';button.className='venue-card';button.dataset.scene=room.id;button.dataset.search=[room.title,room.category,room.sourceFolder,room.description].join(' ').toLowerCase();button.setAttribute('aria-pressed','false');image.alt='';image.loading='lazy';image.dataset.preview=room.preview||'local/venue-previews/'+room.id+'.webp';image.onerror=()=>{image.onerror=null;image.src='ballroom/preview.webp'};title.textContent=room.title;description.textContent=[room.category,room.description||'现有三维舞厅 · 原有音乐和编舞'].filter(Boolean).join(' · ');text.append(title,description);button.append(image,text);button.onclick=()=>{$('scenePicker').close();if(room.id!==state.room?.id)setRoom(room).catch(failure)};$('sceneChoices').append(button)}
   const requested=new URLSearchParams(location.search).get('scene')||ballroomStored('ballroom.scene','');
   const room=state.catalog.scenes.find(room=>room.id===requested)||state.catalog.scenes[0];
   const song=state.catalog.songs.find(song=>song.id===requestedSong)||state.catalog.songs.find(song=>song.id===(state.mode==='rhythm'?'101':showcaseLink?'401':ballroomStored('ballroom.song','')))||state.catalog.songs[0];
-  await Promise.all([setRoom(room),loadActors()]);await selectSong(song);
+  // Start only this pair's clips alongside the room and rigs. ballroomClip
+  // consumes the same promises from the motion bundle cache.
+  const clips=standalone?partners.sexes.map((sex,i)=>loadMotionResource(playerMotionCatalog.keys[sex][i?song.follow:song.lead])):[];
+  await Promise.all([setRoom(room),loadActors(),...clips]);await selectSong(song);
   // The offline capture uses the same pose, wardrobe and camera pass as live playback.
   window.ballroom={state,scene,camera,renderer,controls,audio,rhythm,renderFrame};
   audio.addEventListener('play',()=>{if(state.pairedLooks)setImmersive(true)});

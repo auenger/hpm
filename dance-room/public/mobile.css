@@ -29,8 +29,104 @@
 .dance-partner legend{color:#ead09e;font-size:13px}
 .dance-partner label{display:flex;align-items:center;gap:8px;margin:4px 0;color:#dfcfb0;font-size:12px}
 .dance-partner select{flex:1;min-width:0;min-height:33px;background:#26242c;color:#fae4bb;border:1px solid #947b57}
-#partnerPanel{max-height:calc(100dvh - 330px);overflow:auto;overscroll-behavior:contain}
-@media(max-height:600px){#partnerPanel{max-height:calc(100dvh - 180px)}}
 .slide-guide{position:absolute;left:50%;top:50%;height:2px;background:linear-gradient(to right,#83cfffbb,#83cfff55);transform-origin:left center;pointer-events:none}
 .rhythm-settings .hit-sounds-setting{display:flex;align-items:center;gap:8px;min-height:40px;cursor:pointer;font-size:14px}
 .hit-sounds-setting #hitSounds{width:18px;height:18px;margin:0;accent-color:#e4c486}
+
+/* Reserve independent bands for navigation, the stage, and transport. */
+body{--edge:clamp(16px,2.5vw,42px);--nav:96px;--stage:150px;--deck:144px}
+.ballroom-header{padding:18px var(--edge);gap:18px}
+.experience-toolbar,#toggleSongs,#togglePartners{top:var(--nav)}
+#toggleSongs,#togglePartners{
+  display:block;position:fixed;z-index:4;width:auto;min-width:148px;height:42px;
+  background:#191b25df;border:1px solid #bda88270;padding:0 15px;
+  font-size:14px;letter-spacing:1px;color:var(--gold)
+}
+#toggleSongs{left:var(--edge)}
+#togglePartners{right:var(--edge)}
+#toggleSongs b{margin-left:15px}
+#toggleSongs[aria-expanded=true],#togglePartners[aria-expanded=true]{border-color:var(--gold);background:#393129}
+#partnerPanel,#songPanel{
+  top:var(--stage);bottom:auto;max-height:calc(100dvh - var(--stage) - var(--deck));
+  width:min(310px,100% - 2 * var(--edge));z-index:4;background:#191b24f5;
+  overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#967f5d transparent
+}
+#songPanel{height:calc(100dvh - var(--stage) - var(--deck));left:var(--edge)}
+#partnerPanel{display:none;right:var(--edge);padding:16px}
+#partnerPanel.mobile-open{display:block}
+.pair-choice{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--gold);margin-bottom:12px}
+.pair-choice select{flex:1;min-width:0;height:36px;background:#302c30;color:#ffe4aa;border:1px solid #ad925e;padding:0 8px}
+.dance-partner{min-inline-size:0;padding:5px 9px}
+.dance-partner select{width:0;flex:1 1 0;padding:0 6px;text-overflow:ellipsis}
+#swapRoles{margin:8px 0}
+#partnerPanel .rhythm-settings{position:static;max-width:none;margin-top:12px;font-size:12px}
+body:not(.rhythm-mode) .rhythm-settings,.view-hint{display:none}
+.now-playing{bottom:34px;padding:12px 18px;min-height:0}
+.track-title{min-width:0}
+.track-title h2,#danceState{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#rhythmLayer .rhythm-card{
+  inset:var(--stage) 0 var(--deck);transform:none;margin:auto;height:fit-content;
+  width:min(380px,100% - 32px);max-height:calc(100dvh - var(--stage) - var(--deck));
+  overflow:auto;scrollbar-width:thin;--panel-frame:15px;padding:14px 22px
+}
+.rhythm-card h2{font-size:21px;margin:6px 0}
+.rhythm-card .eyebrow,.rhythm-card p:not(.eyebrow){margin:8px 0}
+.rhythm-ornament{font-size:24px}
+.rhythm-card .gold-button{margin:12px auto 8px}
+#rhythmLayer:has(.rhythm-card:not([hidden])) .rhythm-hud{display:none}
+#rhythmLayer .rhythm-hud{top:var(--stage)}
+#rhythmField{top:calc(var(--stage) + 76px);bottom:var(--deck)}
+@media(max-width:1100px){
+  body:has(#partnerPanel.mobile-open,#songPanel:not([hidden])) #rhythmLayer{visibility:hidden}
+}
+@media(max-width:960px){
+  body{--nav:76px;--stage:128px;--deck:162px}
+  .experience-toolbar{width:auto}
+  .now-playing{padding:10px 14px}
+  .volume{display:none}
+}
+@media(max-width:740px){
+  body{--nav:66px;--stage:162px}
+  .ballroom-header{padding:12px var(--edge)}
+  .experience-toolbar{width:calc(100% - 2 * var(--edge))}
+  #toggleSongs,#togglePartners{top:calc(var(--nav) + 46px);min-width:0;width:calc(50% - var(--edge) - 4px);height:38px;font-size:12px;padding:0 10px}
+  #toggleSongs span{margin-left:4px;letter-spacing:1px}
+  #toggleSongs b{margin-left:0}
+  #songPanel,#partnerPanel{width:calc(100% - 2 * var(--edge))}
+  #rhythmLayer .rhythm-card{padding:12px;--panel-frame:12px}
+  .rhythm-card h2{font-size:18px}
+  .rhythm-ornament,.trial-note{display:none}
+  .now-playing{grid-template-columns:33px minmax(0,1fr) auto;gap:8px}
+  #playingArt{width:33px;height:33px}
+}
+@media(max-height:720px){
+  .rhythm-ornament,.trial-note{display:none}
+  .rhythm-card h2{font-size:17px}
+  #rhythmLayer .rhythm-card{padding:8px 16px;--panel-frame:10px}
+}
+@media(max-height:600px) and (min-width:530px){
+  body{--nav:58px;--stage:105px;--deck:102px}
+  .ballroom-header{padding:6px var(--edge)}
+  .experience-toolbar{width:auto}
+  #togglePartners,#toggleSongs{top:var(--nav);width:auto;min-width:0;padding:0 8px;height:36px;font-size:11px}
+  #toggleSongs span{margin:0;letter-spacing:0}
+  #toggleSongs b{margin-left:3px}
+  .now-playing{bottom:23px;padding:5px 10px;grid-template-columns:36px minmax(0,1fr) auto minmax(128px,1fr)}
+  .track-title small{display:none}
+  #rhythmIntro h2,#rhythmIntro p:not(.eyebrow){display:none}
+  #rhythmIntro .gold-button{margin:6px auto;padding:7px}
+  .level-picker select{min-height:34px}
+  #rhythmField{top:160px}
+}
+@media(max-height:600px) and (min-width:530px) and (max-width:599px){
+  .now-playing .timeline{grid-column:auto;padding:0}
+  .ballroom-header .heading small,footer{display:none}
+  .experience-toolbar button{padding-inline:5px}
+  .now-playing{bottom:8px}
+  body{--deck:78px}
+}
+@media(max-height:640px) and (max-width:529px){
+  #rhythmIntro h2,#rhythmIntro p:not(.eyebrow){display:none}
+  .rhythm-card .gold-button{margin:8px auto}
+  .experience-toolbar button{padding-inline:5px}
+}
