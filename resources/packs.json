@@ -1,0 +1,1592 @@
+{
+  "repository": "auenger/hpm",
+  "release": 482705431,
+  "summary": {
+    "web": {
+      "paths": 229093,
+      "bytes": 35452470189,
+      "packs": 301,
+      "download": 27767243598
+    },
+    "archive": {
+      "paths": 435416,
+      "bytes": 59284026891,
+      "packs": 173,
+      "download": 21968116770
+    }
+  },
+  "assets": {
+    "appearance-20261123-01.zip": [
+      "4b364b5ccf10c17028d3de00fb9e4224dd058339401805472e22fba4fc4a9e38",
+      31295468
+    ],
+    "download-pictures-001.zip": [
+      "a5ea48e44c641b50ea9f463e51f03b996918afb70d526ad9c6c2a48377270c93",
+      238591577
+    ],
+    "download-pictures-002.zip": [
+      "75612736c3fcfd6a4544aff720388c2f6a194d1e94b7912e23105ec841561f98",
+      247609616
+    ],
+    "download-pictures-003.zip": [
+      "b791e460fda42ca9b3bbfe0489380841785a4c2d66039e99725f1b5210250be3",
+      247138364
+    ],
+    "download-pictures-004.zip": [
+      "adc357b5ded86f077db32ccfbb055b3f95e0ab61cdf1243305bc5b77df3da62c",
+      242482967
+    ],
+    "download-pictures-005.zip": [
+      "20e76ff9b281f88b939911635e5cd550af53da121e0c81630146a4d6c516d9cc",
+      236212635
+    ],
+    "download-pictures-006.zip": [
+      "8ef16b26f3456479d009819fec45c5a7dfc61786e82df9df596711729d59ee73",
+      244133707
+    ],
+    "download-pictures-007.zip": [
+      "8a5bdd49d0babe8f0eb06cf6b325f3ce72f49d10bb4e584744b8ab3393085440",
+      241822507
+    ],
+    "download-pictures-008.zip": [
+      "057d33eeefeae80105f4452e0affda51a8dfb65eeae929df5492a942f4c55ba3",
+      236190084
+    ],
+    "download-pictures-009.zip": [
+      "5f3a3e22737ca8ab5a32d59d89696ef3a2feb159a9400004a6f05e6a94e120c1",
+      230260088
+    ],
+    "download-pictures-010.zip": [
+      "e1598f17b2e62365f55368aa336a1ea6edc69759bde924d1d9b009c0b3df72e1",
+      234219512
+    ],
+    "download-pictures-011.zip": [
+      "892b23b57632c407b9693b7c65d65c91dc1185a4f206d71388f6f7952c1ef08b",
+      239260161
+    ],
+    "download-pictures-012.zip": [
+      "9a4637fd4e41359bb6b357098aa1dbaa6efb12625705305d75425376747d3272",
+      156757074
+    ],
+    "editable-001.zip": [
+      "64344d5112bb2c52fc9ba33891ee3da73887c96e0fd695309736cac270010568",
+      130112571
+    ],
+    "editable-002.zip": [
+      "2a0b5c54fcf7c2197e0b75ee555746fdbb2d2ec713e4de8a62ea8b5ec064330e",
+      115207390
+    ],
+    "editable-003.zip": [
+      "add8aa4d0dc68d72f704929bf1796c67cb63c3828e5a7e27d77604cd35712b28",
+      110623778
+    ],
+    "editable-004.zip": [
+      "09009dbdf299ed4acb333aa4c221c07e022b93ed87adc4e7fcbd5aa15b900c4b",
+      104159419
+    ],
+    "editable-005.zip": [
+      "c0cf4720b534d5ecf12b67aee3cb593bf0ecebd60c3f3e86a98e6f58decc1d05",
+      103699781
+    ],
+    "editable-006.zip": [
+      "a921edcade95f8081f30ec602de02c2386254d015002be92fa0ddd5995d64e5d",
+      110503692
+    ],
+    "editable-007.zip": [
+      "148fed43569b153ecdcfcb1753e391d7bf312368d7085babf29a17ba960effcc",
+      111306315
+    ],
+    "editable-008.zip": [
+      "51955113549814b64249fe8f7e6f0a6a06d6950d7ef473e447b590c1858d3597",
+      104397321
+    ],
+    "editable-009.zip": [
+      "6441eccda2dbbaa483ac0f5dfcddea8008362c58d653a15fde65005f9578adde",
+      105668075
+    ],
+    "editable-010.zip": [
+      "8b63d3aa2f25a35489c9d0ce9fa4f760c5e6f51696e16f7c7b08ac9588746121",
+      106183452
+    ],
+    "editable-011.zip": [
+      "fea8e468d17177de5c0d1fd218e076507b620678c0614498dd681f08c69d7b55",
+      117484647
+    ],
+    "editable-012.zip": [
+      "4b543a9f62e1ad5841f458ecececa57e1256fdccefd965e94eb883c333903404",
+      110849749
+    ],
+    "editable-013.zip": [
+      "926e04189bf396a024fa865eb73fa4d42b8e7b57c5cbacac9f7579a9e723d55f",
+      108206531
+    ],
+    "editable-014.zip": [
+      "1fecb87f1dea9a65cf4974e0135e0e9b374fb3551591a7cf997acc9f9770280a",
+      109932640
+    ],
+    "editable-015.zip": [
+      "673ba679816660ca2e0c11e693bac2829fe4e0a2fb1ed4fea1e412fa3ba7ba8a",
+      118303214
+    ],
+    "editable-016.zip": [
+      "ceca6090a993b06610780033eea661d7efbedcd0e16de21ed39f10493c5b5c53",
+      111286272
+    ],
+    "editable-017.zip": [
+      "e3d4999162b2a70b1dcc92ac75da95faf7bed1401009cfdad42a2bb92d92cad2",
+      109159221
+    ],
+    "editable-018.zip": [
+      "9a193515583dbe06a29c680c057d5f6f46fe25146c083668605f8cfa8c9e6bef",
+      102367408
+    ],
+    "editable-019.zip": [
+      "ee33b08233eddb8a606043cf3eaefefddd75532017d0f66cb488607a4304e367",
+      108665650
+    ],
+    "editable-020.zip": [
+      "b3ad4b8f197c3601cd6862f1bac7fd1571793e758269babc3b188f3fc6cc074f",
+      179214608
+    ],
+    "editable-021.zip": [
+      "11520cb93b90291f33cd3c5ef8bd66cb748f3314371b6eeb37df1e895ecf0c51",
+      233520640
+    ],
+    "editable-022.zip": [
+      "e30d261556019179a62c6adae2faebfa81c339aa22f81c26b56fb455c8b04096",
+      239774037
+    ],
+    "editable-023.zip": [
+      "cda3c9bda21028d2b6ce4b181514fa713ab91bbeb14f6f367324ecb35a0731c8",
+      233820656
+    ],
+    "editable-024.zip": [
+      "09479a2e507085a185ed78db08cc2f772644cf9cf4f10166e0826277150da99b",
+      159381671
+    ],
+    "editable-025.zip": [
+      "ddbffb4cdcddb961735f29df8a03aaa66316397c6c1eb22060528b4bc8c10dd0",
+      236921868
+    ],
+    "editable-026.zip": [
+      "932a423192e1aa068e6a67a2325808752ab2229923ed45d20ce7a678c0045ee8",
+      237808923
+    ],
+    "editable-027.zip": [
+      "9ecef7105eb79ba6129e345d8e1e303e0f67d15044adbf41d3013fca140ad121",
+      237553799
+    ],
+    "editable-028.zip": [
+      "cc12bcb647051cb30666ae8b6b45d65461123973a1329aa57cdd04c0adf626eb",
+      226951550
+    ],
+    "editable-029.zip": [
+      "b7d5ee6b6a44ec75b8e66e5350d81524403dca51b0220a1daaf156ab214f29ea",
+      239581278
+    ],
+    "editable-030.zip": [
+      "4742718db6c6109c1905a5eccce7f002305222d1c2e7e82b5daddf43161e7158",
+      240042364
+    ],
+    "editable-031.zip": [
+      "6830b45aba834618017f757e9f7caba7cdc86e97fb89ac5f4d148b7bb2c65090",
+      239113534
+    ],
+    "editable-032.zip": [
+      "0c1ede1ddd53fec500672e6e7dc4e0cc1cb353df95198c188784de406c50a6a3",
+      237572714
+    ],
+    "editable-033.zip": [
+      "95ca6c4e3bb43df97eed14e75333e39a348d5a6adf8fefedc62a0a80b194e80b",
+      233764912
+    ],
+    "editable-034.zip": [
+      "832eb6d4cde3a7affca8290108f68c37a003dc88b1e0440095c3522ad38aed25",
+      238601696
+    ],
+    "editable-035.zip": [
+      "e21ed5d7004c93a5fd0975a3a6916c4135435df12f73976b91484c9218c63013",
+      236189874
+    ],
+    "editable-036.zip": [
+      "c7d5ffa8d96ee2a99ef53c2068cb5720098b534b6f8a34069b08b93806c3ed66",
+      238559356
+    ],
+    "editable-037.zip": [
+      "1cbc4a0e9c3f9fffd19013fc7b3ed52756b6371cfb5bad225e64faf9714029b0",
+      238550773
+    ],
+    "editable-038.zip": [
+      "690a8e015f1b862d82b0586ec32e1ac4a128f2a5a45882c120d92bb27e3d0ba6",
+      239722735
+    ],
+    "editable-039.zip": [
+      "709e0b6c1a5790f5135ac5020f47f373931cdf37f0717a326d71d0996a68c86c",
+      237273286
+    ],
+    "editable-040.zip": [
+      "98880ccee18639b27743ff99cdae07cf22c9fabc0fedfd1e32951776dc38fdfc",
+      236352516
+    ],
+    "editable-041.zip": [
+      "a4d2c6598cbca8ed511aa71914e0d12385f7a9a4838f47e261ffd5b7e7a15e0f",
+      229826395
+    ],
+    "editable-042.zip": [
+      "926b55f379351693c960b055167b8f613c1d3e8e2bf2668bef4b0f162d79f42b",
+      229923090
+    ],
+    "editable-043.zip": [
+      "3067b8caec5f6e91879130d81daeb16ad93e7aa7663e68c10a060856d20b601d",
+      231593136
+    ],
+    "editable-044.zip": [
+      "503a07e59e936f714442b47c4ca2b752590ae303721a672a39ff7d20d7bc76c0",
+      233131469
+    ],
+    "editable-045.zip": [
+      "18d41d574e7acaa353c77b1f7ae7ac87fe3a8fcf68f6d0fbdaf41899dde45015",
+      233495166
+    ],
+    "editable-046.zip": [
+      "7fbf77c1dcc2c560bd4bc7f13ed51e3b9a1199d22506085845726f18a0ce24e2",
+      235223544
+    ],
+    "editable-047.zip": [
+      "25cf42cde655fddb3eee03dcd91c3bad1243faf7fd3647f53a8d591aba63b69b",
+      230935772
+    ],
+    "editable-048.zip": [
+      "6d676fb7dac9548e289dfb8cbe4e37c37416e1511eff34b9b762332f6f06a56d",
+      230059438
+    ],
+    "editable-049.zip": [
+      "5d17ac36768af2e062be7e0b900514ce3681bc1a0d2266cffcc835322a612ef0",
+      224321632
+    ],
+    "editable-050.zip": [
+      "26b492a3c31dd5f57dbfedb69a9da3d8cb5b35fdb1ed8db78ce58683f211e1a2",
+      237758163
+    ],
+    "editable-051.zip": [
+      "28033fedb4ec18d99e7d6f31f84787b89bf11eb5056d2ae030a5dc6c990d8b91",
+      230732803
+    ],
+    "editable-052.zip": [
+      "fd1a0d4c0b61b5cba221ee5232303fd005b46a170525e8247913107efe450adc",
+      229739546
+    ],
+    "editable-053.zip": [
+      "90aee5196442321d8fadb75da5b466628470ee0085bbd3bb4a8286253ceeea01",
+      235898591
+    ],
+    "editable-054.zip": [
+      "3fd99df563fb75e71a0619dc6486d9b52aeffb6f11bdc2a26ff258a4598f577d",
+      235329302
+    ],
+    "editable-055.zip": [
+      "3ed2c15218a693a3649a23827a01175823ae5c4598731bdf134ca696d73ef959",
+      235899066
+    ],
+    "editable-056.zip": [
+      "1e89090e99fda8fdaca16cb7b2a3cac0f160337c9ce08666cb497326a29532a5",
+      232517123
+    ],
+    "editable-057.zip": [
+      "81a0280f9e7344f2b9be0a9d82ab20ddfc5957c7aeee4fc7f28a35402006a9a3",
+      231241889
+    ],
+    "editable-058.zip": [
+      "ae7dbb51d7a4202b876c37f6dbe75fc47cb9b70987d01b738f5a8299bdadfbcc",
+      231274956
+    ],
+    "editable-059.zip": [
+      "9b1410b400b5f9eeb3f6e1f86c0d0a259a8cba395b0834c76a5bd1e96ac14bc5",
+      234046591
+    ],
+    "editable-060.zip": [
+      "bcbe9d2ae24b5dd3502fde5c8f7762e66f53c71c5751e83484733217e29b600e",
+      233031022
+    ],
+    "editable-061.zip": [
+      "1934a3d479987ad50f642e2d9a481f118da7f6d44047ececba7bd02e4f01c28c",
+      235176147
+    ],
+    "editable-062.zip": [
+      "df0b088ba4975d83cd7a9cb4834f4e2f0366498eb52c26f1c06d700942e490b6",
+      236048536
+    ],
+    "editable-063.zip": [
+      "082b7ee6db7ec3d77d66b7361c1cbce0998c070f52dd0106b73aa82a1044786f",
+      230856882
+    ],
+    "editable-064.zip": [
+      "9d3f750aa5920a61bee5a30974550bec04c698699faf6f08c220070611528d35",
+      230181098
+    ],
+    "editable-065.zip": [
+      "4be8bb6ae1eb581b17d21814f6b4020ea5057f125b430822a076b66a73666d92",
+      226796089
+    ],
+    "editable-066.zip": [
+      "6fbd938114fb1f451620e16754d9afa5a02cd7f560e0dcc3ca0c52ad7a75ff77",
+      238004216
+    ],
+    "editable-067.zip": [
+      "6b8372b371d0c7e85bfe1cdb3bd6a3e45c77955ccf41646fe9c02af622dff635",
+      234885715
+    ],
+    "editable-068.zip": [
+      "ce0cd97a766801cfe083535df9e3e64aafe792d9775a0c90714af23fc32117ac",
+      229277790
+    ],
+    "editable-069.zip": [
+      "aeefbc1c75ac964da89e85a2dbca8ce2848ca73728e3c52916a4f3bd80328c75",
+      236039660
+    ],
+    "editable-070.zip": [
+      "3371c88e14d9f712fb016491c6f8645a42321203fd66b672063190ae44fff069",
+      233391034
+    ],
+    "editable-071.zip": [
+      "7b23a787834dce95454b7d590151317cb7ac2d30aa01497ebf1d0ddd71e9b161",
+      236471955
+    ],
+    "editable-072.zip": [
+      "2d142fec2f00448a9f2dad730486af8191aeb656bb71c346a0307c7dde0eb629",
+      233672941
+    ],
+    "editable-073.zip": [
+      "47535be08fd12e06a1accf96e80a878319d00d381eccca4635860ac1108dd6f0",
+      232204141
+    ],
+    "editable-074.zip": [
+      "cd95ad489067ee25f6bc743e788a41208540612c59ccfe1a90f4150b221646c8",
+      232550563
+    ],
+    "editable-075.zip": [
+      "a7e53eb7cd6c8c47977eee5f8e7171544f422e0b487ac71028cd8e102b9dca45",
+      231902327
+    ],
+    "editable-076.zip": [
+      "98bb02925cfe0f04ea353d351d22b7ae53ce350afd3d75ae5106033a663e8675",
+      235899442
+    ],
+    "editable-077.zip": [
+      "5bd36e443cb95675179be56f05d42e5e3fff7fc9cd3583651630c058a052e6ce",
+      236318595
+    ],
+    "editable-078.zip": [
+      "9f5fde6de1e450d6810978a3286404b4e378a23034394f64c7ac7ca674402edb",
+      234555453
+    ],
+    "editable-079.zip": [
+      "e476f0ca721f41823976ac6a8d71f4ad3086988f9256409b2d303ececb41621e",
+      237004223
+    ],
+    "editable-080.zip": [
+      "1b1c915e43579fb8eae7f171e9842a48a7544623a0aa0d8cccef771510066a68",
+      186461935
+    ],
+    "films-003.zip": [
+      "5fa026532655e4ab2a8324fd9f1a65908cc54949c79e30936faddef536067545",
+      114052252
+    ],
+    "hpm-data-001.zip": [
+      "7f8cde374951b45408fba73c214823528086fcc623e68debe627099c76d350be",
+      201108929
+    ],
+    "hpm-data-002.zip": [
+      "bfc534947db29e043fc9a096dbe1569ee5a2132c49bb63a8f24b3569b3959d92",
+      200331249
+    ],
+    "hpm-data-003.zip": [
+      "fa817af3b8100334fe9cf143768ed0d5f17ff4186a4099e33c199f4846fd07a7",
+      200036518
+    ],
+    "hpm-data-004.zip": [
+      "fbc9a6a977aa53559b454a16f9983afee8954281f4bd5861c6000039cc734b0c",
+      200717469
+    ],
+    "hpm-data-005.zip": [
+      "d5f3f2851e47b6bd4f05d6ea75f45a41bff0dec177c82e88b9a87b35fc0a702c",
+      200553968
+    ],
+    "hpm-data-006.zip": [
+      "d7ca01f3a63a01ecb2a6927037be59035795399404903917b7692a26be7d19c3",
+      201207260
+    ],
+    "hpm-data-007.zip": [
+      "071188d00cb04c5afcd8e2c6022d6b07e26f507f0e9e79dac43b6897be653c0e",
+      200810009
+    ],
+    "hpm-data-008.zip": [
+      "2ff118466d5e0fa02ef93b0460d1f3e5d89fbea1648657e2f1aaaecb8a560406",
+      199765518
+    ],
+    "hpm-data-009.zip": [
+      "b9f2a1f5f15ecbe6ca86e53c8f62b61a3c63b23e8cd74b96b26e9db039935bd0",
+      200850127
+    ],
+    "hpm-data-010.zip": [
+      "7bc2231b18816d436b953e298d71c503f3f92b002f6c506540970d3d4a05a60a",
+      155704542
+    ],
+    "hpm-data-011.zip": [
+      "8ac6e230c6ddb155069057eede143280ec9f73e2e20054445cbfeea18ff33c47",
+      201408289
+    ],
+    "hpm-data-012.zip": [
+      "1d5fd5cb28f928739d7237403e3e412891c6dfd0272ff761fb6e996c81b742c2",
+      186779957
+    ],
+    "hpm-data-013.zip": [
+      "8306c03fe20a951aefd68d02ed63b687d88da8b076849737790ba2014190047d",
+      201297060
+    ],
+    "hpm-data-014.zip": [
+      "f00cee427423ffb0cebd97d7929e2e7a623d0e6935dcc8c29378c04da5c3e30a",
+      201367014
+    ],
+    "hpm-data-015.zip": [
+      "f52d8cdb340424711a673dac88b7662bbfb6738277ff73168974ff1beb0659fe",
+      97898523
+    ],
+    "hpm-npk-001.bin": [
+      "07c0b0b84392134a776b13e0e1a0ddf1c2d043eef528502408fc6549fcefadcd",
+      201326592
+    ],
+    "hpm-npk-002.bin": [
+      "4008367e5d89e97c1058fa6c4eb7a330a3ffb8802aae78298a57350905b8a05b",
+      201326592
+    ],
+    "hpm-npk-003.bin": [
+      "cf8b28d77853d20ceca3e17b15d718b3cf415278df6eddc124904a1441326270",
+      201326592
+    ],
+    "hpm-npk-004.bin": [
+      "2617830a67fda0277fa918d9fc6c931dffa68c6d2a4726c7ef9dd2fc67e616c5",
+      201326592
+    ],
+    "hpm-npk-005.bin": [
+      "52dce30869a7446568d94d12e937d4d070bc67d16d0148d1d23f2e40841658cb",
+      201326592
+    ],
+    "hpm-npk-006.bin": [
+      "69cc9e35427b5aa485cfed8889deb9ab8a827de28426b8f925685c8521faba69",
+      201326592
+    ],
+    "hpm-npk-007.bin": [
+      "6cb8c0716d134674c25e6b87b7e45dc39a6cbac973ee6a06c60f222306790d68",
+      201326592
+    ],
+    "hpm-npk-008.bin": [
+      "7c61a71f14e2281a3417b11b23dba735234d14aebd67cd291ad936ee099c2de3",
+      201326592
+    ],
+    "hpm-npk-009.bin": [
+      "ebf72f07b4a49ad9fb37772c791702999ddcaedf969492b84e2c81f2d59329ba",
+      201326592
+    ],
+    "hpm-npk-010.bin": [
+      "582d33e38983f4d45d6b65ab1bb8abeec41ca22b2b20aced51a3c1a5f0b1ea7c",
+      201326592
+    ],
+    "hpm-npk-011.bin": [
+      "bdb5c0c6faec193f0a6ca421c2cd41037be8f01ac7258f1d2c2a50a0ea988db9",
+      201326592
+    ],
+    "hpm-npk-012.bin": [
+      "6f7052d1f94dcdaf535e9b76f2e89e11b1fd1645f0c3be0d12fb8aad766f4e6b",
+      201326592
+    ],
+    "hpm-npk-013.bin": [
+      "ee81512a337efc1ebb779b1e62f20a1c64cfe008ed947ba5252baa3781433d67",
+      201326592
+    ],
+    "hpm-npk-014.bin": [
+      "4ff2a65ceb6bf8130a8edf931887de7b96091134b7cacd543e71015162c52ecd",
+      201326592
+    ],
+    "hpm-npk-015.bin": [
+      "85f3269b9cfcf982389bb40608e349968f05a35e2b01c546d44fe0d4e0ffe6db",
+      201326592
+    ],
+    "hpm-npk-016.bin": [
+      "c181f3576446703bfacc64b191291bd72cf9b3a6a0dec563bb1ab82296677bf2",
+      201326592
+    ],
+    "hpm-npk-017.bin": [
+      "7401e351ff0efe56b6d8fdb8aadc8afae3975f21227f66e266bdd70d8fd73e10",
+      201326592
+    ],
+    "hpm-npk-018.bin": [
+      "99abb7961fd84e992e58c1a6b0f2b42e9bb4523b5e7896b4143dda749a38793a",
+      201326592
+    ],
+    "hpm-npk-019.bin": [
+      "8c6c66c6f9ca81bd79c78855baeb5a9335293e1b646da991096571d6561c4afc",
+      201326592
+    ],
+    "hpm-npk-020.bin": [
+      "af26ced1d2a2e473343bb697d40545c553b3ecb141a44cf89029636c451a30e9",
+      201326592
+    ],
+    "hpm-npk-021.bin": [
+      "0267d51fd354b83495c2a23c6d15e7171c8a2e978908390ebbe9f67cd6764007",
+      201326592
+    ],
+    "hpm-npk-022.bin": [
+      "79c61000eeb77627ff0a520f80e85ff34b897c5d09fd9b6986af7f8755425343",
+      201326592
+    ],
+    "hpm-npk-023.bin": [
+      "9ed46048d8a55f9f3931edc869b6d50df6a26db9069e46e16233aeaa5dce5dec",
+      201326592
+    ],
+    "hpm-npk-024.bin": [
+      "a77009e415dd8729c8bbfbbec35729bdd8455292939e4da4f5d27745fefe86ee",
+      201326592
+    ],
+    "hpm-npk-025.bin": [
+      "1f9ffb8d52b277c08d34f308ed5db06de133c5e0c4120900f1b7fbd0c973a657",
+      201326592
+    ],
+    "hpm-npk-026.bin": [
+      "bb536e2899e3f3bb3991ea4d87302ecdd67b1cb84d29a4cd3bdb4512f4936e6b",
+      201326592
+    ],
+    "hpm-npk-027.bin": [
+      "76076950ac3d0f0be60169730c2bd042d8d582688d7749c3ab90b61c86d5f3c6",
+      201326592
+    ],
+    "hpm-npk-028.bin": [
+      "524f5523ac2e9ef5312c0125a43aec59072ae466c98df8db2476d4378c1e5ed3",
+      201326592
+    ],
+    "hpm-npk-029.bin": [
+      "b72e7d5cf6ac9ae2f023e5276d05eef7634035d97d8068161a2cde0f6710b2c9",
+      201326592
+    ],
+    "hpm-npk-030.bin": [
+      "cf80d73c053e8916e368f4f19ee48104183f58868ccc88df2d761eaa8133bdba",
+      201326592
+    ],
+    "hpm-npk-031.bin": [
+      "c59fc5244c5dc35653159f2079bd92225baa7f38bb28829e83cd9674ad4cf6e0",
+      201326592
+    ],
+    "hpm-npk-032.bin": [
+      "4d12a757bb7aeb2020ce2fad8e31c04b764298ffa6eee795941539aa70a381d5",
+      201326592
+    ],
+    "hpm-npk-033.bin": [
+      "bd0447f98e42ca1c3beeca93990a299ddc75a240c8fbdc2c3c11fb460e3b191f",
+      201326592
+    ],
+    "hpm-npk-034.bin": [
+      "c1fc1333968e7f960423aa542672cee9a4c2df6441a62cb7686fd09466897315",
+      201326592
+    ],
+    "hpm-npk-035.bin": [
+      "0cd8418645e6949c4e71b0fc2c24664f3ca1ab1b2d1bcd2652efa02f8aa4e5db",
+      201326592
+    ],
+    "hpm-npk-036.bin": [
+      "28d9ad8e13e983519155cac369b4e3efe1790aba0f4ec07307d12f0de11d7887",
+      201326592
+    ],
+    "hpm-npk-037.bin": [
+      "0f0005f99eb884b9b380ea095b36db5e1936be250bcf057eba6ac6bf2f006132",
+      201326592
+    ],
+    "hpm-npk-038.bin": [
+      "ed398becf4a8fafd8602bd25e665b93ce64129210fdb32ffc5c61b79bb42b4ba",
+      201326592
+    ],
+    "hpm-npk-039.bin": [
+      "4c8b0ba598d4fc383840850e79f42c50ebb3fa1bca62a9b8055c676b5a35cff0",
+      201326592
+    ],
+    "hpm-npk-040.bin": [
+      "e575a31a32d7111f654bf3ceadbb0e3187e47ed0c677af75c527432552364f4b",
+      201326592
+    ],
+    "hpm-npk-041.bin": [
+      "dfdcdd358a503d9c5e8037d5fba21630cdcc4e6e29fab6967fd1f9a055c7decf",
+      201326592
+    ],
+    "hpm-npk-042.bin": [
+      "904f10b60e46a67d823b466c48fa589ca1367c24184f91d01d343e5f8ba7de51",
+      201326592
+    ],
+    "hpm-npk-043.bin": [
+      "62f94031e82b4033219456b282a520e32bcb6788e4f2f1537eb51a87c910fefb",
+      201326592
+    ],
+    "hpm-npk-044.bin": [
+      "68c550d12f5c5af7df27a27bdbd77740a6007a969c0242a7934de465846919ae",
+      201326592
+    ],
+    "hpm-npk-045.bin": [
+      "4d16e9410859d55d7a69e08b01ecbbff518a7c369dd7f1676cd474745cd9bec5",
+      201326592
+    ],
+    "hpm-npk-046.bin": [
+      "c4cc364289230c2eb6ed570217fe91b7c1d2b079ec4b013bf0dd9b75421243a0",
+      201326592
+    ],
+    "hpm-npk-047.bin": [
+      "8903a0a6bff6aa861a8b58c0674d8e2de970afef5bc1f21e1becf59ccd7ef0de",
+      201326592
+    ],
+    "hpm-npk-048.bin": [
+      "1decb8dcc3dbd888a41151451d82738768c774280c4205767dfcf0039af4c1d3",
+      201326592
+    ],
+    "hpm-npk-049.bin": [
+      "0124e0d0a3ba94a826f455be8873d1073473ecf1d89a7adf5c26d378e273ad8f",
+      201326592
+    ],
+    "hpm-npk-050.bin": [
+      "7acb9177a9f292b8940a8d84539d5ffb34293ce87c24e731c258d5dda4e8b24d",
+      201326592
+    ],
+    "hpm-npk-051.bin": [
+      "dd00a8e94ac8f7be65566359190eb3db195f17e996a7498958e0ac901fe783f9",
+      201326592
+    ],
+    "hpm-npk-052.bin": [
+      "95519c2a10644490e1f835441d6f4e64f418e7f9840edff10b2d7cf6d58cb124",
+      201326592
+    ],
+    "hpm-npk-053.bin": [
+      "ab277bf269f36991db17b330ececfa8348bb7d47a97901a6c456b90b998e8ef4",
+      201326592
+    ],
+    "hpm-npk-054.bin": [
+      "1d92044707019103ca206e2c5d3ae92ebd130e62c04bc779fee76d86fcec7e50",
+      201326592
+    ],
+    "hpm-npk-055.bin": [
+      "8ce08561e400ec78e01f4c3d0f4d52e5439fcbefe3b0cea6e730d53bb3351b8d",
+      201326592
+    ],
+    "hpm-npk-056.bin": [
+      "3f3d5c8d200668b0763dfb3fcb98c2ffe878d3f80259c4865712da4711b7f823",
+      201326592
+    ],
+    "hpm-npk-057.bin": [
+      "3e050162091b76207ca4f7083b78f7bc94708e2db30caae81fe71ade77ee6bf4",
+      201326592
+    ],
+    "hpm-npk-058.bin": [
+      "0a096274f3eb2cb4c505b8b9c31ee55a5e9f04f9897636d59ecd2ecf59dfc09c",
+      201326592
+    ],
+    "hpm-npk-059.bin": [
+      "f0f38a51732722edb77c49ab2782872c554a6853806adc91ad2d42ab9410b98e",
+      201326592
+    ],
+    "hpm-npk-060.bin": [
+      "c62cc928830a9b21bc4c2d1dbd3e0aca7a83b1bf76d94edb23b8761cfa757b85",
+      201326592
+    ],
+    "hpm-npk-061.bin": [
+      "76345a99f5cae411b50d0dbea0c87df25db2885ee0ce3466b6013f311ed8e27a",
+      201326592
+    ],
+    "hpm-npk-062.bin": [
+      "5417eb97583602071ca7e8ddc1f8d6cc2e415b769f1dff571bcbbb3baeb41d24",
+      201326592
+    ],
+    "hpm-npk-063.bin": [
+      "5976d57662e21fb1ca41b59a436561ee7b9cc1e956463c8c17cf4e54daf552aa",
+      201326592
+    ],
+    "hpm-npk-064.bin": [
+      "6a04864ca14ccc73d3470fef086a5df2ea60b737b3ca4484eee67b44ebf986a4",
+      201326592
+    ],
+    "hpm-npk-065.bin": [
+      "65345c4ec53d651295b3acd4265e81db538e4d18b8322feb6e5969b0115c6c2a",
+      201326592
+    ],
+    "hpm-npk-066.bin": [
+      "b669e163df5e23f954df3b24b6f0e3049ff0d12a2ca9ef0f484bbb92c74a09b8",
+      201326592
+    ],
+    "hpm-npk-067.bin": [
+      "e055a34a20b760240d85fe552cccdf99e594c6d395bce030e52a2fc36451d93c",
+      201326592
+    ],
+    "hpm-npk-068.bin": [
+      "77572bd561a77e95477b9997233e21735a94aa1bd68520293060e81dcd7f936d",
+      201326592
+    ],
+    "hpm-npk-069.bin": [
+      "9510cc1da9da5f6ef73259191fd46ebf110599217ac2af54bb25cecceebd41d4",
+      201326592
+    ],
+    "hpm-npk-070.bin": [
+      "8fe231fe711ee3d498f53676a4c319d6dccaa724928bcfe2718c20d68fedfc5a",
+      201326592
+    ],
+    "hpm-npk-071.bin": [
+      "eb29afd41de3ee69522ef514f5f6302cec0fc54404eb26e35f9f5ab96f52f82d",
+      201326592
+    ],
+    "hpm-npk-072.bin": [
+      "3b9dcd099b938415123ca4cf3f9956918b08f726e52ceede4cea7c0c07d60eed",
+      201326592
+    ],
+    "hpm-npk-073.bin": [
+      "9d1d31c3b3ab2c1f8add02a15188837b51593d8e4ec3a4409d207128188c682b",
+      201326592
+    ],
+    "hpm-npk-074.bin": [
+      "e22955f099e4e9e72faacc24426a41511544611f798800ca3c37aabf2ed3fb51",
+      201326592
+    ],
+    "hpm-npk-075.bin": [
+      "70f2e07533ff0311c0e03577dfad0f22de752f00855b1bdfc46ba26f41ce18f1",
+      201326592
+    ],
+    "hpm-npk-076.bin": [
+      "2cc1187292a7a96fd2fadcb8642c2e0121caa6c31d28425c8fd88027264c0a8b",
+      201326592
+    ],
+    "hpm-npk-077.bin": [
+      "c48b46627255c0076ccc790ffa24eddb55756fd8c4c37b25b1e402de0bee4036",
+      201326592
+    ],
+    "hpm-npk-078.bin": [
+      "a0a853a5c462dce16971f6369ed7e02ebc241be79731e697d4e6c882a24e6e21",
+      201326592
+    ],
+    "hpm-npk-079.bin": [
+      "45335f843c4d356be55a4c1e562177c45c864cf9930ffda4bb90b19039147130",
+      201326592
+    ],
+    "hpm-npk-080.bin": [
+      "3e88e2753ce129ae705f1e8bf0e64d570678068cbf7233681c7c9782fd9a2ca4",
+      201326592
+    ],
+    "hpm-npk-081.bin": [
+      "8b59186df0fd4a9cf889e3703f01feb3cd431de5c28b82bb8eaf4632e436a26e",
+      201326592
+    ],
+    "hpm-npk-082.bin": [
+      "fad8330a0496df33265dac126930e758271540fac8754777697f183265d38099",
+      201326592
+    ],
+    "hpm-npk-083.bin": [
+      "b4bfdbb1f20a03d6b08cce01a75149f405c7cbb59c02d3645258f6b548c2d5e6",
+      201326592
+    ],
+    "hpm-npk-084.bin": [
+      "c1559d5b2784c69cb7ff3081757a01cfeea11459fe1a681ccfc185d9bbd68144",
+      201326592
+    ],
+    "hpm-npk-085.bin": [
+      "e995243039acb0080b3dcdac2735881e06c4018d852830c43edd3f4490e8fe9b",
+      201326592
+    ],
+    "hpm-npk-086.bin": [
+      "c0ba37c125d53f391976093863cb40fe0503234b772822868df901a41857807e",
+      201326592
+    ],
+    "hpm-npk-087.bin": [
+      "b05c5f6f9d05c3baab8655e9285a3cc7c58804568090ebcb8cafed15bf7b111b",
+      201326592
+    ],
+    "hpm-npk-088.bin": [
+      "cc72431d81fcb48c527a7e2181d5bcde8db6c5e465426d302df7c230b84d2067",
+      201326592
+    ],
+    "hpm-npk-089.bin": [
+      "39c49d482fd21ab7c67440c0a35037970f32b485a601118bcd233b3ba6975f59",
+      201326592
+    ],
+    "hpm-npk-090.bin": [
+      "4025f5dd860fbf4759b6c18bb526df090eaee738c95c0e792e4c41a4b5047537",
+      78943456
+    ],
+    "memories-20261123-01.zip": [
+      "0a560da948f17f468500f86f2db1222dedb2d867de03011ae8166c36d6ecb452",
+      221579969
+    ],
+    "memories-20261123-02.zip": [
+      "6ee1e368bc7817fd9b7f7ba4cac747086500b37ad2ba998bd89cf23ba2082c87",
+      221713985
+    ],
+    "memories-20261123-03.zip": [
+      "2e1fdad322771f0356e737c7b1d131174a13791b446b8441926fdd33a41b15b4",
+      222697327
+    ],
+    "memories-20261123-04.zip": [
+      "94bb9ce454989c51bfb835c1e2d14b9d7097b27e21f05efc70ad560817b2d1c4",
+      208597576
+    ],
+    "pictures-001.zip": [
+      "7876837b26b830178c5e63174b1422a68203b7b79f3c3a58cb827852cf2ab14e",
+      220778565
+    ],
+    "pictures-002.zip": [
+      "edb43c0883f29e3eda6bbc3263ccb23360f9bf41c65b89ed3c766e292f846912",
+      224252240
+    ],
+    "pictures-003.zip": [
+      "321261df046eb0e518c7f27dbcc882cc0846eaac439973f0b68faa4ba2da6e4e",
+      239789106
+    ],
+    "pictures-004.zip": [
+      "0dee8ea722a08e6e8660edf64362d99765cd18776c199d5463be94b7a5c7bdd9",
+      242458076
+    ],
+    "pictures-005.zip": [
+      "94e1727355aa501320f65e2122d780b525c51035772146a2a9000712c9674539",
+      230972019
+    ],
+    "pictures-006.zip": [
+      "a8fa82ebc2f36827a1ea56bdd306fbcb9393dc32cc0cf7b5075a03f487cbdcd6",
+      122725766
+    ],
+    "player-actions-20261124-01.zip": [
+      "e7d48054f4a799b3b068bd6d2bc5f15aa5f4815a1cdae2359872209264540da8",
+      95699126
+    ],
+    "player-actions-20261124-02.zip": [
+      "06a892dcf2e5bbd4e04376b7de3d7164ddaa9962d2dddff270f1c7da583075a1",
+      98560578
+    ],
+    "player-actions-20261124-03.zip": [
+      "d8479f460ee121ed34fa1b8eca470612f286a6d063141b35e5d9e4bf75344dd0",
+      97484683
+    ],
+    "player-actions-20261124-04.zip": [
+      "a368fa6708855ebc84b1f34e336a185ab1bb882dadc83c62aae5c89878bca45a",
+      96488884
+    ],
+    "player-actions-20261124-05.zip": [
+      "4c902e60bc1a17f76de7ea2670e57f7b03d0bd0c5d9d70604c2da27a0bd3c425",
+      94858168
+    ],
+    "player-actions-20261124-06.zip": [
+      "ebb4576adb3c2c880c7b877cc54feb8a31565774707cf8aa525fd56e74177095",
+      96433206
+    ],
+    "player-actions-20261124-07.zip": [
+      "371ac3664ecd3b618ebc4a65dbe13f86c8873a95463fb08ebdbfad1e789cb255",
+      98715374
+    ],
+    "player-actions-20261124-08.zip": [
+      "575e0acb19fb16a0e341b0b638b792a583f9544df9ecc1321534d6cc7e6313a5",
+      96268983
+    ],
+    "player-actions-20261124-09.zip": [
+      "767556f3fcb89827cce949596c2bf5df73f44ac2de027c1b2e141bfd044cf26e",
+      97542305
+    ],
+    "player-actions-20261124-10.zip": [
+      "d9d6ac58087da2793b586f85ae7d77684e854a7e64af99424b7e260d203c02f9",
+      97050276
+    ],
+    "player-actions-20261124-11.zip": [
+      "e4d40899204da2768c545622258dc40d25782038b88e9182ce72c28e4caf43f7",
+      97832042
+    ],
+    "player-actions-20261124-12.zip": [
+      "c4f4012937f1e83871f6fe22e1edec466ba33ee250cb7d5d46da3a606934fb28",
+      96732210
+    ],
+    "player-actions-20261124-13.zip": [
+      "002c42a2e85d525d54779ff18d0e5b2900729b303bfdc73c3d0581dc5242aa59",
+      94404892
+    ],
+    "player-actions-20261124-14.zip": [
+      "444c49b9ce4978c1bca3deb72b3c0e27ab386009edfd14bab64cd482a59efa3b",
+      96294682
+    ],
+    "player-actions-20261124-15.zip": [
+      "c1902cf22fbf77b05505cd88538699f6aabb68bfd155eec580417ba1053e83a9",
+      98674638
+    ],
+    "player-actions-20261124-16.zip": [
+      "23cb40feacfd2d819441864cf85234e42e37059880ff9c0af2e4508b52237b0f",
+      94386215
+    ],
+    "player-actions-20261124-17.zip": [
+      "4ff2b01c443d080cc2d68df1529d99a414dbfcaa7f44959b652baaeac7ba3491",
+      98749698
+    ],
+    "player-actions-20261124-18.zip": [
+      "cc7a7d21aa094749fa969890eca2e552e4b05164645800c74049bb4fc081613a",
+      10464163
+    ],
+    "sprites-001.zip": [
+      "ce13dcdf4606200f0dc60e5e5f8a27e89c7a7549cf621af85c4dd1250e429dcf",
+      242645279
+    ],
+    "sprites-002.zip": [
+      "34acc71093b25e98a91337679759d1b6d6c69d10e3eeedbad49efb9dc9cf0241",
+      241654982
+    ],
+    "sprites-003.zip": [
+      "9080e1aa42f1d17a75a9b609be0da26240f4d9a730d67cdf099eaff414ee6bb9",
+      41927107
+    ],
+    "theme-previews-001.zip": [
+      "398098e35d6c06624ddab9fca087a5ae75458cf1707a801fb8aef0d411d2967c",
+      790510
+    ],
+    "video-003c2489-2031.mp4": [
+      "2ff8c52a3036ffed29576e1d9f81e6cdcc62e9572c182c7c066ca90192d60ca7",
+      5957709
+    ],
+    "video-00780cda-mozhou_1004.mp4": [
+      "9dd3562add7fc3aa8440992cf2e0b406fd8eee76c34a2af9d220b1f52db52a0b",
+      170517
+    ],
+    "video-00a7047f-fenyuan_02_x264.mp4": [
+      "a2fd656f85591f55c35213ccf063678a712fb90e852b64f80ed087c925e837c8",
+      21719934
+    ],
+    "video-025d0205-class_batch.mp4": [
+      "3d40005baac4505288276ff1f5b433236c2e4c71c3d4dfb73ac16d275dbba220",
+      923503
+    ],
+    "video-026d1263-2032.mp4": [
+      "a98c46e5e464bc130794e1fc3ec09dcc79df4f84b1d1015879280e6d606aa1a8",
+      5618272
+    ],
+    "video-0499e5e5-patch_bgm.mp4": [
+      "617c07baee75100ff4515daf95b562abf8514f5e1e726aea9965901f74e9dc65",
+      2757671
+    ],
+    "video-04c631c5-book_open.mp4": [
+      "367f1e1bce8afcdb6d19a11dd1a1ea4402376d30626b6790be7d200e04508b90",
+      807409
+    ],
+    "video-056ebec0-book_loop.mp4": [
+      "1f12d527afa7e313a15add2ade973d8a287eed408c80532bd02696c355ee6b50",
+      326911
+    ],
+    "video-09d1d078-echo_front.mp4": [
+      "7d342baf286ba7b90c5bff3740909e6d805fb2584d2e9591ab2279a7e15cbd4b",
+      2832309
+    ],
+    "video-0aed2ad6-wall.mp4": [
+      "2cfaac45a8041695c8f79b1137254495c584374c55d0b6c3784e49e92e75e2b1",
+      1305659
+    ],
+    "video-0bc8bc63-movie_02.mp4": [
+      "d58ff09f8b02d554a2d95c14164bf24adc0a8674488b3b0cdf829fe43f98464d",
+      4203068
+    ],
+    "video-0c4d2c87-2018.mp4": [
+      "b867c69598a7b9ecbc1316ff405b06eb96bccfb70c7490556b4782c1fae1fb8a",
+      3760698
+    ],
+    "video-0d8f9713-1197.mp4": [
+      "fa6cc6c0fc2497cc726206ee8ab9c0ff102e9f4b948abdfbd335b1d64f47664c",
+      6116689
+    ],
+    "video-0e6b6825-1175.mp4": [
+      "941e455158fc365d7f4be6c8cf2fb5140b2b0e2c91b7c29ceeb3e3390f8652d1",
+      27271399
+    ],
+    "video-0ecdb4d6-1061.mp4": [
+      "53b9100b86b2c6243f6ca5fb17afb065854398a3a481ae1434696afd5fc2dfc9",
+      5951938
+    ],
+    "video-11b0af10-kapi_2004.mp4": [
+      "3a983a4f0d5685abcd1ddc7cb908af96856c22742aae97354140af52d47f3de9",
+      2610590
+    ],
+    "video-147ac89d-duelling_club_batch.mp4": [
+      "ea77856cacb5fc77b5590821347d6156a3f582047e916640abd3399e5eee0b70",
+      1043450
+    ],
+    "video-15d0b757-1067.mp4": [
+      "bd7072d75d831310ff31cb744de70f1a8673f81229fb9a63ba68e957559d9cc9",
+      3681309
+    ],
+    "video-168a0201-2038.mp4": [
+      "e391c468790347e94c9b24526f2212517ca465b083d74515d3e0880c56c1a6af",
+      10953308
+    ],
+    "video-1854419e-denglujiemian.mp4": [
+      "ab4d7bfde16b292a473b30ec0151530edc534edab8715966dee3af4c5bda2583",
+      39394911
+    ],
+    "video-187afbff-login_01.mp4": [
+      "6ef7f2dae8327d15fa555cff53b9888fbb5058f1ccd36def8ab101d6cce8b52d",
+      7373237
+    ],
+    "video-1fb381ed-1071.mp4": [
+      "9ed8ee057c63ff7b2287d6417b2050700a0e1774a8a1a398cd5aaa583952c9e5",
+      3814284
+    ],
+    "video-203fbacf-1138.mp4": [
+      "8a33d073376d7e2bf20efd6189fdd72b4f9aa5a808b2e8d27665ed26658693b0",
+      3839473
+    ],
+    "video-2202fbdd-1155.mp4": [
+      "d9239e19b0cf9afd3233ec276b0fe8e092478636ebbe854b8d2377ebca6505f9",
+      8769887
+    ],
+    "video-257be6dc-2035.mp4": [
+      "8a5ebfdd6f853fed24e533e3ea0765c8df906a1233d40bf68d0d5f623f0e652c",
+      5821898
+    ],
+    "video-2775c6b9-sineipu_loop.mp4": [
+      "b8981a14434a0227b8dd82a6bb75089dd2fa66e9c01c20d2c7dd30be20dd1fdd",
+      370334
+    ],
+    "video-287ba662-2024.mp4": [
+      "65262329a444cc62fea8ad19b4e603c205a8d4b24ce440d5ad88f2d52ab95556",
+      5023561
+    ],
+    "video-2c728918-card_1404.mp4": [
+      "586edf86e52e34cc317cf4fc365d38c023cea0a763de747c5776e13deb3140e3",
+      28012826
+    ],
+    "video-2f1f5fe6-1173.mp4": [
+      "f6698ba95f63e570434d96e6a07b4035c852cf13e9c4a23896703d1c32fdac69",
+      5668514
+    ],
+    "video-2f480927-movie_03.mp4": [
+      "64a49b0da7d57832ba5d8f7168911524037982e4b0acec1f0326a587034c0baa",
+      1410883
+    ],
+    "video-30c8b66a-1029.mp4": [
+      "53969f3525f2d0cb3a19569670eaa9b4ed9e7298d6daff099aa42d0400724051",
+      12366852
+    ],
+    "video-31cd9360-1076.mp4": [
+      "2fd7f74e393362c50df3147e7afc5f0737a598040ec9139c1df6426d6d875541",
+      3678685
+    ],
+    "video-31f13884-1211.mp4": [
+      "9d5769e5b3eadbf76475998d04c47d98d68e7a3c3f2dee7f440132b0508b04cd",
+      13209677
+    ],
+    "video-334ffa6b-2015.mp4": [
+      "70204bf6f4c4384f6f4d82ca74b4ddf0802c672b1589542aece6cd1935e14800",
+      12618911
+    ],
+    "video-37a69b98-1176.mp4": [
+      "2c8468e7205a027b8c83a5bde86c3dcf50405db43d15b2e728351d94580a6ff3",
+      6128056
+    ],
+    "video-37b48428-login.mp4": [
+      "2ff78cfc05131864d965e856b18a578b67e6d1130b5049cf72aa6dddc57a9c10",
+      13868495
+    ],
+    "video-3b9cc145-wwl1_season.mp4": [
+      "6ca016cf05c7c68a97efe613cf0ee5ab94cb9e80016bb06322a0b4fcee7aeaea",
+      9625631
+    ],
+    "video-3c10798d-1144.mp4": [
+      "3b4829c1dd3d1ee0734e8076fa5dee2d19a9d44472e9b48024d1ad9248e413e8",
+      3713810
+    ],
+    "video-3d07a4ab-2001.mp4": [
+      "d305bce3bfb0566e3d0066df1c3351050cbaa0136fc2dbbdc7a68501b268a7f7",
+      3616437
+    ],
+    "video-3d1b64c3-1188.mp4": [
+      "5e53f52da172e3af47ce9714917658b8a9c5c4c1701306776f1c2d29a4aed06b",
+      6993505
+    ],
+    "video-3f5bbc5f-1117.mp4": [
+      "e4389b5a7e6617d0b02ab34bdad8e2af70dd8e829c142bf2f107c26b64e5a12e",
+      12768823
+    ],
+    "video-405a72fa-1019.mp4": [
+      "92a3e9a83074d4c7a7c3f465119ea2fb0229beeaa629e481fddcd55087f7b1ad",
+      5264070
+    ],
+    "video-40bdaee8-1207.mp4": [
+      "67452141893a182cea9c2a4fadd7a83b3b26cc6c281eb800b26943b17b18860f",
+      8794269
+    ],
+    "video-4278fc83-sineipu_out.mp4": [
+      "692496ceba06361e253508a91a89e32c96bb76c7d31444290a7d9268d77dda3a",
+      799462
+    ],
+    "video-43fc6ee1-1108.mp4": [
+      "83552c99966db08f0b225325d81913a29d97edc6522286a03a8cda5248e98ba7",
+      3754537
+    ],
+    "video-4548a9d8-movie_07.mp4": [
+      "4a794c137560574a2c23c113ff12bee32fb38dc36bf69e02979d5f42528fa799",
+      23710781
+    ],
+    "video-4558654f-1031.mp4": [
+      "8825a43355c460dca99715f7c5f097cba6b9f7a5d5860d6fd3a1d49dfd6907df",
+      12610519
+    ],
+    "video-455e9c1e-2016.mp4": [
+      "7f148bcd3f3f80cd84d374c6cc19e9d18b3ccfcbae75365974c1aa792523dd87",
+      7257551
+    ],
+    "video-4565b93d-1128.mp4": [
+      "cd08f92ced70eee7df79349eac67a3115e2d2c2afdf7e95087f73ba488bfcb78",
+      3719188
+    ],
+    "video-45dfd3f5-1015.mp4": [
+      "4bad3a67f61a89c743552921280cb0cb4f0f060f5b98737e7c06d7063ebd5914",
+      3697586
+    ],
+    "video-466b111c-mozhou_1002.mp4": [
+      "aea1040139dec89aeb3f28ed66dc435cdfb20dab23111bc5f46edb2166d2d4e7",
+      116317
+    ],
+    "video-4bb04c0b-1126.mp4": [
+      "20fe5ab491afd69b46d6491d239de9ea032e5afb8fd9e3376a325a38016f0a9e",
+      12710427
+    ],
+    "video-4c5de1dc-1124.mp4": [
+      "06dfe8c287d772d8eb501b9be885a62fb292b48af29c7dbacf27ae268e17f659",
+      3569344
+    ],
+    "video-50699299-2025.mp4": [
+      "98112f32c6489c15d684cd24b1be83b4ab12ebc2030e0aaf7a51122f0e0d02d1",
+      4297233
+    ],
+    "video-513a02ce-1116.mp4": [
+      "b2cc6ddb5b036b71b40359116b327c2b94c06099df60fbbd14c529879206f745",
+      3645256
+    ],
+    "video-549a7709-2009.mp4": [
+      "1d8709cfdf977e22a4b0e4088c53e9b9b1d5e49df6a0ce2730c98835b0fb77ac",
+      3727931
+    ],
+    "video-56db41d3-mozhou_1001.mp4": [
+      "4e0103725ffe3673f3b51fb1f96b3e80cb4a457db2cd5b1c6a07f4fb772f3656",
+      117074
+    ],
+    "video-5956bc57-snp_loop.mp4": [
+      "d9c84ab9dcee442ac287c3f057989636c20a4b6739090cd4acf5802b08c43f17",
+      366342
+    ],
+    "video-5c289d72-1084.mp4": [
+      "e716c73fdc3c7f20e71e897e57d989053699e510d7e3d74980793800c528b5f6",
+      3771024
+    ],
+    "video-5d145a0c-2039.mp4": [
+      "b7d7288a7baeeeed2692fab52d5f5e616221d911bbc786f2f40a08c1970fa212",
+      9014471
+    ],
+    "video-5fefb7f0-2019.mp4": [
+      "c7a4f19742c78817b8356c8da5498d7c0b8f191ad5c0717586da2177f429bde0",
+      5298686
+    ],
+    "video-62305414-2017.mp4": [
+      "e650be3e23d202f13d75fc13e45254caa3f33fc5f7e216f129488563dca5eff5",
+      6594369
+    ],
+    "video-645ad4fd-wwl8_wheel1_loop3.mp4": [
+      "02dad14de2f2966c5bbe86d41b70ccf221d9a0f706565a0aae787b07abc5ef4e",
+      397545
+    ],
+    "video-64d1bbea-sl3_wheel_show_loop.mp4": [
+      "b598b0b44e264aca0fe77d4b4fedb706d003612091e63ea2f7da758344ee876b",
+      3930310
+    ],
+    "video-6828f975-1083.mp4": [
+      "9a65c955dd4dc55b8ddb8ce991d754bb5b7b4542e5e78f50e8b57283b85c80d2",
+      3625816
+    ],
+    "video-68d4cb2a-1021.mp4": [
+      "e3d3e2a74db393bd0532207fb5bda1a726eb6d3510db3ce28679c1decc04ad58",
+      3653800
+    ],
+    "video-6927d7ca-1198.mp4": [
+      "85a21df19e5df89888dda7ef6d0b0619558596dbaaefeb8c3cfac25c96b794ac",
+      6898515
+    ],
+    "video-6af7c2d2-1123.mp4": [
+      "af597b29586d2fa2aa0c61c02484aeea71e452dd72eb13f510f9911b129c21ef",
+      3735184
+    ],
+    "video-6d9ed6a9-dragon_chapter3_scene3_2.mp4": [
+      "0af8a045def37f8047bbb5afb510cc77a78fcab8f0f941a3497e2b75bdf1e4ac",
+      1824614
+    ],
+    "video-6f3129ec-1098.mp4": [
+      "4d490fca5f79f8c4a7ec73ac5fcb91a9afa137f34316550b5d10071a9c035642",
+      3696045
+    ],
+    "video-70611b78-movie_01.mp4": [
+      "a7a822d8b208b9b3344651debc42c7b7531da34ad1013964078647b53eee6271",
+      5883759
+    ],
+    "video-72cea7c3-mozhou_1003.mp4": [
+      "2c4b3ceef0679e20f21aad4527e2badad46687b5274d5f5c38f2b648d63da455",
+      169672
+    ],
+    "video-75ae7264-1998.mp4": [
+      "6f78f5991aadc353da2cc6a15df0579886be332b20219240faf3a03ad3e56eab",
+      6025408
+    ],
+    "video-75e8d2c5-1145.mp4": [
+      "64c7a9742ab050dc1e7e8dedff0c653d8edcafe5b622f9f9e248a8368744bcd8",
+      6204157
+    ],
+    "video-769bd882-wwl1_kapaizhanshi2.mp4": [
+      "57c1d8db1d424d0f08e1831470e8921b4311e0f5c1e3e310e3816bb19559f923",
+      22859595
+    ],
+    "video-777861ea-time_gift_pack_01.mp4": [
+      "7d1ec29bf309f04a94abc9ce46062f0e13a5aace279af12fc86cd3d8be74d5ad",
+      3954219
+    ],
+    "video-77dfa3dd-1120.mp4": [
+      "e3ae86c9876ee009d0d9b55393e7d824dcc8585f0f525d5fd03da716f6326661",
+      5090939
+    ],
+    "video-781223aa-1097.mp4": [
+      "f45fde21a402de58e1dd6727ec8bbe03fb449f88576b4226df19f98488eb06e3",
+      3661645
+    ],
+    "video-7a465e36-1160.mp4": [
+      "65273a7ebaa0b45a283870c19a72ae3df33dbe11cdb55465189dc8fc678a6444",
+      12691886
+    ],
+    "video-7a819a25-logo_en.mp4": [
+      "34b6c4260c9d6cf6ad7b9b2e205ef1bcf5b18be3e22630e72483e09ef1d927fc",
+      8662237
+    ],
+    "video-7adcb00b-1259.mp4": [
+      "d06cfeafddab0f0a956b49dea32f597894287074333f3ddaa57a4a7831b3e70e",
+      5188433
+    ],
+    "video-7dae76d1-upgrade_lichang.mp4": [
+      "fdc12ca0a462d431a8c97f4e1c50e096f64bde6bd5fda22da53d1381ab20a1a6",
+      2581993
+    ],
+    "video-80905c6d-1103.mp4": [
+      "72f533a47a1f87a1092cde220c3032dcfeb8f8d2288b1d25a0bc8e4f7647d21b",
+      3720514
+    ],
+    "video-80da1aeb-dunhuang_banner2_loop.mp4": [
+      "d3d2c5c80cee730ce34674f81b5099443a76a56de1b4359650a15f7d626e5081",
+      1203533
+    ],
+    "video-810fd788-1113.mp4": [
+      "c1bdf111956611e473a93ecd95edc86396cd9ba456dcd5b16d3d5a5796d56ff7",
+      3510173
+    ],
+    "video-81b8cfdf-mozhou_1006.mp4": [
+      "dfd6df4f468f51fe14789d1f654653c7d4ea23d905cc6e2e249b56358d7d7427",
+      460362
+    ],
+    "video-83765f02-1012.mp4": [
+      "7967a2e2149b1d77a15511f945987017982c0e4679a7b4aea20b6d44d82cc4a7",
+      3719725
+    ],
+    "video-86f561e7-2033.mp4": [
+      "92ff82001905c3161b7e7fcc3398da830608f1925c56ef90a4d64d8cf30c590a",
+      5136044
+    ],
+    "video-897a8dc8-denglujiemian.mp4": [
+      "df853bc815467ec5342609c7b520b2ca31f67d2c4dea113e26b8d8e181beda83",
+      33545962
+    ],
+    "video-8e2953e5-1990.mp4": [
+      "cdba89021a83172d62a23209eb87f7a4f393a3811657c4aa1f87414564ba99a0",
+      9366098
+    ],
+    "video-98324289-dragon_chapter3_scene3_2.mp4": [
+      "50eb15e90aba5043ff20b443820e1e2a8e43a45bf6c12ef93a231ed5490d9ecc",
+      1007740
+    ],
+    "video-9a43856c-1087.mp4": [
+      "c93e83e697479b8a391e6e1ec83711d632c708ada75e7da9aac527cf26d7a26f",
+      3692366
+    ],
+    "video-9b8a71d3-1032.mp4": [
+      "7b0f27b942c7d2eb6a97871a21a44fd62ee849f22263003ace23b9c424750092",
+      3770161
+    ],
+    "video-9c3e5364-1068.mp4": [
+      "2e80010a1316c9c19a3ac72049dfc05b394aa217a884d4b048c036db8ddd6076",
+      3748602
+    ],
+    "video-a17665d3-wwl4_ed2.mp4": [
+      "aeb96306babe9231265fc27426b8cc949bd824b3f7fa0a37bb0ab21015e90edd",
+      1101674
+    ],
+    "video-a1ff4333-2004.mp4": [
+      "90c6f69992350cec46b33878282b23666243e91b38de76e91da8787b495b98f4",
+      3741222
+    ],
+    "video-a42c5526-1404.mp4": [
+      "ead1d261cc1b50c7ef401762982c58f8e1d582ca56b110fa5b5046ecdb76f707",
+      5802539
+    ],
+    "video-a5859dac-1090.mp4": [
+      "6575dfcda292003c07daf58ff731630c98acc7ef4c5274835bf4fd60de4d4f0e",
+      4889339
+    ],
+    "video-a668ec27-logo_chn.mp4": [
+      "a6c2407e2c1ef4bdd828316b5161e74c7f0788e3cb674200c9fb3cb866e2d058",
+      8686773
+    ],
+    "video-a6db2a04-1022.mp4": [
+      "370497342e0e75af8ba508a373ed43a1ac4fbc0d0e2b43d3021fed589d111d06",
+      3625637
+    ],
+    "video-a6f1f3d0-1189.mp4": [
+      "88e32d460139ab8ed8e3f2da8e9d8b37fa796a2d84ddedf2e56283b9e30e0e17",
+      5711511
+    ],
+    "video-a741c381-1017.mp4": [
+      "ac0f7f67a982f24d21ad415f96508ce0307b329787b11ddc47d78355e3427c81",
+      3537213
+    ],
+    "video-a78ff560-ugc_entrance_click.mp4": [
+      "2f2cc73006f02d4e3a0b4826749722ca64a78bda79f0e8809a747231e03fe9c7",
+      4312266
+    ],
+    "video-a966b43c-2010.mp4": [
+      "f667a2012ef8a057e75afce1412e7d4fb2b90713214245836df21b8bfad19a49",
+      3734501
+    ],
+    "video-aad8be0d-1074.mp4": [
+      "3c5c249a91d05b61521fe1f39088944900028ee1df8242db6b24d153d0c56ae9",
+      12512627
+    ],
+    "video-b07a5208-1089.mp4": [
+      "a0733727d6d3c5dca20ac557a8b301a8005a0d93d7ae7b58361aa507f8c6fb58",
+      6873133
+    ],
+    "video-b361983b-movie_04.mp4": [
+      "77bf76f0767a5069e00e4512ba0f7e7a33377340a9ed3c0ee6124bf623c096c9",
+      4616256
+    ],
+    "video-b5c5b10d-upgrade_daiji.mp4": [
+      "9aef2f26c224bf123b0eac4a9f9403dc7e26e94ed81de78b3363acef62f1808e",
+      1253210
+    ],
+    "video-b63f9359-1118.mp4": [
+      "1572eeff65230b40a65119b445f51701b2e602453ccedffcb67d17d64d09cf34",
+      3732837
+    ],
+    "video-b70e8d2a-1114.mp4": [
+      "b32058a7919b92b14b2f5732cf44ff51c8de740d8ceb437428a13bb7ad858f0e",
+      9235131
+    ],
+    "video-b9090f59-1194.mp4": [
+      "c0c9c2748a74f1f303849063e1f9cada5d429b519ba3e85efec61bffe0e7d4a4",
+      6394977
+    ],
+    "video-bb394390-season_hogsmeade_chapter3_tuanju.mp4": [
+      "5925a947e0196931bf4daf6c839ec9955802e9920286ca66b923ee514524e100",
+      2287815
+    ],
+    "video-bcca42e3-1212.mp4": [
+      "23c97343a24efa8b759eae1a4d20f593bd07a44e0c4d414f2ff5b61536c370fb",
+      12552435
+    ],
+    "video-bd377dc0-logo_en01.mp4": [
+      "3597eacd44f1a58712ac378b6f30c11ba6faf8edf9ae0bfb356d528fcc02864c",
+      3732067
+    ],
+    "video-c0322f6a-1164.mp4": [
+      "32b85e382eb0b128ed89dc3c7ec26a6f50024cb720ec794199a553ed7256967c",
+      3843005
+    ],
+    "video-c1ec1928-2036.mp4": [
+      "0c4669ed453d5c2e28926fead23ddcbc772131e5d2c8ab68370f7a7cdf029c0c",
+      9392527
+    ],
+    "video-c598ee37-1405.mp4": [
+      "6df9e73c3f76b040602721a955a4e5b83c84d018ca832484efd5dd9735fc252f",
+      11414024
+    ],
+    "video-c6d4e33e-huixianggongming_bg_in.mp4": [
+      "c7473a27c43a0b681827e9bc6fd0be1e17b5b6a7f54a3abeb6fc4137fda708ba",
+      1749881
+    ],
+    "video-c7314b3d-1040.mp4": [
+      "7b09ded57ca0d30fe92d1e046748a0cc3ac9fb04cfde2ff00bbafc3f952eb17a",
+      12430171
+    ],
+    "video-c839c05d-1109.mp4": [
+      "97c588761e9d6a9a9c8d5049a2baecaf00bbc0ee6fc132545ec92cce1657ff06",
+      3792369
+    ],
+    "video-c95e3264-1182.mp4": [
+      "26c82b8d1314cc3521e857cf94763075588a3b57cfea76761d41bf2e131cda36",
+      5805553
+    ],
+    "video-cb6296c0-1209.mp4": [
+      "ccdcbcce9d9e01bebde0d9ea74f079352c3a8161e8859defc6b0e4d639ef0394",
+      3756731
+    ],
+    "video-cba68979-1026.mp4": [
+      "fe35c08e36205bf4047d0040a8360523e24f9654c6546a8a53e3832940d530b2",
+      7962399
+    ],
+    "video-d07efe2a-1099.mp4": [
+      "29fdf649f5680b6fcd9f90594a491777ab0f7d8788516c387db48dc9e0026b88",
+      3762119
+    ],
+    "video-d19d2341-2002.mp4": [
+      "ddf06d03c73b29acd3cfe33c701e657b7b9e2197edd760e4ee1283d1e94760f9",
+      3657287
+    ],
+    "video-d35a27b7-1140.mp4": [
+      "caba29b682f07e8095dbc67ba8ec6315bf8662bd41c123141fe9d84622258445",
+      5654998
+    ],
+    "video-d609176f-1069.mp4": [
+      "6338b985a563b562a1006a8724876159d3978e64d95869e0503057ba75a41d31",
+      3690841
+    ],
+    "video-d9e3b430-1244.mp4": [
+      "662149b367625406a45125964bf213005f88bb84d2be194779f5f66ce3fdcea2",
+      9673948
+    ],
+    "video-dd57ad7d-mozhou_1005.mp4": [
+      "fa3e5455334f8c71c1650cc22cc458f27fdfcd1a06e88587d851674eafa79e98",
+      173676
+    ],
+    "video-de6b0444-wwl4_ed1.mp4": [
+      "63170bf2061343e736ba6663331792e533913bc66cb3f85b5ba0244c5dd02d7b",
+      3885280
+    ],
+    "video-dfe5eaca-1066.mp4": [
+      "84e8f08a3199a9135c42dc17b572873e1bf9b3fb399b81356d88163ab39a2705",
+      3750931
+    ],
+    "video-e036df22-echo_bg.mp4": [
+      "aad9f389335ef3cf36c8e2a7e15f99bf8a1e4e410174fc41afab7a5e85a41652",
+      1062899
+    ],
+    "video-e2e78a4b-1011.mp4": [
+      "3ca39475c3e7f6e08946114f8a68994b50f484df4f87387c80a62de5b3533979",
+      3681021
+    ],
+    "video-e45aaebb-zenlogo.mp4": [
+      "4b64f3101375165ee2d94decbc2099d36f35c17411c1a463e01a5b6319ab9385",
+      409772
+    ],
+    "video-e5b00830-1008.mp4": [
+      "a1d1c5b11637ae19dd1ca03a3e7920880224db99de15e463e8434f8d81577190",
+      3921624
+    ],
+    "video-e780409d-1980.mp4": [
+      "5c9b40aecef2a0c82905066f9aaa9a959b957c6fa027f05136737a99678c4ccc",
+      6961236
+    ],
+    "video-e9157a30-2005.mp4": [
+      "7298add3e3078b9bde4d88fa1ce45bdd0809c8e6de1cb5e5ecd8bf87cd2fecde",
+      3725312
+    ],
+    "video-e93a4cbc-1037.mp4": [
+      "8db17bc2adb7934fc51371976893a4fdb0c16dcf3a51449f1d2affc5328ac7ae",
+      3760565
+    ],
+    "video-eacde718-season_gaobushi_chapter04b.mp4": [
+      "028c8e2e39f9fb060a4a262d3d70120613d10c56cc53c12c0d4dc811fa828b67",
+      28381028
+    ],
+    "video-eb497054-1081.mp4": [
+      "062633118187516c23f582a8f075642cdd5079333c4b5bcd3146c701134f105a",
+      3706866
+    ],
+    "video-ec741a7f-1086.mp4": [
+      "2806d0d1864ba35766fb983d0433cf07c23139952330bf66569b1df2f5fdeba8",
+      4796526
+    ],
+    "video-edfbb75b-1137.mp4": [
+      "d3b1a1e46aad75a875a16fed78dda5b0839436ecd7d5a750ba2fe043ddc4f01b",
+      3671334
+    ],
+    "video-f0d1c922-book_switch.mp4": [
+      "61c163f58e78f24a51b563e6d7207db49ef1c8c1507e1fb769f028d2749159e5",
+      467439
+    ],
+    "video-f27a8fbc-2021.mp4": [
+      "1a11b8f2a76432e03c0572af453970f67b64b63ca149e6bc84f934e1fe15700c",
+      5122246
+    ],
+    "video-f5cd677a-upgrade_ruchang.mp4": [
+      "244ce3da770d381134782d7fde2e0b4f226fe7a2c27498fcf6e39acb04e0ded9",
+      3516568
+    ],
+    "video-f7c77239-1234.mp4": [
+      "94be032dd84a0065e11dc3e86311b12fc8102b72870937b3575266799b7ff767",
+      4773299
+    ],
+    "video-f85de129-fenyuan_03.mp4": [
+      "b163d7d80724ebb745e2a86fddf310e10192a72564d3322aa3eecc1f052f9d74",
+      7784533
+    ],
+    "video-f87bb66a-2007.mp4": [
+      "5eda32b118049457acca4b396e6dbdd3292f26f7365102c37035b8fbef8fb8fe",
+      3724704
+    ],
+    "video-fad34134-sl3_wheel_show.mp4": [
+      "17501d5daac65f58439f5f07bf5e13d74dc736e96c97da95c98ccc3fb357665d",
+      8268967
+    ],
+    "video-fd4cd89c-1072.mp4": [
+      "6a63db8cf3ed19bf5c15d08afbfc88223a991d08e1dc850204d314b96601f9cd",
+      3740194
+    ],
+    "video-fe3d2ce1-1079.mp4": [
+      "a9190b26312e3fe5426a4a0d71692fc8b62a9dc8ef10bc112a4f887995fcb9ff",
+      3713253
+    ],
+    "video-fe4d996c-echo_shilian_zhuanchang.mp4": [
+      "5004a2012c54d1d4201da43bd887cb2fd2801c50c19e8a44fd67e45a28bd57b7",
+      1943465
+    ],
+    "wardrobe-runtime-01.zip": [
+      "5a5b19985ef2058e36698a674bda628c2b254c1e8f053247da668290a2067bdd",
+      87478319
+    ],
+    "wardrobe-runtime-02.zip": [
+      "cea8a35b9178c166e3c5e77a65b6bdade8e170c9c76066be70af6cfc7cb1b9ec",
+      73779182
+    ],
+    "wardrobe-runtime-03.zip": [
+      "8f8070532d40aaae2b3f85dc45c132798ebbc109fcf6e58615976732f3c6e100",
+      73601836
+    ],
+    "wardrobe-runtime-04.zip": [
+      "af19bba75136aae5f668fcb80301dbac99823225c0d9a6baa327d52316623765",
+      73625558
+    ],
+    "wardrobe-runtime-05.zip": [
+      "dd5009dd8a91fc8f05b9ce192e0394d9308aacdbb9a4666cd1904e0e6fe58e67",
+      73839635
+    ],
+    "wardrobe-runtime-06.zip": [
+      "68aa456ff92a39adbf3808938274c24a3d5cdec73d394b218acac3b49ccfdc5b",
+      102705172
+    ],
+    "wardrobe-runtime-07.zip": [
+      "b0609066e4bb1c13cc11767b07ef783f052f18a16331288c57a87c8e20818f6a",
+      128962484
+    ],
+    "wardrobe-runtime-08.zip": [
+      "d217ace5548b23014d3d54c0764e7c35fa3b9ece381c71fffaa075784f44837a",
+      120990983
+    ],
+    "wardrobe-runtime-09.zip": [
+      "18cf364562deeb19ebd62c5aa7fa4ed92bfd6a2fe07ab78419ab1d275a1b159c",
+      106864669
+    ],
+    "wardrobe-runtime-10.zip": [
+      "28051a6484c44ee0eed7edc6058e4477357d6442494acfb2df8e2ff6ef4e18d3",
+      40015304
+    ]
+  }
+}

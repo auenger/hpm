@@ -7,6 +7,63 @@
 
 [纪念册首页 · hpm.pub](https://hpm.pub/) · [魔咒卡册与影片](https://hpm.pub/cards.html) · [回忆素材馆](https://hpm.pub/materials.html) · [双人舞会](https://hpm.pub/dance/)
 
+## 快速开始
+
+代码、网页、制作工具和资源清单统一维护在 **`feature/local-playground`**。大文件放在同一私有仓库的 Release 附件里。克隆分支后按需恢复一次，之后即可离线运行，无需安装原 App。
+
+### 已有完整本地目录
+
+在 HPM 根目录运行 `npm run dev:local`，打开 [本地首页](http://127.0.0.1:4177/)。macOS 也可双击 `打开纪念册.command`。根目录不需要 `npm install`。日常启动只需要 Node.js 20 或更新版本和 `unzip`。
+
+### 新电脑首次恢复
+
+准备 Python 3.11 或更新版本、Git、GitHub CLI（`gh`）和上述运行环境。使用能访问该私有仓库及其 Release 草稿的 GitHub 账号。以下命令下载约 27.8 GB，建议预留 45 GB 空间。
+
+```sh
+gh auth login
+gh repo clone auenger/hpm -- --branch feature/local-playground --single-branch
+cd hpm
+npm run assets:restore
+npm run dev:local
+```
+
+| 想做什么 | 命令或入口 |
+| --- | --- |
+| 启动本地完整版 | `npm run dev:local` · [首页](http://127.0.0.1:4177/) |
+| 弹钢琴、试衣、查看场景 | [巫师空间](http://127.0.0.1:4177/local/wizard-space.html) · [寝室](http://127.0.0.1:4177/dorm.html) · [场景档案](http://127.0.0.1:4177/scenes.html) |
+| 检查运行资源 | `npm run assets:check`，离线校验 SHA-256 |
+| 查看正在运行的服务 | [本机状态](http://127.0.0.1:4177/api/local-status)，检查 `ready` 和 `missing` |
+| 检查 GitHub 附件 | `npm run assets:remote`，只查文件大小和摘要 |
+| 预览官网版本 | `npm run dev` · [官网预览](http://127.0.0.1:4178/) |
+| 停止前台服务 | 在启动它的终端按 Ctrl+C |
+
+### 恢复原件与编辑素材
+
+需要查看原始文件、重新转换模型或编辑宣传片时，选择完整恢复。可以直接从新克隆运行，也可以在网页资源恢复后补齐。完整资源的逻辑大小约 94.7 GB，建议预留 110 GB 以上。示例使用 `uv` 临时提供 Python 依赖 `lz4`。
+
+```sh
+uv run --no-project --python 3.11 --with lz4 python scripts/restore-assets.py --full
+npm run assets:check -- --full
+```
+
+脚本只补缺失路径。重新执行会校验已有文件并跳过匹配项。如报告本地文件不同，先保留自己的修改，换到干净目录恢复或将冲突文件移到别处后重试。附件不可见时用 `gh auth status` 检查账号，再运行 `npm run assets:remote`。无需把令牌写入代码。
+
+### 资源位置
+
+| 目录 | 内容 | 获取方式 |
+| --- | --- | --- |
+| `site/`、`local/`、`theme/`、`dance-room/` | 网页、样式、场景索引、粒子配置与独立舞会 | 随分支 |
+| `scripts/`、`tools/`、`resources/` | 启动和制作工具、资源包摘要、按内容编排的路径清单 | 随分支 |
+| `editable/`、`configs/` | 模型、纹理、动作、钢琴采样与配置 | 网页恢复 |
+| `pictures/`、`sprites/`、`animated/`、`films/` | 静态图、图集、动图、影片预览 | 网页恢复 |
+| `release-build/` | 运行包、场景物件、城堡、音乐和视频 | 网页恢复，制作源文件另见完整恢复 |
+| `archive/`、`downloads/`、`originals/` | 基础包、版本快照、解包原件 | 完整恢复，网页用到的部分影片和图片随网页恢复 |
+| `promo/` | 宣传片工程及录制素材 | 工程随分支，录制素材和输出随完整恢复 |
+
+`resources/packs.json` 记录附件大小与 SHA-256。`web.jsonl.gz` 和 `archive.jsonl.gz` 分别记录网页文件与补充原件。每行列出内容摘要、字节数、来源和引用路径。恢复会复用已有的 `memorial-assets` 附件和 `local-archive-20261215` 增量附件，不必切分支或手动拼包。请保留这两份 Release 草稿。改动后生成的 `dist/`、缓存、依赖目录和中间动作文件不在快照中。
+
+本次快照对应版本 `1.0.22413.1628400`，包含当时本机可见的 635 个下载资源包。版本清单还有 3 个本机未提供的低清动画或海岛探索包，17 个文件与版本清单不同，归档保留本机实际内容。完整恢复后可查看 `downloads/app-1.0.22413.1628400/final-check.json`。
+
 ## 可以看什么
 
 - **魔咒卡牌**。按中文名、咒语、卡牌编号搜索，或分咒语卡、召唤卡、伙伴卡浏览。点开一张卡，就能切换它的卡面、故事插画、表情 GIF、动态卡面和已归档的教学视频。
@@ -58,7 +115,7 @@ npm run build
 npm run preview
 ```
 
-打开 <http://127.0.0.1:4178/>。公开构建输出 `dist/` 仅包含纪念首页、卡册和图片/GIF 展示；`local/` 入口、宿舍、舞会、决斗及模型、影音资源均不纳入构建。构建只读取已准备的本地资源包，缺少资源时停止，不从网络获取。
+打开 <http://127.0.0.1:4178/>。公开构建输出 `dist/`，包含纪念首页、卡册、图片/GIF 展示和独立舞会 `/dance/`。寝室、巫师空间和本地归档入口只在 4177 端口提供。构建优先读取本地资源包，缺少时可通过下方的构建变量读取官网附件。
 
 ## 部署至 Cloudflare Pages
 
@@ -101,7 +158,7 @@ Pages 的云端构建从私有仓库的已发布 Release 读取官网使用的�
 
 [回忆素材馆](https://hpm.pub/materials.html)支持预览和搜索 1,443 个 GIF、3,213 张图片、152 部影片，以及 40 支舞会原声（约 65 分钟）。列表使用静态缩略图，点开后播放原始 GIF；舞曲使用浏览器原生音频播放器。头像、表情、剧情插画和舞会回忆分开归类，素材包、原件保存和模型导出入口已移除。
 
-舞曲依据游戏 `dance_games` 配置中的播放事件，从 `music.bnk` 的 Wwise 轨道关系还原并转为 MP3。舞会场景、角色舞蹈和镜头轨迹也已在本地档案中找到；目前未匹配到可直接播放的舞会成片。素材处理工具仅保留在本地。构建时按 `scripts/media-assets.json` 校验本地已准备的预览资源包，部署和播放无需 Python。
+舞曲依据游戏 `dance_games` 配置中的播放事件，从 `music.bnk` 的 Wwise 轨道关系还原并转为 MP3。舞会场景、角色舞蹈和镜头轨迹也已在本地档案中找到；目前未匹配到可直接播放的舞会成片。素材处理工具位于 `tools/`。构建时按 `scripts/media-assets.json` 校验本地已准备的预览资源包，部署和播放无需 Python。
 
 ### 舞会之约
 
@@ -153,6 +210,6 @@ Pages 的云端构建从私有仓库的已发布 Release 读取官网使用的�
 
 ### 本机资源归档
 
-在 App 完成下载后运行 `python3 scripts/sync-local-resources.py`。只读访问资源目录和版本清单，将文件保存在 `downloads/app-版本号/`。其中 `snapshot.json` 记录来源、字节数和 SHA-256。检查 `missing`（未找到）、`invalid`（结构或复制校验失败）、`differing`（本机文件与版本清单不同）。快照不包含账号、聊天记录或游戏进度。保留本地项目目录，单独的 Git 仓库不包含归档。
+在 App 完成下载后运行 `python3 scripts/sync-local-resources.py`。只读访问资源目录和版本清单，将文件保存在 `downloads/app-版本号/`。其中 `snapshot.json` 记录来源、字节数和 SHA-256。检查 `missing`（未找到）、`invalid`（结构或复制校验失败）、`differing`（本机文件与版本清单不同）。快照不包含账号、聊天记录或游戏进度。保留本地项目目录，仅克隆 Git 仓库不会下载归档，需按上方说明恢复。
 
 使用现有素材工具环境运行 `python tools/extract.py --snapshot --layer downloads/app-1.0.22413.1628400`，版本变更时替换目录名。只补齐缺少的原件，同名旧文件保持不变。随后运行 `npm run index:scenes`，再运行 `python tools/prepare_scene_exhibits.py` 和 `npm run index:scenes` 更新展台。

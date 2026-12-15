@@ -2,6 +2,9 @@
   "name": "magic-awakened-memorial",
   "private": true,
   "scripts": {
+    "assets:restore": "python3 scripts/restore-assets.py",
+    "assets:check": "python3 scripts/restore-assets.py --check",
+    "assets:remote": "python3 scripts/restore-assets.py --remote",
     "build": "node scripts/build.mjs",
     "dev": "npm run build && node scripts/serve.mjs",
     "preview": "node scripts/serve.mjs",
