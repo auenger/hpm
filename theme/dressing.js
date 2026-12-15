@@ -2,7 +2,7 @@ const slots={0:'全部',3:'时装',1:'发型',11:'帽饰',16:'眼镜',4:'围巾'
 const tagNames={yifu_waiguan:'时装',yifu_texiao:'特效',yifu_zc:'臻藏',yifu_jx:'精选',chongwu_waiguan:'宠物'};
 const itemMap=new Map(wearItems.map(r=>[r.id,r])),waitAssets=new Map(),installed=new Map(),versions=new Map();
 let chosen,category=0,previewVersion=0,selectionReady=false,baseParts=[],rig=new Map(),initializedModel,shown=0,candidates=[];
-let favorites=new Set(store.get('favorites',[]));
+let favorites=new Set(store.get('favorites',[]));let outfitFxPreviewUntil=0;
 const keyBone=name=>name.toLowerCase().replace(/\s+/g,'_');
 function outfit(){return store.get('outfit.'+avatarSex,{})}
 function resource(key){
@@ -73,7 +73,10 @@ function loadOutfitHead(owner){
      await assembleFace(face,donor);
      if(owner!==model){freeRoom(donor);return null}
      const head=attach(face,donor);
-     head.visible=false;entry.head=head;return head
+     head.visible=false;
+     try{await faceAppearance(head)}
+     catch(error){head.removeFromParent();throw error}
+     entry.head=head;return head
    }catch(error){freeRoom(donor);throw error}
  })().catch(error=>{outfitHeads.delete(owner);throw error});
  outfitHeads.set(owner,entry);
@@ -126,7 +129,11 @@ async function setSlot(slot,item){
  }
  if(!item.m)throw Error(item.unavailable||(item.config?'该'+slots[item.s]+'的专用材质尚未适配，预览保留当前装扮':'此件尚无可用网页模型'));
  const donor=await readWear(item);const outfitHead=slot===3?await assembleOutfit(item,donor):null;if(slot===2)await assembleFace(item,donor);if(slot===101){await wandEffects(item,donor)}if(owner!==model||versions.get(slot)!==version){freeRoom(donor);return false}
- let group;try{group=attach(item,donor)}catch(e){freeRoom(donor);throw e}
+ let effects=null;if(slot===3&&window.OutfitFX?.info(item.id)){
+   try{effects=await OutfitFX.create(item.id)}catch(error){console.warn('服装特效预览不可用',error)}
+   if(owner!==model||versions.get(slot)!==version){freeRoom(donor);if(effects)freeRoom(effects);return false}
+ }
+ let group;try{group=attach(item,donor);if(effects){group.add(effects);group.userData.outfitFxGroup=effects}}catch(e){freeRoom(donor);if(effects)freeRoom(effects);throw e}
  removeItem(slot);installed.set(slot,group);if(outfitHead)group.userData.defaultHead=outfitHead;for(const [k,o] of baseParts)if(k===slot){o.visible=false;if(o.userData.limbs)o.userData.limbs.visible=true}if(slot===2||slot===3)syncOutfitSkin();if(slot===2||outfitHead)paintFace();if(slot===2)await faceAppearance(group);if(slot===1)await hairAppearance();if(slot===101)playMovement('idle');return true
 }
 async function restoreWardrobe(){if(!model||!avatarSex)return;initRig();const owner=model;for(const [slot,k] of Object.entries(outfit())){if(model!==owner)return;if(itemMap.has(k)&&!versions.has(Number(slot)))await setSlot(itemMap.get(k).s,itemMap.get(k)).catch(console.warn)}}
@@ -135,10 +142,12 @@ async function selectItem(item){
  cancelReference();showHairVariants(item);
  if(chosen&&chosen.s!==item.s)undoPreview();chosen=item;const token=++previewVersion;
  selectionReady=false;id('equip').disabled=true;id('wandDemo').hidden=item.s!==101||(!item.salute&&!item.attack);id('itemName').textContent=item.n;id('itemDesc').textContent=item.d?.replace(/<[^>]*>|#[a-f0-9]{6}/gi,'')||'';
+ const fx=window.OutfitFX?.info(item.id);id('outfitFxDemo').hidden=!fx;id('outfitFxDemo').disabled=true;id('outfitFxDemo').textContent=fx?.move?'预览服装与移动特效':'重播服装特效';
  id('points').textContent=item.p?'收集度　+'+item.p:'';id('itemTags').replaceChildren();
  for(const text of [...new Set([slots[item.s],...item.tags.map(k=>tagNames[k]||(!/^[a-z0-9_]+$/i.test(k)?k:''))].filter(Boolean))]){const span=document.createElement('span');span.textContent=text;id('itemTags').append(span)}
+ if(fx){const badge=document.createElement('span');badge.textContent='原始粒子特效 · 网页预览';id('itemTags').append(badge)}
  id('star').textContent=favorites.has(item.id)?'★':'☆';id('wearState').textContent='正在试穿…';markCards();
- try{if(await setSlot(item.s,item)&&token===previewVersion){selectionReady=true;if(!referencePieces.length){id('equip').disabled=false;id('wearState').textContent=outfit()[item.s]===item.id?'正在使用':'试穿中'}}}
+ try{if(await setSlot(item.s,item)&&token===previewVersion){selectionReady=true;id('outfitFxDemo').disabled=!installed.get(3)?.userData.outfitFxGroup;if(!referencePieces.length){id('equip').disabled=false;id('wearState').textContent=outfit()[item.s]===item.id?'正在使用':'试穿中'}}}
  catch(e){if(token===previewVersion){id('wearState').textContent=e.message;setSlot(item.s,itemMap.get(outfit()[item.s])).catch(console.warn)}}
 }
 function markCards(){const current=outfit();id("unequip").hidden=!chosen||!current[chosen.s];for(const b of id('wardList').children){b.setAttribute('aria-current',String(chosen?.id===b.dataset.id));const entry=itemMap.get(b.dataset.id);const off=entry?.empty&&entry.s!==4&&!current[entry.s];b.querySelector('b').hidden=!off&&!Object.values(current).includes(b.dataset.id)}}
@@ -176,11 +185,14 @@ function leaveMirror(){previewVersion++;cancelReference();undoPreview();chosen=n
 id('equip').onclick=()=>{if(selectionReady&&chosen){const s=outfit();if(referencePieces.length){for(const part of referencePieces)s[part.s]=part.id;referencePieces=[];id('equip').textContent='使用'}if(chosen.empty&&chosen.s!==4)delete s[chosen.s];else s[chosen.s]=chosen.id;store.set('outfit.'+avatarSex,s);id('wearState').textContent='正在使用 · 已保存在本机';markCards()}};
 id('star').onclick=()=>{if(!chosen)return;if(favorites.has(chosen.id))favorites.delete(chosen.id);else favorites.add(chosen.id);store.set('favorites',[...favorites]);id('star').textContent=favorites.has(chosen.id)?'★':'☆';if(category===999)listItems()};
 id('leaveMirror').onclick=leaveMirror;id('wardSearch').oninput=listItems;id('wardList').onscroll=e=>{const el=e.target;if(shown<candidates.length&&el.scrollTop+el.clientHeight>=el.scrollHeight-60)appendCards()};
+id('outfitFxDemo').onclick=()=>{const effect=installed.get(3)?.userData.outfitFxGroup;if(!effect)return;OutfitFX.restart(effect);outfitFxPreviewUntil=performance.now()+5000;id('wearState').textContent='正在预览服装的光效与粒子'};
 window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!id('mirror').hidden)leaveMirror()});
 if(model&&avatarSex)restoreWardrobe();
 
 let effectTime=0;
 function stepCompanion(dt){
+ const effect=installed.get(3)?.userData.outfitFxGroup;
+ if(effect)OutfitFX.step(effect,dt,performance.now()<outfitFxPreviewUntil||(!id('mirror').hidden?false:pressed.size>0||!!walkingGoal));
  for(const slot of [103,104]){
    const pet=installed.get(slot)?.children[0],state=pet?.userData.motion;if(!state)continue;
    state.mix.update(dt);state.elapsed+=dt;
@@ -189,7 +201,20 @@ function stepCompanion(dt){
      (async()=>{let action=state.actions.get(key);if(!action){const clip=await loadPetAction(pet,key);if(!clip)return;action=state.mix.clipAction(clip);state.actions.set(key,action)}state.action.fadeOut(.22);action.reset().fadeIn(.22).play();state.action=action})().catch(console.warn).finally(()=>state.pending=false)
    }
  }
- const wand=installed.get(101);if(wand){effectTime+=dt;wand.traverse(o=>{if(o.userData.nativeEffect)stepNativeEffect(o,dt);if(o.userData.colorTrack){const {frames,life}=o.userData.colorTrack;const time=(effectTime/life)%1;const next=frames.findIndex(([at])=>at>=time);const a=frames[Math.max(0,next-1)],b=frames[next<0?frames.length-1:next];const f=THREE.MathUtils.clamp((time-a[0])/(b[0]-a[0]||1),0,1);if(o.material.emissive)o.material.emissive.setRGB(...[1,2,3].map(i=>(a[1][i]+(b[1][i]-a[1][i])*f)/255))}if(o.userData.pulse)o.material.opacity=.62+.32*Math.sin(effectTime*4/o.userData.pulse)})}
+ const wand=installed.get(101);
+ if(wand){
+   effectTime+=dt;
+   wand.traverse(o=>{
+     if(o.userData.nativeEffect)stepNativeEffect(o,dt);
+     if(o.userData.wandParticles)OutfitFX.step(o,dt);
+     if(o.userData.wandGlow)stepWandGlow(o,dt);
+     const track=o.userData.colorTrack;
+     if(track&&o.material.emissive){
+       const color=effectFrame(track.frames,(effectTime/track.life)%1,[255,255,255,255]);
+       o.material.emissive.setRGB(color[1]/255,color[2]/255,color[3]/255);
+     }
+   });
+ }
 }
 let referencePieces=[];
 function cancelReference(){

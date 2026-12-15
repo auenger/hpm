@@ -1,0 +1,58 @@
+{
+  "scene": "duel/arena.glb",
+  "camera": "duel/camera.json",
+  "stone": "duel/stone.json",
+  "cards": [
+    {
+      "id": "1113",
+      "name": "火焰熊熊",
+      "kind": "fire",
+      "color": "#ff9f50",
+      "cost": 4,
+      "art": "duel/card-1113.webp",
+      "action": "skill_kscsx_c",
+      "castTime": 1.5,
+      "releaseTime": 0.4,
+      "sourceSkill": 1113100
+    },
+    {
+      "id": "1012",
+      "name": "神锋无影",
+      "kind": "bolt",
+      "color": "#b7d978",
+      "cost": 4,
+      "art": "duel/card-1012.webp",
+      "action": "skill_kscsx_c",
+      "castTime": 0.95,
+      "releaseTime": 0.4,
+      "sourceSkill": 1012001
+    },
+    {
+      "id": "1081",
+      "name": "统统加护",
+      "kind": "shield",
+      "color": "#84d9f0",
+      "cost": 5,
+      "art": "duel/card-1081.webp",
+      "action": "skill_zhx02_c",
+      "castTime": 2.0,
+      "releaseTime": 0.4,
+      "sourceSkill": 1081001
+    },
+    {
+      "id": "1002",
+      "name": "石礅出动",
+      "kind": "stone",
+      "color": "#d2b47b",
+      "cost": 6,
+      "art": "duel/card-1002.webp",
+      "action": "skill_qfskx_c",
+      "castTime": 2.0,
+      "releaseTime": 0.4,
+      "sourceSkill": 1002100
+    }
+  ],
+  "sourceLevel": 1,
+  "sourceScene": "scene/pvp_juedou/pvp_juedou1v1.scn",
+  "notes": "Native meshes, textures and animation. Prototype combat handlers; not a complete original engine."
+}

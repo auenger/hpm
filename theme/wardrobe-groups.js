@@ -1,6 +1,7 @@
 let wardrobeGroup='',faceFamilyFilter='';
 function wardrobeGrouping(items){
  const holder=id('wardGroups'),family=id('faceFamilies');holder.replaceChildren();
+ if(category===3&&window.OutfitFX){holder.hidden=false;family.hidden=true;const options=['全部','特效服装'];if(!options.includes(wardrobeGroup))wardrobeGroup='全部';for(const name of options){const button=document.createElement('button');button.textContent=name;button.setAttribute('aria-pressed',String(name===wardrobeGroup));button.onclick=()=>{wardrobeGroup=name;listItems()};holder.append(button)}return wardrobeGroup==='特效服装'?items.filter(item=>OutfitFX.info(item.id)):items}
  const field=category===1?'hairClass':category===2?'faceClass':null;
  holder.hidden=!field;family.hidden=category!==2;
  if(!field)return items;

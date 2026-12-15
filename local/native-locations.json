@@ -1,0 +1,13 @@
+[
+  {"id":"hogsmeade","title":"霍格莫德 · 村街","region":"霍格莫德","source":"zhuxian_huogemode/zhuxian_huogemode2","sky":"day","floor":"zhuxian_huogemode_dimian1","arrivalView":{"eye":[14,36,-78],"target":[1,27,19]}},
+  {"id":"hogsmeade-market","title":"霍格莫德 · 集市街","region":"霍格莫德","source":"zhuxian_huogemode/zhuxian_huogemode3","sky":"day","floor":"zhuxian_huogemode_dimian2","arrivalView":{"eye":[-19,38,-89],"target":[6,24,22]}},
+  {"id":"hogs-head","title":"猪头酒吧","region":"霍格莫德","source":"hgmd_zhutoujiuba/hgmd_zhutoujiuba","sky":"indoor","floor":"zhutoujiuba_xunlu","arrivalView":{"eye":[16,21,36],"target":[-25,17,-47]}},
+  {"id":"diagon-alley","title":"对角巷 · 夜市","region":"对角巷","source":"duijiaoxiang_yewan/duijiaoxiang_yewan","sky":"night","floor":"duijiaoxiang_xunlu"},
+  {"id":"diagon-snow","title":"对角巷 · 雪景","region":"对角巷","source":"duijiaoxiang_yewan/duijiaoxiang_snow","sky":"snow","floor":"(?:duijiaoxiangxinzeng_dimian.*|duijiaoxiangdibiao01)_snow"},
+  {"id":"gringotts","title":"古灵阁 · 银行大厅","region":"古灵阁","source":"gulingge/gulingge","sky":"indoor","floor":"gulingge_xunlu"},
+  {"id":"gringotts-vault","title":"古灵阁 · 地下宝库","region":"古灵阁","source":"gulingge_baozang/gulingge_baozang","sky":"vault","floor":"gulingge_bz_01"},
+  {"id":"ministry","title":"魔法部 · 雕像广场","region":"魔法部","source":"wumingzhishu_mofabu/wumingzhishu_mofabu_zhandou","sky":"ministry","floor":"mofasishiwusuo_dibiao_01","arrivalView":{"eye":[-105,36,-30],"target":[-26,35,52]},"entry":[-80,0,-35]},
+  {"id":"puddifoot","title":"帕笛芙夫人茶馆","region":"霍格莫德","source":"hgmd_chaguan_qrj/hgmd_chaguan_qrj","sky":"indoor","floor":"pdffrcg_dibiao","arrivalView":{"eye":[0,26,-50],"target":[0,25,35]}},
+  {"id":"ollivanders","title":"奥利凡德魔杖店","region":"对角巷","source":"mozhangdian/mozhangdian_new","sky":"indoor","floor":"mzd_xunlu"},
+  {"id":"robe-shop","title":"长袍店","region":"对角巷","source":"changpaodian/changpaodian_new","sky":"indoor","floor":"cpd_xunlu_01","arrivalView":{"eye":[-29,25,59],"target":[2,12,4]}}
+]

@@ -12,7 +12,7 @@ function selectRoom(house){
  const show=g=>{
    if(token!==roomGeneration){freeRoom(g.scene);return}
    if(activeRoom){scene.remove(activeRoom);freeRoom(activeRoom)}
-   activeRoom=g.scene;activeRoom.traverse(o=>{if(o.isMesh)o.receiveShadow=true});activeRoom.name=house;scene.add(activeRoom);document.body.classList.add('inRoom');
+   activeRoom=g.scene;roomLighting.configure({id:house},activeRoom,40);activeRoom.name=house;scene.add(activeRoom);document.body.classList.add('inRoom');
    scene.background=new THREE.Color(0x574a3d);store.set('house',house);
    id('roomState').textContent='';window.restoreRoomView?.();window.resumeSession?.()
  };

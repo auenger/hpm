@@ -1,7 +1,7 @@
 const id=n=>document.getElementById(n),stage=id('stage'),scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(38,1,.01,10000);
-let renderer,controls,model,helper,mixer,playing=true,showBones=false,request=0;
+let roomLighting,renderer,controls,model,helper,mixer,playing=true,showBones=false,request=0;
 try{renderer=new THREE.WebGLRenderer({alpha:true,antialias:true});renderer.outputEncoding=THREE.sRGBEncoding;renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;stage.append(renderer.domElement);controls=new THREE.OrbitControls(camera,renderer.domElement);controls.enableDamping=true;
-scene.add(new THREE.HemisphereLight(0xfff6e8,0xad8f77,1.08));const sun=new THREE.DirectionalLight(0xffefd6,.9);sun.position.set(-3,7,5);scene.add(sun);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-16,right:16,top:16,bottom:-16,near:1,far:100});sun.shadow.bias=-.0006;scene.add(sun.target);window.followSun=()=>{if(model){sun.target.position.copy(model.position);sun.position.copy(model.position).add(new THREE.Vector3(-15,38,12))}};
+roomLighting=SceneLighting.create(scene,renderer);window.followSun=()=>{if(model)roomLighting.focus(model.position)};
 new ResizeObserver(()=>{renderer.setSize(stage.clientWidth,stage.clientHeight);camera.aspect=stage.clientWidth/stage.clientHeight;camera.updateProjectionMatrix()}).observe(stage)
 }catch{ id('status').textContent='当前浏览器无法启动三维画面，请尝试更新浏览器。'}
 function display(gltf,label,token,sex){

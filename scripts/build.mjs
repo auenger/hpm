@@ -1,3 +1,5 @@
+import { prepareHostedAssets } from './hosted-assets.mjs';
+import { buildDanceSite } from '../dance-room/static-build.mjs';
 import { createHash } from 'node:crypto';
 import { createReadStream } from 'node:fs';
 import { access, cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
@@ -21,9 +23,9 @@ async function unpack([name,expected]){
  await unzip('unzip',['-qo',path,'-d',out]);
  console.log('已准备 '+name)
 }
+const galleryPacks=await prepareHostedAssets();
 await rm(out,{recursive:true,force:true});await mkdir(out,{recursive:true});
-// Only publish the homepage and image/GIF galleries. Experimental game modules
-// and their models, animations, audio and editor exports stay outside dist/.
+// Build and audit the public galleries before adding the isolated dance entry.
 const publicFiles=['index.html','home.css','fireworks.css','fireworks.js','firework-show.js','firework-catalog.js','cards.html','museum.css','museum.js','materials.html','memories.css','memories.js','rights.html','favicon.ico','site.webmanifest','_routes.json','hero.webp'];
 for(const name of publicFiles)await cp('site/'+name,out+'/'+name);
 for(const name of ['icons','scenes','crests','fireworks','art'])await cp('site/'+name,out+'/'+name,{recursive:true});
@@ -47,10 +49,11 @@ for(const name of publicFiles.filter(name=>name.endsWith('.html'))){
  const html=await readFile(out+'/'+name,'utf8');
  await writeFile(out+'/'+name,html.replace(/\b(src|href)="([^"?#]+\.(?:js|css))"/g,(match,attr,file)=>versions.has(file)?`${attr}="${file}?v=${versions.get(file)}"`:match));
 }
-const packs=Object.entries(JSON.parse(await readFile('scripts/media-assets.json','utf8')));
+const packs=Object.entries(galleryPacks);
 let next=0;await Promise.all(Array.from({length:3},async()=>{while(next<packs.length)await unpack(packs[next++])}));
 await rm(out+'/memory/audio',{recursive:true,force:true});
 for(const entry of await readdir(out,{recursive:true})){
  if(/\.(glb|gltf|blend|zip|npk|mesh|skeleton|rawanimation|mp3|mp4|wav|ogg|ttf|otf)$/i.test(entry))throw Error('Public gallery contains an unexpected resource: '+entry);
 }
-console.log('首页、卡册与图片/GIF 展示已生成；三维互动及下载资源未发布。');
+await buildDanceSite(out+'/dance');
+console.log('首页、卡册、图片/GIF 素材馆及舞会已生成。');

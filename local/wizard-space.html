@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>巫师空间 · 钢琴室</title><link rel="stylesheet" href="wizard-space.css"></head>
+<body>
+<canvas id="room" aria-label="巫师空间，拖动环视，滚轮缩放"></canvas>
+<header><a href="../#visit">‹　纪念册</a><h1>巫师空间</h1><button id="theme">切换星空</button></header>
+<div id="status" role="status">正在布置琴房…</div>
+<main>
+<div id="tour"><span>拖动环视 · 滚轮缩放</span><button id="sit">♫　弹奏钢琴</button></div>
+<section hidden id="panel" aria-label="钢琴">
+<div class="tools"><button id="back">‹　起身</button><button id="lower" aria-label="降低八度">−</button><output id="octave"></output><button id="higher" aria-label="升高八度">＋</button><button id="hold" aria-pressed="false">延音</button><button id="rec">● 录制</button><button id="play" disabled>回放</button><output id="note">♪</output></div>
+<div id="keys"></div></section>
+</main>
+<script src="../vendor/three/three.min.js"></script><script src="../vendor/three/GLTFLoader.js"></script><script src="../vendor/three/OrbitControls.js"></script>
+<script src="wizard-space.js"></script><script src="piano.js"></script>
+</body></html>

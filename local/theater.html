@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <base href="/"><title>场景剧场 · 霍格沃茨纪念册</title>
+  <link rel="icon" href="favicon.ico"><link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="local/theater/theater.css">
+</head>
+<body>
+  <header><a class="brand" href="index.html">霍格沃茨纪念册</a><nav aria-label="主导航"><a href="index.html">首页</a><a href="scenes.html">场景档案</a></nav></header>
+  <main>
+    <h1>场景剧场</h1>
+    <p id="status" role="status">正在打开剧目单…</p>
+    <ul id="works" aria-label="剧目单"></ul>
+    <template id="work">
+      <li><article>
+        <a class="scene-link"><div class="still"><img alt=""><span class="runtime"></span></div><h2></h2></a>
+        <p class="synopsis"></p>
+        <div class="links"><a class="enter-scene">进入场景 <span aria-hidden="true">→</span></a><a class="play-film">播放成片</a></div>
+      </article></li>
+    </template>
+  </main>
+  <script type="module" src="local/theater/menu.js"></script>
+</body>
+</html>

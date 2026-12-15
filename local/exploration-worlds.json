@@ -1,0 +1,821 @@
+[
+  {
+    "id": "starforge-bank",
+    "title": "星铸金库",
+    "category": "室内 · 金库建筑",
+    "description": "穿过迎宾门厅和星铸交易大厅，沿柱廊走入深处的宝库。",
+    "layout": "exploration-world",
+    "theme": "bank",
+    "background": "#22202d",
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "spawn": [
+      0,
+      0,
+      -81
+    ],
+    "bounds": {
+      "minX": -85,
+      "maxX": 85,
+      "minZ": -111,
+      "maxZ": 153
+    },
+    "preview": "local/world-previews/starforge-bank.webp",
+    "places": [
+      {
+        "title": "迎宾门厅",
+        "x": 0,
+        "z": -81
+      },
+      {
+        "title": "账房大厅",
+        "x": 0,
+        "z": 12
+      },
+      {
+        "title": "西侧交易柜台",
+        "x": -40,
+        "z": 15
+      },
+      {
+        "title": "星铸宝库",
+        "x": 0,
+        "z": 128
+      }
+    ],
+    "props": [
+      {
+        "url": "release-build/local-scene-props/88fec456ad143603.glb",
+        "size": [
+          23.307,
+          3.264,
+          22.171
+        ],
+        "placements": [
+          [
+            -55,
+            2.2,
+            131,
+            0
+          ],
+          [
+            55,
+            2.2,
+            131,
+            0.7
+          ]
+        ],
+        "height": 3.8
+      },
+      {
+        "url": "release-build/local-scene-props/635716af225df64b.glb",
+        "size": [
+          15.643,
+          8.094,
+          11.458
+        ],
+        "placements": [
+          [
+            -51,
+            2.2,
+            102,
+            0.4
+          ],
+          [
+            53,
+            2.2,
+            102,
+            1.4
+          ]
+        ],
+        "height": 7
+      },
+      {
+        "url": "release-build/local-scene-props/adf40f902e9a463f.glb",
+        "size": [
+          1.903,
+          5.331,
+          1.924
+        ],
+        "placements": [
+          [
+            -57,
+            7.65,
+            -15,
+            0
+          ],
+          [
+            -57,
+            7.65,
+            31,
+            0
+          ],
+          [
+            57,
+            7.65,
+            -3,
+            0
+          ],
+          [
+            57,
+            7.65,
+            43,
+            0
+          ]
+        ],
+        "height": 4,
+        "collisionRadius": 0
+      },
+      {
+        "url": "release-build/local-scene-props/cb52fd0d7b2358c8.glb",
+        "size": [
+          5.051,
+          3.849,
+          5.069
+        ],
+        "placements": [
+          [
+            -53,
+            7.7,
+            -12,
+            -0.5
+          ],
+          [
+            -53,
+            7.7,
+            34,
+            -0.5
+          ],
+          [
+            53,
+            7.7,
+            -12,
+            0.5
+          ],
+          [
+            53,
+            7.7,
+            34,
+            0.5
+          ]
+        ],
+        "height": 2.6,
+        "collisionRadius": 0
+      }
+    ],
+    "links": [
+      {
+        "title": "前往流灯商街",
+        "to": "emberlane",
+        "x": 0,
+        "z": -81
+      }
+    ]
+  },
+  {
+    "id": "emberlane",
+    "title": "流灯商街",
+    "category": "户外 · 魔法商业街",
+    "description": "从青石街走向灯笼广场，探索书屋、茶店、药草商店和可步入的店内。",
+    "layout": "exploration-world",
+    "theme": "street",
+    "background": "#9da5b0",
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "spawn": [
+      0,
+      0,
+      -145
+    ],
+    "bounds": {
+      "minX": -115,
+      "maxX": 115,
+      "minZ": -171,
+      "maxZ": 171
+    },
+    "preview": "local/world-previews/emberlane.webp",
+    "places": [
+      {
+        "title": "南入口",
+        "x": 0,
+        "z": -145
+      },
+      {
+        "title": "银叶书屋（室内）",
+        "x": -63,
+        "z": -109
+      },
+      {
+        "title": "星盏茶店（室内）",
+        "x": 63,
+        "z": -109
+      },
+      {
+        "title": "灯笼广场",
+        "x": -18,
+        "z": -2
+      },
+      {
+        "title": "月露药草铺（室内）",
+        "x": -64,
+        "z": 102
+      },
+      {
+        "title": "北端街口",
+        "x": 0,
+        "z": 148
+      }
+    ],
+    "props": [
+      {
+        "url": "release-build/local-scene-props/f153ea739cb794d0.glb",
+        "size": [
+          35.09,
+          28.784,
+          17.519
+        ],
+        "placements": [
+          [
+            37,
+            0,
+            -4,
+            -1.3
+          ],
+          [
+            -49,
+            0,
+            11,
+            0.6
+          ]
+        ],
+        "height": 14
+      },
+      {
+        "url": "release-build/local-scene-props/a34f251722f4b689.glb",
+        "size": [
+          3.005,
+          6.64,
+          3.062
+        ],
+        "placements": [
+          [
+            -28,
+            0,
+            -89,
+            0
+          ],
+          [
+            -28,
+            0,
+            -39,
+            0
+          ],
+          [
+            -28,
+            0,
+            64,
+            0
+          ],
+          [
+            -28,
+            0,
+            123,
+            0
+          ],
+          [
+            28,
+            0,
+            -89,
+            0
+          ],
+          [
+            28,
+            0,
+            -39,
+            0
+          ],
+          [
+            28,
+            0,
+            64,
+            0
+          ],
+          [
+            28,
+            0,
+            123,
+            0
+          ]
+        ],
+        "height": 10,
+        "collisionRadius": 0
+      },
+      {
+        "url": "release-build/local-scene-props/35af75c96c3cc5fa.glb",
+        "size": [
+          17.098,
+          21.293,
+          11.177
+        ],
+        "placements": [
+          [
+            -33,
+            0,
+            -128,
+            -0.2
+          ],
+          [
+            -33,
+            0,
+            25,
+            -0.2
+          ],
+          [
+            33,
+            0,
+            -128,
+            0.2
+          ],
+          [
+            33,
+            0,
+            25,
+            0.2
+          ]
+        ],
+        "height": 5.5,
+        "collisionRadius": 1.2
+      },
+      {
+        "url": "release-build/local-scene-props/46bad5022c3117a1.glb",
+        "size": [
+          17.973,
+          25.429,
+          17.755
+        ],
+        "placements": [
+          [
+            -33,
+            0,
+            -78,
+            -0.3
+          ],
+          [
+            -33,
+            0,
+            84,
+            -0.3
+          ],
+          [
+            33,
+            0,
+            -78,
+            0.3
+          ],
+          [
+            33,
+            0,
+            84,
+            0.3
+          ]
+        ],
+        "height": 5.5,
+        "collisionRadius": 1.2
+      },
+      {
+        "url": "release-build/local-scene-props/cb52fd0d7b2358c8.glb",
+        "size": [
+          5.051,
+          3.849,
+          5.069
+        ],
+        "placements": [
+          [
+            -79,
+            5.6,
+            -109,
+            0
+          ]
+        ],
+        "height": 3,
+        "collisionRadius": 0
+      }
+    ],
+    "links": [
+      {
+        "title": "前往星铸金库",
+        "to": "starforge-bank",
+        "x": 0,
+        "z": -145
+      },
+      {
+        "title": "前往雾岭小镇",
+        "to": "mistvale",
+        "x": 0,
+        "z": 148
+      }
+    ]
+  },
+  {
+    "id": "mistvale",
+    "title": "雾岭小镇",
+    "category": "户外 · 山间村落",
+    "description": "石径、溪水、小桥、村落广场与乡间旅舍，沿草地探索河岸和各个角落。",
+    "layout": "exploration-world",
+    "theme": "village",
+    "background": "#a3b7b1",
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "spawn": [
+      0,
+      0,
+      -112
+    ],
+    "bounds": {
+      "minX": -138,
+      "maxX": 138,
+      "minZ": -158,
+      "maxZ": 158
+    },
+    "preview": "local/world-previews/mistvale.webp",
+    "places": [
+      {
+        "title": "南边的林间小路",
+        "x": 0,
+        "z": -112
+      },
+      {
+        "title": "村落绿地",
+        "x": 12,
+        "z": -3
+      },
+      {
+        "title": "雾谷旅舍（室内）",
+        "x": -51,
+        "z": -53
+      },
+      {
+        "title": "跨溪小桥",
+        "x": 82,
+        "z": 12
+      },
+      {
+        "title": "东岸花径",
+        "x": 116,
+        "z": 26
+      },
+      {
+        "title": "北坡木屋",
+        "x": -35,
+        "z": 138
+      }
+    ],
+    "props": [
+      {
+        "url": "release-build/local-scene-props/c406a69c45e42534.glb",
+        "size": [
+          10.009,
+          11.328,
+          6.834
+        ],
+        "placements": [
+          [
+            -33,
+            0,
+            -37,
+            0
+          ],
+          [
+            37,
+            0,
+            65,
+            0.7
+          ]
+        ],
+        "height": 5
+      },
+      {
+        "url": "release-build/local-scene-props/418e34ec922d6f21.glb",
+        "size": [
+          3.005,
+          6.64,
+          3.062
+        ],
+        "placements": [
+          [
+            65,
+            0,
+            5,
+            0
+          ],
+          [
+            104,
+            0,
+            19,
+            0
+          ]
+        ],
+        "height": 8,
+        "collisionRadius": 1.2
+      },
+      {
+        "url": "release-build/local-scene-props/ca8ad960221b3e8a.glb",
+        "size": [
+          82.551,
+          144.405,
+          101.401
+        ],
+        "placements": [
+          [
+            -122,
+            0,
+            -56,
+            0.15
+          ],
+          [
+            132,
+            0,
+            66,
+            1.2
+          ]
+        ],
+        "height": 28
+      },
+      {
+        "url": "release-build/local-scene-props/6e0e541ac2d1b2b0.glb",
+        "size": [
+          70.088,
+          127.521,
+          72.566
+        ],
+        "placements": [
+          [
+            -116,
+            0,
+            135,
+            0.85
+          ]
+        ],
+        "height": 30
+      },
+      {
+        "url": "release-build/local-scene-props/e5c48003ba48d532.glb",
+        "size": [
+          45.057,
+          72.305,
+          36.45
+        ],
+        "placements": [
+          [
+            -103,
+            0,
+            -115,
+            0.3
+          ],
+          [
+            -112,
+            0,
+            51,
+            0.3
+          ],
+          [
+            -20,
+            0,
+            151,
+            0.3
+          ],
+          [
+            60,
+            0,
+            -124,
+            0.3
+          ],
+          [
+            123,
+            0,
+            141,
+            0.3
+          ],
+          [
+            -31,
+            0,
+            46,
+            0.3
+          ]
+        ],
+        "height": 28,
+        "collisionRadius": 2.5,
+        "tree": true
+      },
+      {
+        "url": "release-build/local-scene-props/24b9639e946f5ed0.glb",
+        "size": [
+          63.198,
+          121.022,
+          66.793
+        ],
+        "placements": [
+          [
+            -102,
+            0,
+            -49,
+            0.7
+          ],
+          [
+            -87,
+            0,
+            119,
+            0.7
+          ],
+          [
+            35,
+            0,
+            137,
+            0.7
+          ],
+          [
+            116,
+            0,
+            -142,
+            0.7
+          ],
+          [
+            32,
+            0,
+            25,
+            0.7
+          ],
+          [
+            -23,
+            0,
+            -102,
+            0.7
+          ]
+        ],
+        "height": 33,
+        "collisionRadius": 3,
+        "tree": true
+      },
+      {
+        "url": "release-build/local-scene-props/30f79c96f51e089e.glb",
+        "size": [
+          5.261,
+          5.125,
+          5.137
+        ],
+        "placements": [
+          [
+            -27,
+            0.4,
+            -26,
+            0.1
+          ],
+          [
+            -24,
+            0.4,
+            -26,
+            0.1
+          ],
+          [
+            -21,
+            0.4,
+            -26,
+            0.1
+          ],
+          [
+            26,
+            0.4,
+            -12,
+            0.1
+          ],
+          [
+            29,
+            0.4,
+            -12,
+            0.1
+          ],
+          [
+            32,
+            0.4,
+            -12,
+            0.1
+          ],
+          [
+            -81,
+            0.4,
+            -12,
+            0.1
+          ],
+          [
+            -78,
+            0.4,
+            -12,
+            0.1
+          ],
+          [
+            -75,
+            0.4,
+            -12,
+            0.1
+          ],
+          [
+            -68,
+            0.4,
+            70,
+            0.1
+          ],
+          [
+            -65,
+            0.4,
+            70,
+            0.1
+          ],
+          [
+            -62,
+            0.4,
+            70,
+            0.1
+          ],
+          [
+            111,
+            0.4,
+            50,
+            0.1
+          ],
+          [
+            114,
+            0.4,
+            50,
+            0.1
+          ],
+          [
+            117,
+            0.4,
+            50,
+            0.1
+          ],
+          [
+            117,
+            0.4,
+            -25,
+            0.1
+          ],
+          [
+            120,
+            0.4,
+            -25,
+            0.1
+          ],
+          [
+            123,
+            0.4,
+            -25,
+            0.1
+          ],
+          [
+            -105,
+            0.4,
+            0,
+            0.1
+          ],
+          [
+            -102,
+            0.4,
+            0,
+            0.1
+          ],
+          [
+            -99,
+            0.4,
+            0,
+            0.1
+          ]
+        ],
+        "height": 2.5,
+        "collisionRadius": 0
+      }
+    ],
+    "links": [
+      {
+        "title": "返回流灯商街",
+        "to": "emberlane",
+        "x": 0,
+        "z": -112,
+        "arrival": [
+          0,
+          0,
+          148
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<base href="/"><title>大礼堂 · 绕口令接龙</title><link rel="icon" href="favicon.ico"><link rel="stylesheet" href="local/selfie.css"><link rel="stylesheet" href="local/common-room.css"><link rel="stylesheet" href="local/hall-spanish.css"></head>
+<body>
+<header><a href="local/theater.html">‹　场景剧场</a><h1>大礼堂 <span>·</span> 绕口令接龙</h1></header>
+<main><div id="stage" aria-label="大礼堂长桌旁的西语问答和群舞"><div id="captions" aria-live="off"><span id="spoken"></span><span id="translation"></span></div></div><div id="loading" role="status">正在布置礼堂长桌…</div></main>
+<footer><div class="transport"><button id="play" type="button" disabled>播放</button><button id="restart" type="button" disabled>重播</button>
+<input id="seek" type="range" min="0" max="33.13" step="0.033333" value="0" aria-label="对白进度" disabled><output id="clock">0:00 / 0:33</output>
+<button id="subtitles" type="button" aria-pressed="true">字幕</button><button id="sound" type="button" aria-pressed="false">静音</button></div></footer>
+<audio id="audio" src="local/hall-spanish/dialogue.m4a" preload="auto"></audio>
+  <script src="/vendor/three/three.min.js"></script><script src="theme/scene-lighting.js"></script><script src="/vendor/three/GLTFLoader.js"></script>
+  <script src="wear-catalog.js"></script><script src="makeup-catalog.js"></script><script src="theme/outfit-materials.js"></script><script src="theme/outfit-bodies.js"></script><script src="theme/wardrobe-details.js"></script><script src="theme/appearance-colors.js"></script><script src="theme/appearance-data.js"></script><script src="theme/face-materials.js"></script><script src="theme/motion-resources.js"></script><script src="local/outfit-fx-catalog.js"></script><script src="local/outfit-fx.js"></script><script src="theme/ballroom-avatar.js"></script>
+  <script type="module" src="local/hall-spanish.js"></script>
+</body></html>

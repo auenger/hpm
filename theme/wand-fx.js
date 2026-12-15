@@ -11,7 +11,7 @@ function stepNativeEffect(group,dt){
  const progress=layer.loop?(elapsed%layer.life)/layer.life:Math.min(1,elapsed/layer.life);
  const scalar=effectFrame(layer.scale,progress,1);
  group.scale.set(...[0,1,2].map(i=>scalar*effectFrame(layer.axes[i],progress,1)));
- if(layer.rotation){const r=layer.rotation,t=(elapsed/Math.max(.001,r.time))%1,axis=new THREE.Vector3(r.axis[0],-r.axis[1],-r.axis[2]).normalize();group.quaternion.setFromAxisAngle(axis,THREE.MathUtils.degToRad(r.start+(r.end-r.start)*t))}
+ if(layer.rotation){const r=layer.rotation,t=(elapsed/Math.max(.001,r.time))%1,axis=new THREE.Vector3(r.axis[0],-r.axis[1],-r.axis[2]).normalize();if(axis.lengthSq())group.quaternion.setFromAxisAngle(axis,THREE.MathUtils.degToRad(r.start+(r.end-r.start)*t)).multiply(state.baseRotation)}
  for(const mat of state.materials){
   const aliases={color:['a_color','tint_color'],AlphaMtl:['alpha'],brightness:['a_brightness'],tex_scalar_u:['uv_scalar_u','a_scalar_u','a_tex_scale_u'],tex_scalar_v:['uv_scalar_v','a_scalar_v','a_tex_scale_v'],tex_offset_u:['uv_offset_u','a_tex_offset_u'],tex_offset_v:['uv_offset_v','a_tex_offset_v'],tex_speedx:['a_speed_u'],tex_speedy:['a_speed_v','a_tex_speed_v','v_speed']};
   const value=(key,fallback)=>{const name=[key,...(aliases[key]||[])].find(k=>layer.tracks[k]||layer.params[k]!==undefined);return name?effectFrame(layer.tracks[name],progress,layer.params[name]??fallback):fallback};
@@ -35,6 +35,19 @@ async function nativeEffectModels(path,anchor){
    texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.needsUpdate=true;
    previous.dispose();o.material=material;o.castShadow=false;o.receiveShadow=false;materials.push(material)
   });
-  group.userData.nativeEffect={layer,time:0,materials};stepNativeEffect(group,0);anchor.add(group)
+  group.userData.nativeEffect={layer,time:0,materials,baseRotation:group.quaternion.clone()};stepNativeEffect(group,0);anchor.add(group)
  }
+}
+
+function stepWandGlow(sprite,dt){
+ const glow=sprite.userData.wandGlow;
+ glow.time+=dt;
+ const elapsed=glow.time-glow.delay;
+ sprite.visible=elapsed>=0&&(glow.loop||elapsed<glow.life);
+ if(!sprite.visible)return;
+ const phase=elapsed/glow.life;
+ const pulse=.5-.5*Math.cos(2*Math.PI*phase);
+ const envelope=glow.loop ? .55+.45*pulse : Math.sin(Math.PI*phase);
+ sprite.material.opacity=glow.alpha*envelope;
+ sprite.scale.setScalar(.62+.12*pulse);
 }

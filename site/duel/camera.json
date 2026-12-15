@@ -1,0 +1,40 @@
+{
+  "source": "scene/pvp_juedou/pvp_juedou1v1.scn",
+  "name": "camera_duel_pc_1v1",
+  "fov": 5.0,
+  "near": 1.0,
+  "far": 20000.0,
+  "position": [
+    -0.0,
+    622.0,
+    -1278.0
+  ],
+  "forward": [
+    -0.0,
+    -0.438371,
+    0.898794
+  ],
+  "nativeTransform": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.898794,
+    0.438371,
+    0.0,
+    0.0,
+    -0.438371,
+    0.898794,
+    0.0,
+    0.0,
+    622.0,
+    -1278.0,
+    1.0
+  ],
+  "campForwardDegrees": [
+    90,
+    270
+  ],
+  "notes": "Native perspective and side-view direction; distance and framing adapt to browser HUD and viewport."
+}

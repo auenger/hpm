@@ -1,0 +1,936 @@
+[
+  {
+    "id": "castle-sky",
+    "title": "城堡半空",
+    "category": "空中舞池",
+    "description": "霍格沃茨夜空中的悬浮玻璃舞池，青蓝与玫红方格随舞步亮起，玻璃接缝泛着星芒，脚下可见塔楼与礼堂。",
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "layout": "castle-sky",
+    "castleManifest": "release-build/castle/huogewozi_heiye.json",
+    "sourceFolder": "huogewozi_heiye",
+    "theme": {
+      "sky": "night"
+    },
+    "background": "#14213d",
+    "roamRadius": 36,
+    "preview": "local/venue-previews/castle-sky.webp",
+    "duetOffset": [
+      15,
+      10,
+      47
+    ],
+    "hallOffset": [
+      45,
+      44,
+      92
+    ],
+    "haze": {
+      "color": "#1b2450",
+      "density": 0.0011
+    }
+  },
+  {
+    "id": "celestial-assembly",
+    "title": "星穹议会大厅",
+    "category": "完整建筑 · 室内舞池",
+    "description": "原创连贯建筑空间：深色石材、金色柱廊、彩窗、星盘水景与中央圆舞大厅；可进入侧廊漫游。",
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "layout": "architectural-hall",
+    "background": "#101a29",
+    "preview": "local/venue-previews/celestial-assembly.webp",
+    "roamBounds": {
+      "minX": -128,
+      "maxX": 128,
+      "minZ": -142,
+      "maxZ": 142
+    }
+  },
+  {
+    "id": "arena-dance",
+    "title": "金辉礼堂舞台",
+    "description": "利用本地已备好的礼堂三维模型，重新布置中央金色圆舞区。",
+    "url": "duel/arena.glb",
+    "origin": [
+      0,
+      0,
+      2.07
+    ],
+    "layout": "arena-dance",
+    "background": "#28231e",
+    "preview": "local/venue-previews/arena-dance.webp",
+    "source": "scene/pvp_juedou/pvp_juedou1v1.scn"
+  },
+  {
+    "id": "moonlit-courtyard",
+    "title": "月光庭院舞台",
+    "description": "由本地城堡庭院的灯柱、栅栏与花丛素材重新布置，开放的星夜圆形舞台。",
+    "layout": "courtyard-dance",
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "background": "#111e35",
+    "preview": "local/venue-previews/moonlit-courtyard.webp",
+    "sourceProps": [
+      "editable/models/levelsets/huogewozi/hgwz_deng.glb",
+      "editable/models/levelsets/huogewozi/haigexiaowu_zhalan.glb",
+      "editable/models/levelsets/huogewozi/hgwcj_hua01.glb",
+      "editable/models/levelsets/jinlin_tansuo/jinlin_tansuo_tree01.glb",
+      "editable/models/levelsets/jinlin_tansuo/jinlin_tansuo_tree03.glb"
+    ],
+    "floorTexture": "editable/textures/levelsets/wuhui_xingkong/xingkong_wuhui_dibiao.png",
+    "treeTexture": "editable/textures/levelsets/jinlin_tansuo/jinlin_tansuo_tree.png"
+  },
+  {
+    "id": "spring-pavilion",
+    "title": "春日繁花亭",
+    "category": "节庆舞池",
+    "description": "以本地独立道具与新设计的八角形地坪布置的原创舞池。",
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "layout": "decorated-pavilion",
+    "sourceFolder": "wuhui_chunji",
+    "sourceProps": [
+      "release-build/local-scene-props/4aa24e4cffbe0951.glb",
+      "release-build/local-scene-props/c406a69c45e42534.glb",
+      "release-build/local-scene-props/f59b67c43fb2451f.glb",
+      "release-build/local-scene-props/a44aad4251c9f60f.glb"
+    ],
+    "props": [
+      {
+        "url": "release-build/local-scene-props/4aa24e4cffbe0951.glb",
+        "source": "levelsets/wuhui_chunji/wh_chunji_zhiwu03.mesh",
+        "size": [
+          67.218,
+          26.518,
+          276.447
+        ],
+        "textureCoverage": 1.0
+      },
+      {
+        "url": "release-build/local-scene-props/c406a69c45e42534.glb",
+        "source": "levelsets/wuhui_chunji/qrjwh_huapen07.mesh",
+        "size": [
+          10.009,
+          11.328,
+          6.834
+        ],
+        "textureCoverage": 1.0
+      },
+      {
+        "url": "release-build/local-scene-props/f59b67c43fb2451f.glb",
+        "source": "levelsets/wuhui_chunji/wh_chunji_zhiwu11.mesh",
+        "size": [
+          143.768,
+          113.77,
+          132.74
+        ],
+        "textureCoverage": 1.0
+      },
+      {
+        "url": "release-build/local-scene-props/a44aad4251c9f60f.glb",
+        "source": "levelsets/wuhui_chunji/whcj_zhiwu_07.mesh",
+        "size": [
+          4.44,
+          2.228,
+          2.967
+        ],
+        "textureCoverage": 1.0
+      }
+    ],
+    "background": "#c4d8c6",
+    "theme": {
+      "background": "#c4d8c6",
+      "ground": "#314c42",
+      "floor": "#a9cfb0",
+      "accent": "#e8ba82",
+      "edge": "#698c78",
+      "shape": "octagon",
+      "sky": "day"
+    },
+    "roamRadius": 65,
+    "preview": "local/venue-previews/spring-pavilion.webp"
+  },
+  {
+    "id": "winter-pavilion",
+    "title": "冬夜烛光舞台",
+    "category": "节庆舞池",
+    "description": "以本地独立道具与新设计的圆形地坪布置的原创舞池。",
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "layout": "decorated-pavilion",
+    "sourceFolder": "wuhui_shengdan_01",
+    "sourceProps": [
+      "release-build/local-scene-props/d1213c160ef006e5.glb",
+      "release-build/local-scene-props/d25a1fcc6a1264a3.glb",
+      "release-build/local-scene-props/8682c8cfbd88a739.glb",
+      "release-build/local-scene-props/9bbf3c02ee0459ca.glb"
+    ],
+    "props": [
+      {
+        "url": "release-build/local-scene-props/d1213c160ef006e5.glb",
+        "source": "levelsets/wuhui_shengdan_01/wuhui_shengdanzhuangshi04.mesh",
+        "size": [
+          4.694,
+          14.447,
+          3.16
+        ],
+        "textureCoverage": 1.0
+      },
+      {
+        "url": "release-build/local-scene-props/d25a1fcc6a1264a3.glb",
+        "source": "levelsets/wuhui_shengdan_01/wuhui_shengdanzhuangshi08.mesh",
+        "size": [
+          9.008,
+          8.198,
+          4.788
+        ],
+        "textureCoverage": 1.0
+      },
+      {
+        "url": "release-build/local-scene-props/8682c8cfbd88a739.glb",
+        "source": "levelsets/wuhui_shengdan_01/wuhui_lazhudeng03.mesh",
+        "size": [
+          11.172,
+          11.077,
+          13.169
+        ],
+        "textureCoverage": 1.0
+      },
+      {
+        "url": "release-build/local-scene-props/9bbf3c02ee0459ca.glb",
+        "source": "levelsets/wuhui_shengdan_01/wuhui_huahuan.mesh",
+        "size": [
+          26.312,
+          25.94,
+          6.718
+        ],
+        "textureCoverage": 1.0
+      }
+    ],
+    "background": "#182c49",
+    "theme": {
+      "background": "#182c49",
+      "ground": "#536d7b",
+      "floor": "#b1c9d6",
+      "accent": "#f6d185",
+      "edge": "#d4e1eb",
+      "shape": "circle",
+      "sky": "night"
+    },
+    "roamRadius": 65,
+    "preview": "local/venue-previews/winter-pavilion.webp"
+  },
+  {
+    "id": "coral-pavilion",
+    "title": "深海珊瑚月台",
+    "category": "奇幻舞池",
+    "description": "以本地独立道具与新设计的八角形地坪布置的原创舞池。",
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "layout": "decorated-pavilion",
+    "sourceFolder": "wuhui_heihu",
+    "sourceProps": [
+      "release-build/local-scene-props/5e0f395978cd9204.glb",
+      "release-build/local-scene-props/3c6d172506d2e6c3.glb",
+      "release-build/local-scene-props/c573cc5f62761b68.glb",
+      "release-build/local-scene-props/d7d9fdb2f7412740.glb"
+    ],
+    "props": [
+      {
+        "url": "release-build/local-scene-props/5e0f395978cd9204.glb",
+        "source": "levelsets/wuhui_heihu/whhh_shanhu_zujian01.mesh",
+        "size": [
+          6.49,
+          12.076,
+          5.606
+        ],
+        "textureCoverage": 1.0
+      },
+      {
+        "url": "release-build/local-scene-props/3c6d172506d2e6c3.glb",
+        "source": "levelsets/wuhui_heihu/whhh_shanhu_zujian06.mesh",
+        "size": [
+          3.389,
+          2.787,
+          3.2
+        ],
+        "textureCoverage": 1.0
+      },
+      {
+        "url": "release-build/local-scene-props/c573cc5f62761b68.glb",
+        "source": "levelsets/wuhui_heihu/yun/whhh_lideng_1.mesh",
+        "size": [
+          2.174,
+          12.575,
+          1.932
+        ],
+        "textureCoverage": 1.0
+      },
+      {
+        "url": "release-build/local-scene-props/d7d9fdb2f7412740.glb",
+        "source": "levelsets/wuhui_heihu/whhh_zhiwu01.mesh",
+        "size": [
+          321.43,
+          29.491,
+          42.646
+        ],
+        "textureCoverage": 1.0
+      }
+    ],
+    "background": "#122c44",
+    "theme": {
+      "background": "#122c44",
+      "ground": "#173d54",
+      "floor": "#759db7",
+      "accent": "#a1f0dc",
+      "edge": "#325b86",
+      "shape": "octagon",
+      "sky": "underwater"
+    },
+    "roamRadius": 65,
+    "preview": "local/venue-previews/coral-pavilion.webp"
+  },
+  {
+    "id": "lantern-pavilion",
+    "title": "流光花灯庭",
+    "category": "节庆舞池",
+    "description": "以本地独立道具与新设计的方形地坪布置的原创舞池。",
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "layout": "decorated-pavilion",
+    "sourceFolder": "wuhui_chunjie_huadeng",
+    "sourceProps": [
+      "release-build/local-scene-props/cacf42a991cd2bfb.glb",
+      "release-build/local-scene-props/29b9fcc963ab2b55.glb",
+      "release-build/local-scene-props/7df644ad9ab03a70.glb",
+      "release-build/local-scene-props/5efea078650f2442.glb"
+    ],
+    "props": [
+      {
+        "url": "release-build/local-scene-props/cacf42a991cd2bfb.glb",
+        "source": "levelsets/wuhui_chunjie_huadeng/huadeng_jinyudeng01.mesh",
+        "size": [
+          50.091,
+          40.233,
+          24.583
+        ],
+        "textureCoverage": 1.0
+      },
+      {
+        "url": "release-build/local-scene-props/29b9fcc963ab2b55.glb",
+        "source": "levelsets/wuhui_chunjie_huadeng/huadeng_kongming01.mesh",
+        "size": [
+          9.545,
+          30.308,
+          9.472
+        ],
+        "textureCoverage": 1.0
+      },
+      {
+        "url": "release-build/local-scene-props/7df644ad9ab03a70.glb",
+        "source": "levelsets/wuhui_chunjie_huadeng/huadeng_penzai_01.mesh",
+        "size": [
+          20.322,
+          18.875,
+          16.715
+        ],
+        "textureCoverage": 1.0
+      },
+      {
+        "url": "release-build/local-scene-props/5efea078650f2442.glb",
+        "source": "levelsets/wuhui_chunjie_huadeng/huadeng_pingfeng.mesh",
+        "size": [
+          19.717,
+          19.534,
+          2.357
+        ],
+        "textureCoverage": 1.0
+      }
+    ],
+    "background": "#342032",
+    "theme": {
+      "background": "#342032",
+      "ground": "#624236",
+      "floor": "#ad6042",
+      "accent": "#f8d47b",
+      "edge": "#b06d4c",
+      "shape": "square",
+      "sky": "night"
+    },
+    "roamRadius": 65,
+    "preview": "local/venue-previews/lantern-pavilion.webp"
+  },
+  {
+    "id": "candy-pavilion",
+    "title": "糖果云端派对",
+    "category": "奇幻舞池",
+    "description": "以本地独立道具与新设计的圆形地坪布置的原创舞池。",
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "layout": "decorated-pavilion",
+    "sourceFolder": "wuhui_tangguo_01",
+    "sourceProps": [
+      "release-build/local-scene-props/1c5b8db4c7b1a099.glb",
+      "release-build/local-scene-props/aaedc66fc4aded15.glb",
+      "release-build/local-scene-props/bf38c2d8a07608a8.glb",
+      "release-build/local-scene-props/ff3736322238f42e.glb"
+    ],
+    "props": [
+      {
+        "url": "release-build/local-scene-props/1c5b8db4c7b1a099.glb",
+        "source": "levelsets/wuhui_tangguo_01/whtg_tangguo01.mesh",
+        "size": [
+          238.261,
+          19.878,
+          105.705
+        ],
+        "textureCoverage": 1.0
+      },
+      {
+        "url": "release-build/local-scene-props/aaedc66fc4aded15.glb",
+        "source": "levelsets/wuhui_tangguo_01/whtg_mianhuatang01.mesh",
+        "size": [
+          21.464,
+          14.93,
+          12.313
+        ],
+        "textureCoverage": 1.0
+      },
+      {
+        "url": "release-build/local-scene-props/bf38c2d8a07608a8.glb",
+        "source": "levelsets/wuhui_tangguo_01/whtg_qiqiu_02.mesh",
+        "size": [
+          21.834,
+          46.364,
+          14.89
+        ],
+        "textureCoverage": 1.0
+      },
+      {
+        "url": "release-build/local-scene-props/ff3736322238f42e.glb",
+        "source": "levelsets/wuhui_tangguo_01/whtg_canzhuo01.mesh",
+        "size": [
+          39.052,
+          22.792,
+          39.533
+        ],
+        "textureCoverage": 1.0
+      }
+    ],
+    "background": "#e5bfd4",
+    "theme": {
+      "background": "#e5bfd4",
+      "ground": "#8c7bab",
+      "floor": "#e3b0ca",
+      "accent": "#f9e6ae",
+      "edge": "#b997d4",
+      "shape": "circle",
+      "sky": "day"
+    },
+    "roamRadius": 65,
+    "preview": "local/venue-previews/candy-pavilion.webp"
+  },
+  {
+    "id": "sunset-pavilion",
+    "title": "晚霞花园露台",
+    "category": "户外舞池",
+    "description": "以本地独立道具与新设计的八角形地坪布置的原创舞池。",
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "layout": "decorated-pavilion",
+    "sourceFolder": "wuhui_wanxia",
+    "sourceProps": [
+      "release-build/local-scene-props/90230158415467f3.glb",
+      "release-build/local-scene-props/eff3f197fcb01bf6.glb",
+      "release-build/local-scene-props/95d88562f364f40d.glb"
+    ],
+    "props": [
+      {
+        "url": "release-build/local-scene-props/90230158415467f3.glb",
+        "source": "levelsets/wuhui_wanxia/whwx_huapen.mesh",
+        "size": [
+          16.705,
+          21.292,
+          13.59
+        ],
+        "textureCoverage": 1.0
+      },
+      {
+        "url": "release-build/local-scene-props/eff3f197fcb01bf6.glb",
+        "source": "levelsets/wuhui_wanxia/whwx_zhiwu03.mesh",
+        "size": [
+          495.533,
+          123.882,
+          264.44
+        ],
+        "textureCoverage": 1.0
+      },
+      {
+        "url": "release-build/local-scene-props/95d88562f364f40d.glb",
+        "source": "levelsets/wuhui_wanxia/wuhui_wanxia_deng01.mesh",
+        "size": [
+          3.334,
+          8.01,
+          3.252
+        ],
+        "textureCoverage": 1.0
+      }
+    ],
+    "background": "#6a4c68",
+    "theme": {
+      "background": "#6a4c68",
+      "ground": "#71524e",
+      "floor": "#c47e76",
+      "accent": "#ffd59c",
+      "edge": "#a98588",
+      "shape": "octagon",
+      "sky": "sunset"
+    },
+    "roamRadius": 65,
+    "preview": "local/venue-previews/sunset-pavilion.webp"
+  },
+  {
+    "id": "pumpkin-pavilion",
+    "title": "南瓜灯影舞台",
+    "category": "节庆舞池",
+    "description": "以本地独立道具与新设计的八角形地坪布置的原创舞池。",
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "layout": "decorated-pavilion",
+    "sourceFolder": "wuhui_wanshengjie",
+    "sourceProps": [
+      "release-build/local-scene-props/f03c1241c2623b36.glb",
+      "release-build/local-scene-props/14ed85b88ae076fb.glb",
+      "release-build/local-scene-props/9e90e1f9888cf987.glb"
+    ],
+    "props": [
+      {
+        "url": "release-build/local-scene-props/f03c1241c2623b36.glb",
+        "source": "levelsets/wuhui_wanshengjie/wanshengjie_nangua_001.mesh",
+        "size": [
+          11.831,
+          10.083,
+          12.134
+        ],
+        "textureCoverage": 1.0
+      },
+      {
+        "url": "release-build/local-scene-props/14ed85b88ae076fb.glb",
+        "source": "levelsets/wuhui_wanshengjie/wanshengjie_nangua_004.mesh",
+        "size": [
+          7.352,
+          7.633,
+          7.669
+        ],
+        "textureCoverage": 1.0
+      },
+      {
+        "url": "release-build/local-scene-props/9e90e1f9888cf987.glb",
+        "source": "levelsets/wuhui_wanshengjie/whwsj_canzhuo01.mesh",
+        "size": [
+          39.052,
+          27.163,
+          39.533
+        ],
+        "textureCoverage": 1.0
+      }
+    ],
+    "background": "#281c38",
+    "theme": {
+      "background": "#281c38",
+      "ground": "#48354e",
+      "floor": "#8d5f6c",
+      "accent": "#ffc36a",
+      "edge": "#725278",
+      "shape": "octagon",
+      "sky": "night"
+    },
+    "roamRadius": 65,
+    "preview": "local/venue-previews/pumpkin-pavilion.webp"
+  },
+  {
+    "id": "forest-pavilion",
+    "title": "林间星语舞台",
+    "category": "户外舞池",
+    "description": "以本地独立道具与新设计的圆形地坪布置的原创舞池。",
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "layout": "decorated-pavilion",
+    "sourceFolder": "jinlin_tansuo",
+    "sourceProps": [
+      "release-build/local-scene-props/ca8ad960221b3e8a.glb",
+      "release-build/local-scene-props/6e0e541ac2d1b2b0.glb",
+      "release-build/local-scene-props/418e34ec922d6f21.glb",
+      "release-build/local-scene-props/b2f4dc2841d37c99.glb"
+    ],
+    "props": [
+      {
+        "url": "release-build/local-scene-props/ca8ad960221b3e8a.glb",
+        "source": "levelsets/jinlin_tansuo/jinlin_tansuo_tree01.mesh",
+        "size": [
+          82.551,
+          144.405,
+          101.401
+        ],
+        "textureCoverage": 1.0
+      },
+      {
+        "url": "release-build/local-scene-props/6e0e541ac2d1b2b0.glb",
+        "source": "levelsets/jinlin_tansuo/jinlin_tansuo_tree03.mesh",
+        "size": [
+          70.088,
+          127.521,
+          72.566
+        ],
+        "textureCoverage": 1.0
+      },
+      {
+        "url": "release-build/local-scene-props/418e34ec922d6f21.glb",
+        "source": "levelsets/jinlin_tansuo/jinlin_tansuo_deng.mesh",
+        "size": [
+          3.005,
+          6.64,
+          3.062
+        ],
+        "textureCoverage": 1.0
+      },
+      {
+        "url": "release-build/local-scene-props/b2f4dc2841d37c99.glb",
+        "source": "levelsets/jinlin_tansuo/jinlin_tansuo_tree07.mesh",
+        "size": [
+          58.763,
+          61.325,
+          39.507
+        ],
+        "textureCoverage": 1.0
+      }
+    ],
+    "background": "#122f32",
+    "theme": {
+      "background": "#122f32",
+      "ground": "#294b42",
+      "floor": "#73918a",
+      "accent": "#f2ce91",
+      "edge": "#40675b",
+      "shape": "circle",
+      "sky": "night"
+    },
+    "roamRadius": 65,
+    "preview": "local/venue-previews/forest-pavilion.webp"
+  },
+  {
+    "id": "herbarium-pavilion",
+    "title": "草木温室舞台",
+    "category": "户外舞池",
+    "description": "以本地独立道具与新设计的方形地坪布置的原创舞池。",
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "layout": "decorated-pavilion",
+    "sourceFolder": "caoyaoke",
+    "sourceProps": [
+      "release-build/local-scene-props/6c248a1619a92d54.glb",
+      "release-build/local-scene-props/2f5ebb248d36b734.glb",
+      "release-build/local-scene-props/11d69a48c8349be1.glb",
+      "release-build/local-scene-props/3b0e786fc7c62092.glb"
+    ],
+    "props": [
+      {
+        "url": "release-build/local-scene-props/6c248a1619a92d54.glb",
+        "source": "levelsets/caoyaoke/caoyaoke_zhiwu07.mesh",
+        "size": [
+          47.76,
+          35.584,
+          38.102
+        ],
+        "textureCoverage": 1.0
+      },
+      {
+        "url": "release-build/local-scene-props/2f5ebb248d36b734.glb",
+        "source": "levelsets/caoyaoke/caoyaoke_zhiwu01.mesh",
+        "size": [
+          45.914,
+          35.044,
+          51.004
+        ],
+        "textureCoverage": 1.0
+      },
+      {
+        "url": "release-build/local-scene-props/11d69a48c8349be1.glb",
+        "source": "levelsets/caoyaoke/caoyaoke_zhiwu02.mesh",
+        "size": [
+          12.597,
+          5.982,
+          54.671
+        ],
+        "textureCoverage": 1.0
+      },
+      {
+        "url": "release-build/local-scene-props/3b0e786fc7c62092.glb",
+        "source": "levelsets/caoyaoke/caoyaoke_zhiwu02_1.mesh",
+        "size": [
+          8.184,
+          11.217,
+          16.05
+        ],
+        "textureCoverage": 1.0
+      }
+    ],
+    "background": "#c5d4b5",
+    "theme": {
+      "background": "#c5d4b5",
+      "ground": "#475c48",
+      "floor": "#a8bdaa",
+      "accent": "#efd5ac",
+      "edge": "#7b9777",
+      "shape": "square",
+      "sky": "day"
+    },
+    "roamRadius": 65,
+    "preview": "local/venue-previews/herbarium-pavilion.webp"
+  },
+  {
+    "id": "treasury-pavilion",
+    "title": "鎏金珍藏宝庭",
+    "category": "奇幻舞池",
+    "description": "以本地独立道具与新设计的八角形地坪布置的原创舞池。",
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "layout": "decorated-pavilion",
+    "sourceFolder": "gulingge_baozang",
+    "sourceProps": [
+      "release-build/local-scene-props/88fec456ad143603.glb",
+      "release-build/local-scene-props/635716af225df64b.glb",
+      "release-build/local-scene-props/0bf8f76a2fad7521.glb"
+    ],
+    "props": [
+      {
+        "url": "release-build/local-scene-props/88fec456ad143603.glb",
+        "source": "levelsets/gulingge_baozang/gulingge_bz_jinbi_01.mesh",
+        "size": [
+          23.307,
+          3.264,
+          22.171
+        ],
+        "textureCoverage": 1.0
+      },
+      {
+        "url": "release-build/local-scene-props/635716af225df64b.glb",
+        "source": "levelsets/gulingge_baozang/gulingge_bz_jinbi.mesh",
+        "size": [
+          15.643,
+          8.094,
+          11.458
+        ],
+        "textureCoverage": 1.0
+      },
+      {
+        "url": "release-build/local-scene-props/0bf8f76a2fad7521.glb",
+        "source": "levelsets/gulingge_baozang/gulingge_jinbi.mesh",
+        "size": [
+          8.868,
+          2.771,
+          4.492
+        ],
+        "textureCoverage": 1.0
+      }
+    ],
+    "background": "#3a2a29",
+    "theme": {
+      "background": "#3a2a29",
+      "ground": "#6d5337",
+      "floor": "#be9c5f",
+      "accent": "#ffe2a0",
+      "edge": "#977442",
+      "shape": "octagon",
+      "sky": "night"
+    },
+    "roamRadius": 65,
+    "preview": "local/venue-previews/treasury-pavilion.webp"
+  },
+  {
+    "id": "tea-pavilion",
+    "title": "茶话玫瑰厅",
+    "category": "室内舞池",
+    "description": "以本地独立道具与新设计的方形地坪布置的原创舞池。",
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "layout": "decorated-pavilion",
+    "sourceFolder": "wuhui_lianxi",
+    "sourceProps": [
+      "release-build/local-scene-props/1036e6d9ce415e93.glb",
+      "release-build/local-scene-props/ec654876f558d5cd.glb",
+      "release-build/local-scene-props/cb52fd0d7b2358c8.glb",
+      "release-build/local-scene-props/6a6051d8e58840e4.glb"
+    ],
+    "props": [
+      {
+        "url": "release-build/local-scene-props/1036e6d9ce415e93.glb",
+        "source": "levelsets/wuhui_lianxi/wuhui_lianxi_zhuozi.mesh",
+        "size": [
+          15.113,
+          12.537,
+          15.108
+        ],
+        "textureCoverage": 1.0
+      },
+      {
+        "url": "release-build/local-scene-props/ec654876f558d5cd.glb",
+        "source": "levelsets/wuhui_lianxi/new/wuhui_deng03.mesh",
+        "size": [
+          3.755,
+          2.036,
+          2.736
+        ],
+        "textureCoverage": 1.0
+      },
+      {
+        "url": "release-build/local-scene-props/cb52fd0d7b2358c8.glb",
+        "source": "levelsets/wuhui_lianxi/new/wuhui_lianxi_wujian_shu_01.mesh",
+        "size": [
+          5.051,
+          3.849,
+          5.069
+        ],
+        "textureCoverage": 1.0
+      },
+      {
+        "url": "release-build/local-scene-props/6a6051d8e58840e4.glb",
+        "source": "levelsets/wuhui_lianxi/new/wuhui_yizi.mesh",
+        "size": [
+          11.548,
+          20.03,
+          12.111
+        ],
+        "textureCoverage": 1.0
+      }
+    ],
+    "background": "#5b4c53",
+    "theme": {
+      "background": "#5b4c53",
+      "ground": "#745a53",
+      "floor": "#b9a08b",
+      "accent": "#f5da9b",
+      "edge": "#9c7775",
+      "shape": "square",
+      "sky": "sunset"
+    },
+    "roamRadius": 65,
+    "preview": "local/venue-previews/tea-pavilion.webp"
+  },
+  {
+    "id": "market-pavilion",
+    "title": "街巷灯火广场",
+    "category": "户外舞池",
+    "description": "以本地独立道具与新设计的八角形地坪布置的原创舞池。",
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "layout": "decorated-pavilion",
+    "sourceFolder": "duijiaoxiang_pc",
+    "sourceProps": [
+      "release-build/local-scene-props/9d071270f599da3a.glb",
+      "release-build/local-scene-props/ba77be26fc021a24.glb",
+      "release-build/local-scene-props/f153ea739cb794d0.glb",
+      "release-build/local-scene-props/04ba5f556a99856c.glb"
+    ],
+    "props": [
+      {
+        "url": "release-build/local-scene-props/9d071270f599da3a.glb",
+        "source": "levelsets/duijiaoxiang_pc/duijiaoxiang_ludeng.mesh",
+        "size": [
+          289.907,
+          62.586,
+          228.944
+        ],
+        "textureCoverage": 1.0
+      },
+      {
+        "url": "release-build/local-scene-props/ba77be26fc021a24.glb",
+        "source": "levelsets/duijiaoxiang_pc/duijiaoxiangxinzeng_ludeng.mesh",
+        "size": [
+          435.456,
+          60.563,
+          36.758
+        ],
+        "textureCoverage": 1.0
+      },
+      {
+        "url": "release-build/local-scene-props/f153ea739cb794d0.glb",
+        "source": "levelsets/duijiaoxiang_pc/tuicheshangdian_1.mesh",
+        "size": [
+          35.09,
+          28.784,
+          17.519
+        ],
+        "textureCoverage": 1.0
+      },
+      {
+        "url": "release-build/local-scene-props/04ba5f556a99856c.glb",
+        "source": "levelsets/duijiaoxiang_pc/duijiaoxiang_ludeng2.mesh",
+        "size": [
+          144.559,
+          78.899,
+          342.149
+        ],
+        "textureCoverage": 1.0
+      }
+    ],
+    "background": "#353044",
+    "theme": {
+      "background": "#353044",
+      "ground": "#574b55",
+      "floor": "#a28c82",
+      "accent": "#f6c17d",
+      "edge": "#827783",
+      "shape": "octagon",
+      "sky": "night"
+    },
+    "roamRadius": 65,
+    "preview": "local/venue-previews/market-pavilion.webp"
+  }
+]

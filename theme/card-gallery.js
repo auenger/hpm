@@ -14,6 +14,7 @@ function openSpellCard(card) {
  const buttons=[];
  function choose(index){
    const [kind,title,url]=card.media[index];
+   stage.classList.toggle('portrait-media',kind==='图片'&&title==='卡面');
    const node=el(kind==='视频'?'video':'img');
    if(kind==='视频'){node.controls=true;node.setAttribute('controlslist','nodownload');node.playsInline=true;node.preload='metadata'}else node.alt=card.name+' · '+title;
    if(url.startsWith('https://github.com/auenger/hpm/releases/'))stage.replaceChildren(el('p','这段影片已暂停提供。'));

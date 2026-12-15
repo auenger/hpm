@@ -6,7 +6,10 @@
     "dev": "npm run build && node scripts/serve.mjs",
     "preview": "node scripts/serve.mjs",
     "start": "npm run dev",
-    "dev:archive": "node scripts/serve.mjs --archive"
+    "dev:local": "node scripts/serve.mjs --local",
+    "prepare:music": "node scripts/prepare-local-music.mjs",
+    "index:scenes": "node scripts/index-local-scenes.mjs",
+    "dev:archive": "node scripts/serve.mjs --local"
   },
   "description": "霍格沃茨纪念册 · 魔法觉醒玩家素材馆",
   "engines": {

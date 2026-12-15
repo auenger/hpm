@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>本地完整版 · 霍格沃茨纪念册</title><link rel="icon" href="favicon.ico" sizes="32x32"><link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png"><link rel="manifest" href="site.webmanifest"><meta name="description" content="一本由《哈利波特：魔法觉醒》玩家整理的纪念册。在这里翻看熟悉的卡面、表情与旧日画面。">
+<meta property="og:title" content="霍格沃茨纪念册 · 回到霍格沃茨"><meta property="og:description" content="由玩家整理的非商业纪念册，一起翻阅熟悉的魔咒与画面。"><meta property="og:url" content="https://hpm.pub/"><meta property="og:image" content="https://hpm.pub/icons/official-share.jpg"><link rel="stylesheet" href="home.css"><link rel="stylesheet" href="fireworks.css"><link rel="stylesheet" href="local/home.css"><link rel="stylesheet" href="local/magic-theme.css"></head><body>
+<a class="skip" href="#letter">跳至纪念缘起</a>
+<header><a class="brand" href="./"><span aria-hidden="true">✧</span> 霍格沃茨纪念册</a><nav aria-label="主导航"><a href="dorm.html">寝室与换装</a><a href="ballroom.html">舞会</a><a href="duel.html">决斗</a><a href="materials.html?group=音乐">音乐唱片馆</a><a href="local/theater.html">场景剧场</a><a href="scenes.html#exploration">自由探索</a><a href="scenes.html">场景档案</a><a href="#visit">全部玩法</a><span class="local-tag">本地完整版</span></nav></header>
+<main>
+<section class="hero"><img class="sky" src="scenes/castle.webp" alt="星空下的霍格沃茨城堡" fetchpriority="high"><div class="night" aria-hidden="true"></div><div class="shade"></div><div id="fireworkSky" aria-hidden="true"></div><div class="hero-inner"><p class="game">哈利波特：魔法觉醒</p><h1>回到霍格沃茨</h1><p class="lede">回寝室换一身装扮，赴一场舞会，<br>再去决斗场练习熟悉的魔咒。</p><div class="actions"><a class="enter" href="dorm.html">进入我的寝室 <span>→</span></a><a class="browse" href="duel.html">去决斗训练场 →</a></div><section class="wish" aria-label="纪念烟花">
+  <div class="wish-controls">
+    <p class="wish-title">愿魔法永不落幕</p>
+    <button id="chooseFirework" type="button" aria-haspopup="dialog"><img id="chosenArt" src="fireworks/gaobushi.webp" alt=""><span id="chosenName">随机烟花</span><span aria-hidden="true">⌄</span></button>
+    <button id="ignite" type="button">✧　放一束烟花</button>
+    <p id="wishHouse">选择学院，为它点亮夜空</p>
+  </div>
+  <div class="wish-community">
+    <p id="countLabel">巫师们已共同点燃</p>
+    <output id="wishCount" aria-label="正在读取烟花总数"><span class="count-loading">正在读取…</span></output>
+    <div id="houseChoices" role="group" aria-label="选择烟花所属学院"></div>
+    <div id="countryCounts" class="country-counts" aria-label="各国家或地区的累计烟花"></div>
+    <details id="wishStats"><summary>查看地区分布</summary><div class="region-filters" id="regionFilters" role="group" aria-label="按学院查看地区"></div><div id="wishBreakdown"></div></details>
+  </div>
+  <p id="wishStatus" role="status"></p>
+  <p class="region-note">烟花计数仅保存在本次本地服务中，重启后清零。</p>
+</section></div></section>
+<section id="letter" class="letter"><div><p class="section-name">纪念缘起</p><h2>写给回来的巫师</h2><p>你还记得第一次走进礼堂，分院帽喊出学院名字的那一刻吗？也许你记得更清楚的，是室友每天都戴着的那条围巾，或是决斗前总要换上的那根魔杖。</p><p>我们做这本纪念册，是想在游戏停服以后，还能和老朋友回来看看。这里保留了寝室、换装、舞会与决斗训练，也收着熟悉的卡牌、表情和画面。愿每一次翻阅，都能想起一起度过的时光。</p><p class="sign">—— 同样想念霍格沃茨的玩家</p></div><figure><img loading="lazy" src="scenes/hall.webp" alt="霍格沃茨礼堂的悬浮烛光和学院长桌"></figure></section>
+<section id="visit" class="visit"><div class="local-intro"><div><p class="section-name">今天想去哪里</p><h2>继续我们的魔法校园生活</h2><p>寝室装扮会沿用到自由探索、舞会和决斗训练。</p><p id="localStatus" role="status">正在检查本地资源…</p></div><span class="local-tag">仅在本机试玩</span></div><div class="paths"><a href="dorm.html"><img loading="lazy" src="scenes/friends.webp" alt="" class=""><strong>寝室与换装</strong><span>回到四大学院，搭配服饰与魔杖　→</span></a>
+<a href="local/castle.html"><img loading="lazy" src="local/world-previews/hogwarts-castle.webp" alt=""><strong>霍格沃茨城堡</strong><span>从黑湖飞向塔楼，探访白昼与夜晚的校园　→</span></a>
+<a href="local/wizard-space.html"><img loading="lazy" src="local/world-previews/piano.jpg" alt=""><strong>巫师空间</strong><span>走进古典或星空琴房，弹一支自己的曲子　→</span></a>
+<a href="scenes.html#exploration"><img loading="lazy" src="local/world-previews/emberlane.webp" alt=""><strong>自由探索世界</strong><span>金库、商街、村落 · 巫师自由漫游　→</span></a>
+<a href="local/theater.html"><img loading="lazy" src="local/common-room/preview.webp" alt=""><strong>场景剧场</strong><span>看巫师短剧和舞会成片，或走进演出现场　→</span></a>
+<a href="ballroom.html"><img loading="lazy" src="ballroom/preview.webp" alt="" class=""><strong>双人舞会</strong><span>欣赏舞蹈，或挑战原版节奏谱面　→</span></a>
+<a href="duel.html"><img loading="lazy" src="duel/card-1002.webp" alt="" class="card-art"><strong>决斗训练场</strong><span>横版战场 · 三张咒语与石礅出动　→</span></a>
+<a href="cards.html"><img loading="lazy" src="hero.webp" alt="" class=""><strong>魔咒卡册</strong><span>卡面、动态插画与完整演示影片　→</span></a>
+<a href="materials.html"><img loading="lazy" src="scenes/hall.webp" alt="" class=""><strong>回忆素材馆</strong><span>表情、插画、影片与音乐唱片馆　→</span></a>
+<a href="collection.html"><img loading="lazy" src="scenes/castle.webp" alt="" class=""><strong>完整素材档案</strong><span>翻阅本机已有的素材与原始索引　→</span></a></div></section></main>
+<footer><span>本地完整版 · 游戏素材权利归各自权利人</span><a href="rights.html">权利说明</a><a href="#visit">全部玩法</a></footer><dialog id="fireworkPicker" class="magic-panel magic-dark" aria-labelledby="pickerTitle">
+  <div class="picker-heading"><h2 id="pickerTitle">挑一束烟花</h2><button id="closeFireworks" class="magic-close" type="button" aria-label="关闭烟花选择"></button></div>
+  <div id="fireworkTabs" role="group" aria-label="烟花分类"></div>
+  <div id="fireworkList"></div>
+</dialog><script type="module" src="fireworks.js"></script><script type="module" src="local/home.js"></script></body></html>

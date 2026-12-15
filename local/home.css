@@ -1,0 +1,12 @@
+header nav{gap:clamp(12px,2vw,28px)}
+.local-tag{font:12px/1.5 system-ui,sans-serif;letter-spacing:.08em;color:var(--gold);border:1px solid #c1a16b77;padding:4px 10px;white-space:nowrap}
+.local-intro{display:flex;align-items:start;justify-content:space-between;gap:24px;margin-bottom:26px}
+.local-intro h2{margin-bottom:6px}.local-intro p{margin:0;color:#cabfa9}
+.paths{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 24px}
+.paths .card-art{object-fit:contain;background:#252b2c}
+.paths a{transition:color .2s}.paths a:hover{color:var(--gold)}
+.local-note{padding:16px 0;border-top:1px solid #a2885855;font:13px/1.8 system-ui,sans-serif;color:#cabfa9}
+.local-note a{text-decoration:underline;text-underline-offset:3px}
+#localStatus{font:13px/1.8 system-ui,sans-serif;color:#cbb892;margin:12px 0 0}
+@media(max-width:800px){.paths{grid-template-columns:repeat(2,minmax(0,1fr))}.local-intro{display:block}.local-intro .local-tag{display:inline-block;margin-top:12px}}
+@media(max-width:480px){header nav{font-size:13px}.paths{gap:22px 14px}.paths strong{font-size:18px}.paths span{font-size:12px}.hero h1{font-size:44px}}

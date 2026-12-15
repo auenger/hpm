@@ -19,6 +19,7 @@ __pycache__/
 /manifest-only.txt
 /dist/
 /.asset-cache/
+/.local-cache/
 /*-unavailable*.json
 /config-unresolved.json
 /preview-errors.json
@@ -27,3 +28,13 @@ __pycache__/
 *.py
 *.pyw
 .venv/
+.collaborator
+
+!/scripts/prepare-castle.py
+
+!/scripts/prepare-locations.py
+
+!/scripts/sync-local-resources.py
+
+/.wrangler/
+*.hpm-clone

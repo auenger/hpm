@@ -1,0 +1,82 @@
+[
+  {
+    "title": "对角巷 · 谁的棒棒糖",
+    "description": "干果店前，女巫师向左探身，张嘴去咬红白棒棒糖。糖往右一闪，她追过去碰到灯沿，眼里立刻泛起粉色泪光。",
+    "duration": "0:15",
+    "poster": "local/alley-sweets/preview.webp",
+    "scene": "local/alley-sweets.html",
+    "film": "promo/out/对角巷-谁的棒棒糖.mp4"
+  },
+  {
+    "title": "城堡黄昏 · 五人接力舞",
+    "description": "夕阳落在霍格沃茨塔尖。三位女巫师搭肩抬头，镜头跟着她们在玻璃舞台上换位，最后拉开，五人一起扶颈定格。",
+    "duration": "0:30",
+    "poster": "local/castle-dusk-dance/preview.webp",
+    "scene": "local/castle-dusk-dance.html",
+    "film": "promo/out/城堡黄昏-五人接力舞-稳定机位版.mp4"
+  },
+  {
+    "title": "大礼堂 · 绕口令接龙",
+    "description": "礼堂里同学们三三两两地聊天，两位巫师把小女孩、玩偶和蜘蛛编成西语绕口令。最后，十四位巫师和三只神奇生物一起扭起来。",
+    "duration": "0:33",
+    "poster": "local/hall-spanish/preview.webp",
+    "scene": "local/hall-spanish.html",
+    "film": "promo/out/大礼堂-西语绕口令接龙-长桌群舞.mp4"
+  },
+  {
+    "title": "蛇院学姐 · 镜前变装",
+    "description": "抬手换发、展臂换裙、侧踢换靴。学姐拎起银扣小包，在镜前提裙屈膝谢幕。",
+    "duration": "0:11",
+    "poster": "local/mirror-makeover/preview.webp",
+    "scene": "local/mirror-makeover.html",
+    "film": "promo/out/蛇院学姐-镜前变装-提裙谢幕.mp4"
+  },
+  {
+    "title": "霍格沃茨礼堂 · 五人齐舞",
+    "description": "五位女巫师前后站成一列，同拍展臂，再依次向右走出，在礼堂长桌之间排成横排。",
+    "duration": "0:14",
+    "poster": "local/hall-dance/preview.webp",
+    "scene": "local/hall-dance.html",
+    "film": "promo/out/霍格沃茨礼堂-五人齐舞-纵队出列版.mp4"
+  },
+  {
+    "title": "斯莱特林 · 镜前独舞",
+    "description": "女巫师踩着《Hit the Road Jack》的节奏提膝、展臂，落地镜里映出她的正面。",
+    "duration": "0:16",
+    "poster": "local/mirror-dance/preview.webp",
+    "scene": "local/mirror-dance.html",
+    "film": "promo/out/斯莱特林-镜前独舞-长裙流畅版.mp4"
+  },
+  {
+    "title": "斯莱特林 · 休息室对话",
+    "description": "一道西语绕口令，两只在茶几与沙发间追逐的猫。",
+    "duration": "0:35",
+    "poster": "local/common-room/preview.webp",
+    "scene": "local/common-room.html",
+    "film": "promo/out/斯莱特林休息室-双猫同框版.mp4"
+  },
+  {
+    "title": "对角巷 · 自拍跟舞",
+    "description": "男巫师举镜穿过夜市，跟舞的女巫师一路跳到街灯旁。",
+    "duration": "0:18",
+    "poster": "local/selfie/preview.webp",
+    "scene": "local/selfie.html",
+    "film": "promo/out/对角巷-自拍跟舞-路灯版.mp4"
+  },
+  {
+    "title": "城堡半空 · Jump",
+    "description": "霍格沃茨塔尖上方的玻璃舞池，配上 Van Halen 的副歌与双人爵士。",
+    "duration": "1:30",
+    "poster": "local/theater/jump.webp",
+    "scene": "ballroom.html?scene=castle-sky&song=jump&showcase=gala&interval=5&outfitFx=off&from=theater",
+    "film": "promo/out/城堡半空-Jump精华版-5秒华丽礼服.mp4"
+  },
+  {
+    "title": "星空舞厅 · 华尔兹《初遇》",
+    "description": "舞伴在星光下旋转，每五秒同时换上一套礼服。",
+    "duration": "1:34",
+    "poster": "local/theater/waltz.webp",
+    "scene": "ballroom.html?scene=wuhui_xingkong&song=401&showcase=gala&interval=5&outfitFx=off&from=theater",
+    "film": "promo/out/星空舞厅-华尔兹初遇-全曲-5秒换装-无特效.mp4"
+  }
+]

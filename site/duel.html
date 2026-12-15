@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ <title>决斗训练场 · 霍格沃茨纪念册</title>
+ <meta name="description" content="回到熟悉的决斗场，练习火焰熊熊、神锋无影、统统加护和石礅出动。">
+ <link rel="icon" href="favicon.ico"><link rel="stylesheet" href="duel.css"><link rel="stylesheet" href="local/magic-theme.css">
+</head>
+<body>
+ <main id="duelStage" aria-label="决斗训练场。WASD 移动，数字键选择魔咒，点击场地施放。" tabindex="0"></main>
+ <div id="worldLabels" aria-hidden="true"></div>
+ <header class="duel-header">
+  <a class="home-link" href="index.html">霍格沃茨纪念册</a>
+  <div class="duel-title"><h1>决斗训练场</h1><span>自由练习</span></div>
+  <div class="header-actions"><button id="resetView" title="恢复默认视角">重置视角</button><button id="pauseTraining" disabled aria-pressed="false">暂停</button><button id="resetTraining" disabled>重新开始</button></div>
+ </header>
+ <section class="training-report" aria-label="本轮训练记录">
+  <p class="report-title">本轮练习</p>
+  <dl><div><dt>累计伤害</dt><dd id="damageTotal">0</dd></div><div><dt>命中次数</dt><dd id="hitTotal">0</dd></div><div><dt>护盾抵挡</dt><dd id="blockedTotal">0</dd></div></dl>
+  <p id="trainingEvent" role="status" aria-live="polite">选一张魔咒，开始练习。</p>
+ </section>
+ <button id="toggleSettings" class="settings-toggle" aria-controls="trainingSettings" aria-expanded="false">训练设置</button>
+ <button id="moveMode" class="movement-toggle" disabled aria-pressed="false">移动模式 <kbd>Esc</kbd></button>
+ <aside id="trainingSettings" class="training-settings magic-panel magic-dark" hidden><button id="closeTrainingSettings" type="button" class="magic-close" aria-label="关闭训练设置"></button>
+  <h2>训练设置</h2>
+  <label><span>无限魔力<small>自由试放每一种魔咒</small></span><input id="unlimitedMagic" type="checkbox" checked></label>
+  <label><span>木桩回击<small>试试用护盾挡住来袭咒语</small></span><input id="retaliation" type="checkbox"></label>
+  <label><span>巫师</span><select id="playerSex" aria-label="巫师性别"><option value="male">男巫师</option><option value="female">女巫师</option></select></label>
+  <a href="dorm.html?look=wardrobe">在寝室更换装扮</a>
+  <a href="index.html">回到纪念册</a>
+  <p>开放三张咒语与石礅出动。石像士兵最多同时在场六个；木桩被击倒后自动复原。</p>
+ </aside>
+ <section class="player-status" aria-label="巫师状态">
+  <div class="status-label"><span>巫师生命</span><output id="playerHealth">1000 / 1000</output></div>
+  <div class="status-track"><i id="healthFill"></i></div>
+  <div class="status-label mana-label"><span>魔力</span><output id="playerMana">无限</output></div>
+  <div id="manaPips" class="mana-pips" aria-hidden="true"></div>
+  <p id="shieldStatus">尚未施放护盾</p><p id="summonStatus">石像士兵 0 / 6</p>
+ </section>
+ <section class="spell-dock" aria-label="魔咒卡牌">
+  <div class="spell-details"><p id="spellCategory">范围伤害</p><h2 id="spellName">火焰熊熊</h2><p id="spellDescription">让火焰在目标区域绽放，对范围内的木桩造成多次伤害。</p><button id="castSpell" class="cast-button" disabled>试放魔咒</button></div>
+  <div id="spellHand" class="spell-hand" role="group" aria-label="选择魔咒，数字键 1 至 4"></div>
+  <div class="dock-help"><p id="inputHint">选中卡牌，再点击场地施放<br>WASD 移动 · 右键调整俯角<br>滚轮或双指缩放视角</p></div>
+ </section>
+ <div id="pauseOverlay" class="pause-overlay" hidden><section class="pause-card magic-panel magic-dark" aria-labelledby="pauseTitle"><button id="closePause" type="button" class="magic-close" aria-label="关闭暂停窗口，继续练习"></button><h2 id="pauseTitle">休息片刻</h2><p>训练已暂停</p><button id="resumeTraining">继续练习</button></section></div>
+ <div id="duelLoading" class="duel-loading" role="status"><div class="loading-mark" aria-hidden="true">✧</div><h2>重返决斗场</h2><p id="loadingMessage">正在准备场景、巫师与魔咒…</p><button id="retryTraining" hidden>重新进入</button><a href="index.html">回到纪念册</a></div>
+ <script src="vendor/three/three.min.js"></script><script src="theme/scene-lighting.js"></script><script src="vendor/three/GLTFLoader.js"></script><script src="vendor/three/OrbitControls.js"></script>
+ <script src="wear-catalog.js"></script><script src="makeup-catalog.js"></script><script src="theme/outfit-materials.js"></script><script src="theme/outfit-bodies.js"></script><script src="theme/wardrobe-details.js"></script><script src="theme/appearance-colors.js"></script><script src="theme/appearance-data.js"></script><script src="theme/face-materials.js"></script><script src="theme/motion-resources.js"></script><script src="local/outfit-fx-catalog.js"></script><script src="local/outfit-fx.js"></script><script src="theme/ballroom-avatar.js"></script>
+ <script src="duel-camera.js"></script><script src="duel-stone.js"></script><script src="duel-core.js"></script><script src="duel-fx.js"></script><script src="duel.js"></script>
+</body>
+</html>

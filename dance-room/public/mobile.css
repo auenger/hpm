@@ -1,0 +1,36 @@
+.level-picker{display:inline-flex;align-items:center;gap:.7em;color:#ecdbb4;font:14px system-ui}
+.level-picker select{min-height:44px;padding:0 12px;background:#22242b;color:#ffe4aa;border:1px solid #99825a}
+@media(pointer:coarse){
+  button,select{touch-action:manipulation}
+  #songList,#sceneChoices,.rhythm-card{overscroll-behavior:contain}
+  #rhythmField{touch-action:none}
+  .rhythm-note{min-width:48px;min-height:48px}
+  .ballroom-header{padding-top:max(10px,env(safe-area-inset-top))}
+}
+@media(max-height:510px) and (orientation:landscape){
+  .rhythm-mode .rhythm-hud{top:8px;gap:10px;padding:3px 12px}
+  #rhythmField{top:108px;bottom:94px}
+  .rhythm-card{z-index:1;max-height:75dvh;top:49%;overflow:auto}
+}
+/* Keep the full button as the hit target. The sprites supply the visible rings. */
+#rhythmField .rhythm-note{
+  appearance:none;
+  background:transparent;
+  border:0;
+  box-shadow:none;
+}
+#rhythmField .rhythm-note b{display:none}
+/* The fixed sprite has wider padding and its visible rim sits ~6 px right of center in the 330 px atlas crop. */
+#rhythmField .rhythm-note img{width:200%;height:200%;inset:-50%;transform:translateX(-1.8%)}
+#rhythmField .approach-ring{inset:-12.5%;transform-origin:center}
+#rhythmField [data-gesture="3"] img,
+#rhythmField [data-gesture="3"] .approach-ring{filter:hue-rotate(158deg) saturate(1.45);opacity:.72}
+.dance-partner{border:1px solid #9e835666;margin:8px 0;padding:6px 10px}
+.dance-partner legend{color:#ead09e;font-size:13px}
+.dance-partner label{display:flex;align-items:center;gap:8px;margin:4px 0;color:#dfcfb0;font-size:12px}
+.dance-partner select{flex:1;min-width:0;min-height:33px;background:#26242c;color:#fae4bb;border:1px solid #947b57}
+#partnerPanel{max-height:calc(100dvh - 330px);overflow:auto;overscroll-behavior:contain}
+@media(max-height:600px){#partnerPanel{max-height:calc(100dvh - 180px)}}
+.slide-guide{position:absolute;left:50%;top:50%;height:2px;background:linear-gradient(to right,#83cfffbb,#83cfff55);transform-origin:left center;pointer-events:none}
+.rhythm-settings .hit-sounds-setting{display:flex;align-items:center;gap:8px;min-height:40px;cursor:pointer;font-size:14px}
+.hit-sounds-setting #hitSounds{width:18px;height:18px;margin:0;accent-color:#e4c486}

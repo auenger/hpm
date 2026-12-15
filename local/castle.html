@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <base href="/"><title>霍格沃茨城堡 · 场景漫游</title>
+  <link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/local/castle.css">
+</head>
+<body>
+  <main id="view" aria-label="霍格沃茨城堡三维视图"></main>
+  <div id="hall" hidden><small>The Great Hall</small>礼堂</div>
+  <header><div><a class="back" href="/scenes.html">‹　场景档案</a><h1>霍格沃茨城堡</h1></div>
+    <nav class="hours" aria-label="选择时段"><a id="dawn" href="?time=dawn">晨光</a><a id="day" href="/local/castle.html?time=day">☀　白昼</a><a id="dusk" href="?time=dusk">黄昏</a><a id="night" href="/local/castle.html?time=night">☾　夜晚</a></nav>
+  </header>
+  <div id="pad" aria-label="角色移动"><button data-key="w" aria-label="向前">↑</button><button data-key="a" aria-label="向左">←</button><button data-key="s" aria-label="向后">↓</button><button data-key="d" aria-label="向右">→</button><button data-key="r">上升</button><button data-key="f">下降</button></div>
+  <aside class="rider-tools"><span id="travelMode" role="status"></span><button id="flight" disabled>降落</button><button id="overview" disabled>全景观览</button></aside>
+  <footer><div class="dock"><nav id="places" aria-label="观景位置"></nav><div class="lower"><span class="desktop">拖动环绕 · 滚轮缩放 · WASD 移动 · R / F 升降</span><span class="touch">单指环绕 · 双指缩放</span><small id="status" role="status">读取场景中…</small></div></div></footer>
+  <script src="/vendor/three/three.min.js"></script><script src="theme/scene-lighting.js"></script><script src="/vendor/three/GLTFLoader.js"></script><script src="/vendor/three/OrbitControls.js"></script>
+  <script src="wear-catalog.js"></script><script src="makeup-catalog.js"></script><script src="theme/outfit-materials.js"></script><script src="theme/outfit-bodies.js"></script><script src="theme/wardrobe-details.js"></script><script src="theme/appearance-colors.js"></script><script src="theme/appearance-data.js"></script><script src="theme/face-materials.js"></script><script src="theme/motion-resources.js"></script><script src="local/outfit-fx-catalog.js"></script><script src="local/outfit-fx.js"></script><script src="theme/ballroom-avatar.js"></script>
+  <script type="module" src="/local/castle.js"></script>
+</body></html>

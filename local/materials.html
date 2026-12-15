@@ -1,0 +1,10 @@
+<!doctype html><html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>回忆素材馆 · 霍格沃茨纪念册</title>
+<link rel="icon" href="favicon.ico" sizes="32x32"><link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png"><link rel="manifest" href="site.webmanifest"><link rel="stylesheet" href="museum.css"><link rel="stylesheet" href="memories.css"><link rel="stylesheet" href="memories-local.css"><link rel="stylesheet" href="local/magic-theme.css"><body class="magic-gallery magic-memories">
+<header><a href="index.html"><strong>霍格沃茨纪念册</strong></a><nav aria-label="主导航"><a href="dorm.html">回到寝室</a><a href="ballroom.html">进入舞池</a><a href="cards.html">魔咒卡册</a><a href="scenes.html">场景档案</a><a href="collection.html">完整素材档案</a></nav></header>
+<section class="cover"><div><p>那些熟悉的表情、旋律与瞬间</p><h1>回忆素材馆</h1><p>翻阅旧日画面，播放一张唱片，再回到那段魔法校园时光。</p></div></section>
+<main class="shelf"><div class="bar"><nav id="memoryTabs" aria-label="素材分类"></nav><input id="memorySearch" type="search" placeholder="搜索人物、表情、音乐或素材名称" aria-label="搜索素材"></div><section id="recordIntro" hidden><p class="record-kicker">THE RECORD COLLECTION</p><h2>音乐唱片馆</h2><p>从巫师空间的房间旋律到舞池中的原声，挑一张熟悉的唱片，静静聆听。</p></section><div id="memoryTypes" aria-label="媒体类型"></div><p id="memoryCount" role="status">正在翻开回忆…</p><div id="memoryGrid"></div><button id="memoryMore" hidden>继续翻阅</button>
+</main>
+<dialog id="memoryViewer" class="magic-panel" aria-labelledby="memoryTitle"><button id="memoryClose" class="magic-close" type="button" aria-label="关闭预览"></button><h2 id="memoryTitle"></h2><div id="memoryMedia"></div><p id="memoryMeta"></p><div class="previewControls"><button id="memoryPrev">← 上一件</button><button id="memoryNext">下一件 →</button></div></dialog>
+<footer><a href="rights.html">非商业纪念 · 权利说明</a><span>玩家制作 · <a href="index.html">本地试玩</a></span></footer>
+<script type="module" src="memories.js"></script></body></html>

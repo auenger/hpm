@@ -57,15 +57,20 @@ async function applyChoice(slot,item){
  if(!installed.has(2)&&item){const f=defaultFace();if(f)await setSlot(2,f)}
  return faceAppearance(installed.get(2))
 }
-async function wandEffects(item,donor){
+async function wandEffects(item,donor,loop=true){
  for(const path of item.effects||[]){
    let anchor=donor;const socket=item.effectSockets?.[path];
    if(socket){const parent=donor.getObjectByName(socket[0])||donor;anchor=new THREE.Group();anchor.matrix.fromArray(socket[1]).decompose(anchor.position,anchor.quaternion,anchor.scale);parent.add(anchor)}
    await nativeEffectModels(path,anchor);
+   const particles=await window.OutfitFX?.wand?.(path,loop);
+   if(particles)anchor.add(particles);
    for(const layer of detailAssets.fx[path]||[]){
      if(layer.shader){donor.traverse(o=>{if(o.isMesh&&o.material?.emissive)o.userData.colorTrack={frames:layer.shader,life:Math.max(.1,layer.life||1)}});continue}
      let obj;
-     if(layer.t){const map=await componentTexture(layer.t),[,r,g,b]=layer.c;const mat=new THREE.SpriteMaterial({map,color:new THREE.Color(r/255,g/255,b/255),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending});obj=new THREE.Sprite(mat);obj.scale.setScalar(.7);obj.userData.pulse=layer.life||1}
+     if(layer.t&&!particles){const map=await componentTexture(layer.t),[,r,g,b]=layer.c;const mat=new THREE.SpriteMaterial({map,color:new THREE.Color(r/255,g/255,b/255),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending});obj=new THREE.Sprite(mat);obj.userData.wandGlow={
+       time:0,life:Math.max(.1,layer.life||1),delay:layer.delay||0,loop,
+       alpha:THREE.MathUtils.clamp((layer.c[0]??255)/255,0,1)
+     };stepWandGlow(obj,0)}
 
      if(obj){obj.position.fromArray(layer.pos);anchor.add(obj)}
    }
@@ -81,5 +86,5 @@ id('wandDemo').onclick=async()=>{
  const group=installed.get(101),item=group?.userData.item;if(!item||chosen?.id!==item.id)return;
  try{if(item.salute)await playAvatarAction(item.salute)}catch(error){id('wearState').textContent=error.message;return}if(installed.get(101)!==group)return;
  if(item.attack){const burst=new THREE.Group();burst.position.y=4;group.add(burst);
-   await wandEffects({effects:[item.attack]},burst);setTimeout(()=>{burst.removeFromParent();freeRoom(burst)},Math.min(12000,Math.max(1800,...(nativeWandFX[item.attack]||[]).map(l=>(l.life+l.delay)*1000))))}
+   await wandEffects({effects:[item.attack]},burst,false);setTimeout(()=>{burst.removeFromParent();freeRoom(burst)},Math.min(12000,Math.max(1800,...[...(nativeWandFX[item.attack]||[]),...(detailAssets.fx[item.attack]||[]).filter(l=>l.t)].map(l=>(l.life+l.delay)*1000))))}
 };

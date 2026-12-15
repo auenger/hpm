@@ -1,0 +1,18 @@
+{
+  "name": "hpm-memorial-film",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "render": "node scripts/render-headless.mjs render src/index.tsx HPMMemorial out/HPM-霍格沃茨纪念册-抖音竖屏.mp4 --codec=h264 --crf=17 --pixel-format=yuv420p --audio-codec=aac --concurrency=1 --gl=angle --chrome-mode=headless-shell --image-format=png",
+    "cover": "node scripts/render-headless.mjs still src/index.tsx HPMCover out/HPM-抖音封面.png --gl=angle --chrome-mode=headless-shell",
+    "check": "node scripts/check-video.mjs",
+    "preview": "node scripts/preview.mjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.538",
+    "@remotion/media": "4.0.538",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "remotion": "4.0.538"
+  }
+}

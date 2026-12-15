@@ -1,0 +1,48 @@
+{
+  "name": "石礅出动",
+  "parts": [
+    "duel/stone-shidunchudong_new.glb",
+    "duel/stone-weapon.glb"
+  ],
+  "scale": 0.75,
+  "rules": {
+    "count": 2,
+    "limit": 6,
+    "hp": 219,
+    "damage": 32,
+    "speed": 20,
+    "radius": 5,
+    "attackRange": 20.0,
+    "attackPeriod": 3.0,
+    "hitDelay": 1.4,
+    "birthTime": 3.5,
+    "deathTime": 1.6,
+    "tauntRadius": 40.0,
+    "tauntDuration": 4.0,
+    "reduction": 0.99,
+    "tauntEvery": 4,
+    "formation": [
+      -25,
+      25
+    ]
+  },
+  "durations": {
+    "born": 3.5,
+    "idle": 1.6,
+    "run": 2.096774193548387,
+    "attack": 3.0,
+    "taunt": 3.0,
+    "hit": 0.6774193548387096,
+    "die": 1.6
+  },
+  "sources": {
+    "card": 1002,
+    "monster": 1002100,
+    "attribute": 1002100,
+    "normalAttack": 1002011,
+    "tauntEffect": 10021001,
+    "reductionBuff": 1002010,
+    "ai": "ai_1002 / logic_id 10313"
+  },
+  "notes": "Original mesh, texture, bind poses and animation frames. Native numerical values; target selection, navigation and four-attack taunt scheduling reconstructed for training."
+}

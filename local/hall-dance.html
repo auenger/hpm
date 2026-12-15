@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<base href="/"><title>霍格沃茨礼堂 · 五人齐舞</title><link rel="icon" href="favicon.ico"><link rel="stylesheet" href="local/selfie.css"><style>#stage{aspect-ratio:16/9;width:min(100cqw,177.778cqh)}</style></head>
+<body>
+<header><a href="local/theater.html">‹　场景剧场</a><h1>霍格沃茨礼堂 <span>·</span> 五人齐舞</h1></header>
+<main><div id="stage" aria-label="五位女巫师在霍格沃茨礼堂排成纵队同步起舞，依次向右出列"></div><div id="loading" role="status">正在布置礼堂舞台…</div></main>
+<footer><div class="transport"><button id="play" type="button" disabled>播放</button><button id="restart" type="button" disabled>重播</button>
+<input id="seek" type="range" min="0" max="14.05" step="0.016666667" value="0" aria-label="舞蹈进度" disabled><output id="clock">0:00 / 0:14</output>
+<button id="sound" type="button" aria-pressed="false">静音</button></div></footer>
+<audio id="audio" src="local/hall-dance/music.m4a" preload="auto"></audio>
+  <script src="/vendor/three/three.min.js"></script><script src="theme/scene-lighting.js"></script><script src="/vendor/three/GLTFLoader.js"></script>
+  <script src="wear-catalog.js"></script><script src="makeup-catalog.js"></script><script src="theme/outfit-materials.js"></script><script src="theme/outfit-bodies.js"></script><script src="theme/wardrobe-details.js"></script><script src="theme/appearance-colors.js"></script><script src="theme/appearance-data.js"></script><script src="theme/face-materials.js"></script><script src="theme/motion-resources.js"></script><script src="local/outfit-fx-catalog.js"></script><script src="local/outfit-fx.js"></script><script src="theme/ballroom-avatar.js"></script>
+  <script type="module" src="local/hall-dance.js"></script>
+</body></html>
